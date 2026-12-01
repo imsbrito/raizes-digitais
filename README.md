@@ -18,6 +18,7 @@ Feito a partir do *Mini Guia: Criando Atividades Didáticas com Inteligência Ar
 | `css/bio.css` | Visual de biologia e universidade: faixa da UFRGS, fauna e flora, créditos das autoras, telas de treino |
 | `js/ferramentas.js` | **O catálogo**: ferramentas, tutoriais, treinos e prompts. Para adicionar ou corrigir uma ferramenta, mexa aqui |
 | `js/demos.js` | As demonstrações animadas e o player |
+| `js/demos2.js` | Demonstrações próprias de cada ferramenta (cenas e telas por ferramenta). Para corrigir uma demonstração, mexa aqui |
 | `js/app.js` | Catálogo, ficha com abas e treino |
 | `js/ia.js` | IA grátis, Gemini, leitura de PDF e jogos gerados |
 | `servidor/` | Mini servidor da IA grátis (Cloudflare). **Não vai para o GitHub Pages** |
@@ -88,7 +89,7 @@ O site é servido de graça pelo GitHub Pages, direto da branch `main`. Cada env
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=13` viram `?v=14`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=14` viram `?v=15`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```
