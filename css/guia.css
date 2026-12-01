@@ -1,0 +1,48 @@
+/* Janela de boas-vindas (guia rápido de uso) */
+dialog#boasvindas { border: 0; border-radius: 6px 30px 6px 30px; padding: 0; width: min(440px, calc(100vw - 28px)); background: var(--cartao); color: var(--tinta); box-shadow: 0 30px 60px -24px #000c; overflow: hidden; }
+dialog#boasvindas::backdrop { background: color-mix(in srgb, #0a1f14 62%, transparent); backdrop-filter: blur(3px); }
+dialog#boasvindas[open] { animation: bvAbre .5s cubic-bezier(.2, .9, .25, 1.1); }
+@keyframes bvAbre { from { opacity: 0; transform: translateY(30px) scale(.92); } }
+
+.bv-topo { background: linear-gradient(135deg, #1F5A3C, #2D7A52); color: #fff; padding: 18px 22px 14px; position: relative; overflow: hidden; }
+.bv-topo::after { content: ""; position: absolute; right: -20px; top: -24px; width: 110px; height: 110px; background: #F2C94C; opacity: .22; border-radius: 0 60% 0 60%; }
+.bv-topo p { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #F2C94C; margin: 0; }
+.bv-topo h2 { font-size: 1.45rem; margin: 2px 0 0; color: #fff; }
+
+.bv-corpo { padding: 20px 22px 6px; display: grid; gap: 8px; min-height: 270px; align-content: start; text-align: left; opacity: 0; }
+.bv-corpo.ok { opacity: 1; }
+.bv-corpo.vai.ok > * { animation: bvVai .45s cubic-bezier(.2, .8, .2, 1) both; }
+.bv-corpo.volta.ok > * { animation: bvVolta .45s cubic-bezier(.2, .8, .2, 1) both; }
+.bv-corpo.ok > *:nth-child(2) { animation-delay: .05s; } .bv-corpo.ok > *:nth-child(3) { animation-delay: .1s; } .bv-corpo.ok > *:nth-child(4) { animation-delay: .15s; } .bv-corpo.ok > *:nth-child(5) { animation-delay: .2s; }
+@keyframes bvVai { from { opacity: 0; transform: translateX(26px); } }
+@keyframes bvVolta { from { opacity: 0; transform: translateX(-26px); } }
+.bv-ico { width: 56px; height: 56px; color: var(--folha); animation: voo 5s ease-in-out infinite; }
+.bv-n { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.bv-corpo h3 { font-size: 1.4rem; }
+.bv-corpo > p:not(.bv-n) { color: var(--suave); }
+
+/* mini telas */
+.bv-mock { margin-top: 6px; border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px; background: var(--papel); }
+.gm-chips, .gm-abas, .gm-icones { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-chips span, .gm-abas span, .gm-icones span { border: 1.5px solid var(--linha); border-radius: 999px; padding: 3px 12px; font-size: .82rem; font-weight: 700; background: var(--cartao); }
+.gm-chips .on, .gm-abas .on { background: var(--folha); border-color: var(--folha); color: #fff; animation: pop .6s ease .5s both; }
+.gm-abas span { border-radius: 8px 8px 0 0; }
+.gm-card { display: grid; gap: 2px; border: 1.5px solid var(--linha); border-top: 4px solid #6B3FA0; border-radius: 6px 18px 6px 18px; padding: 10px 14px; background: var(--cartao); }
+.gm-card b { font-family: var(--titulo); font-size: 1.1rem; }
+.gm-card i { font-style: normal; font-weight: 700; color: #6B3FA0; animation: bvMexe 1.4s ease-in-out infinite; display: inline-block; }
+@keyframes bvMexe { 50% { transform: translateX(6px); } }
+.gm-icones span { font-size: .9rem; }
+
+.bv-rodape { display: flex; align-items: center; gap: 10px; padding: 8px 22px 20px; flex-wrap: wrap; }
+.bv-pontos { display: flex; gap: 6px; margin-right: auto; }
+.bv-pontos i { width: 9px; height: 9px; border-radius: 50%; background: var(--linha); transition: background .3s, transform .3s, width .3s; }
+.bv-pontos .on { background: var(--ipe); width: 24px; border-radius: 5px; }
+.bv-pontos .feito { background: var(--folha); }
+.bv-rodape .btn { padding: 8px 18px; }
+
+@media (prefers-reduced-motion: reduce) { dialog#boasvindas[open], .bv-corpo.ok > *, .bv-ico, .gm-card i { animation: none !important; } .bv-corpo { opacity: 1; } }
+
+.nav-bt { font: inherit; color: var(--suave); background: none; border: 0; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: .95rem; cursor: pointer; transition: background .2s, color .2s; }
+.nav-bt:hover { background: var(--chip); color: var(--tinta); }
+.rod-bt { color: #F2C94C; padding: 0; text-decoration: underline; }
+.rod-bt:hover { background: none; color: #fff; }

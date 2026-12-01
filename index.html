@@ -22,11 +22,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
 <script>try{var t=localStorage.getItem("tema-site");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20">
-<link rel="stylesheet" href="css/demos.css?v=20">
-<link rel="stylesheet" href="css/demos2.css?v=20">
-<link rel="stylesheet" href="css/bio.css?v=20">
-<link rel="stylesheet" href="css/anim.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/demos.css?v=21">
+<link rel="stylesheet" href="css/demos2.css?v=21">
+<link rel="stylesheet" href="css/bio.css?v=21">
+<link rel="stylesheet" href="css/anim.css?v=21">
+<link rel="stylesheet" href="css/guia.css?v=21">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -100,6 +101,7 @@
       <a href="#ferramentas">Ferramentas</a>
       <a href="#ia">IA</a>
       <a href="#equipe">Autoras</a>
+      <button class="nav-bt" type="button" data-abrir-guia>Como usar</button>
     </nav>
     <button class="tema-bt" id="tema-bt" type="button" aria-label="Trocar entre tema claro e escuro" title="Tema claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sol" cx="12" cy="12" r="5"/><g class="raios"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><path class="lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     <a class="topo-autoras" href="#equipe" aria-label="Projeto de Raquel da Silva Henrique e Renata Lopes Casara"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><span>por <b>Raquel</b> e <b>Renata</b></span></a>
@@ -251,7 +253,7 @@
 </main>
 
 <footer class="rodape">
-  <p>Raízes Digitais · Raquel e Renata · UFRGS · <a href="#mais">Mais ferramentas</a></p>
+  <p>Raízes Digitais · Raquel e Renata · UFRGS · <a href="#mais">Mais ferramentas</a> · <button class="nav-bt rod-bt" type="button" data-abrir-guia>Como usar</button></p>
   <p>As demonstrações usam telas genéricas. Planos grátis e limites mudam: confira no site de cada ferramenta.</p>
 </footer>
 
@@ -295,13 +297,25 @@
   </div>
 </dialog>
 
-<script src="js/ferramentas.js?v=20"></script>
-<script src="js/app.js?v=20"></script>
-<script src="js/demos.js?v=20"></script>
-<script src="js/demos2.js?v=20"></script>
-<script src="js/ia.js?v=20"></script>
-<script src="js/anim.js?v=20"></script>
-<script src="js/vida.js?v=20"></script>
+<dialog id="boasvindas" aria-labelledby="bv-t">
+  <div class="bv-topo"><p>Bem-vindo(a)</p><h2 id="bv-t">Raízes Digitais em 4 passos</h2></div>
+  <div class="bv-corpo" id="bv-corpo" aria-live="polite"></div>
+  <div class="bv-rodape">
+    <div class="bv-pontos" id="bv-pontos" aria-hidden="true"></div>
+    <button class="btn texto" id="bv-pular" type="button">Pular</button>
+    <button class="btn contorno" id="bv-ant" type="button">Voltar</button>
+    <button class="btn primario" id="bv-prox" type="button">Próximo</button>
+  </div>
+</dialog>
+
+<script src="js/ferramentas.js?v=21"></script>
+<script src="js/app.js?v=21"></script>
+<script src="js/demos.js?v=21"></script>
+<script src="js/demos2.js?v=21"></script>
+<script src="js/ia.js?v=21"></script>
+<script src="js/anim.js?v=21"></script>
+<script src="js/vida.js?v=21"></script>
+<script src="js/guia.js?v=21"></script>
 <button class="topo-bt" id="topo-bt" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 </body>
 </html>
