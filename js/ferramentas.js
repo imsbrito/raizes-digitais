@@ -80,9 +80,9 @@ Responda em tabela: Pergunta | Alternativa 1 | Alternativa 2 | Alternativa 3 | A
   },
   {
     id: 'wayground', nome: 'Wayground (antigo Quizizz)', objetivos: ['quiz', 'aovivo'],
-    links: [['Abrir Wayground', 'https://wayground.com/']], custo: 'Tem plano grátis para professores.',
+    links: [['Abrir Wayground', 'https://wayground.com/']], custo: 'Plano grátis para professores (limite de recursos salvos; confira no site). Alunos não precisam de conta.',
     faz: 'Quizzes e lições em que cada aluno avança no próprio ritmo, ao vivo ou como tarefa. Cria questões com IA a partir de um tema ou arquivo.',
-    passos: ['Crie uma conta de professor.', 'Clique em "Criar" e escolha avaliação (quiz) ou lição.', 'Gere as questões com IA (tema, texto ou arquivo) ou escreva as suas.', 'Revise e ajuste cada questão.', 'Publique e escolha: começar ao vivo ou atribuir como tarefa com prazo.', 'Os alunos entram pelo link ou pelo código mostrado na tela.', 'Veja o relatório por questão e por aluno.'],
+    passos: ['Crie uma conta de professor.', 'Clique em "Criar" e escolha avaliação (quiz) ou lição.', 'Gere as questões com IA (tema, texto ou arquivo) ou escreva as suas.', 'Revise e ajuste cada questão.', 'Publique e escolha: começar ao vivo ou atribuir como tarefa com prazo.', 'Os alunos entram em wayground.com/join com o código mostrado na tela, só com um nome (sem conta).', 'Veja o relatório por questão e por aluno.'],
     dica: 'Como cada aluno vai no seu ritmo, funciona bem em turmas com níveis diferentes.',
     sim: [
       ['Início', 'Crie uma atividade nova.', 'Explorar|*Criar|Relatórios'],
@@ -199,8 +199,8 @@ Para a questão aberta, dê os critérios de correção.`,
 - depois de cada pergunta, 1 frase para o professor explicar a resposta.`,
   },
   {
-    id: 'mentimeter', nome: 'Mentimeter', objetivos: ['aovivo'],
-    links: [['Abrir Mentimeter', 'https://www.mentimeter.com/pt-BR']], custo: 'Plano grátis com limites.',
+    id: 'mentimeter', nome: 'Mentimeter', objetivos: ['aovivo'], guia: true,
+    links: [['Abrir Mentimeter', 'https://www.mentimeter.com/pt-BR']], custo: 'Grátis: apresentações ilimitadas e até 50 participantes por mês. Os alunos entram sem conta, mas precisam de celular ou computador com internet.',
     faz: 'Enquetes, nuvem de palavras e perguntas ao vivo projetadas na tela. Os alunos respondem pelo celular, sem cadastro.',
     passos: ['Crie uma apresentação.', 'Escolha o tipo de slide: nuvem de palavras, múltipla escolha, escala ou pergunta aberta.', 'Projete na sala.', 'Os alunos entram em menti.com com o código que aparece na tela.', 'As respostas aparecem na hora, sem identificar quem respondeu.'],
     dica: 'Ótimo no começo da aula para descobrir o que a turma já sabe.',
@@ -222,8 +222,8 @@ Sugira 5 slides interativos para levantar os conhecimentos prévios:
 Para cada slide, diga o que observar nas respostas.`,
   },
   {
-    id: 'padlet', nome: 'Padlet', objetivos: ['colab'],
-    links: [['Abrir Padlet', 'https://padlet.com/']], custo: 'Plano grátis com número limitado de murais.',
+    id: 'padlet', nome: 'Padlet', objetivos: ['colab'], guia: true,
+    links: [['Abrir Padlet', 'https://padlet.com/']], custo: 'Grátis: até 3 murais, arquivos de até 20 MB, vídeos de até 2 min e áudios de até 5 min.',
     faz: 'Mural on-line onde a turma posta textos, fotos, vídeos e links. Serve para chuva de ideias, portfólio, linha do tempo e mapa.',
     passos: ['Crie uma conta.', 'Clique em "Criar um Padlet" e escolha o formato: mural, colunas, linha do tempo ou mapa.', 'Dê título e instruções no topo do mural.', 'Em Compartilhar, defina quem pode ver e postar.', 'Envie o link ou o QR code para a turma.', 'Use a moderação para aprovar posts antes de aparecerem.'],
     dica: 'O formato mapa funciona bem para registrar onde cada aluno encontrou uma espécie.',
@@ -240,7 +240,7 @@ Inclua: título do mural, formato ideal (mural, colunas, linha do tempo ou mapa)
   },
   {
     id: 'edpuzzle', nome: 'Edpuzzle', objetivos: ['video', 'quiz'],
-    links: [['Abrir Edpuzzle', 'https://edpuzzle.com/']], custo: 'Plano grátis com número limitado de vídeos.',
+    links: [['Abrir Edpuzzle', 'https://edpuzzle.com/']], custo: 'Plano grátis: até 20 atividades salvas por professor (atribuir a turmas não conta no limite).',
     faz: 'Coloca perguntas dentro de vídeos (YouTube, Khan Academy ou seus). O vídeo pausa e o aluno responde para continuar.',
     passos: ['Crie uma conta de professor.', 'Busque um vídeo ou envie o seu.', 'Corte só o trecho que interessa.', 'Adicione perguntas em pontos do vídeo (múltipla escolha, aberta ou nota).', 'Atribua à turma com prazo e impeça pular trechos.', 'Veja quem assistiu e como respondeu.'],
     dica: 'Vídeos curtos (até 6 minutos) com 3 ou 4 perguntas rendem mais.',
@@ -297,8 +297,8 @@ No fim: como o professor confere quem precisa de ajuda.`,
 Cite a fonte de cada parte.`,
   },
   {
-    id: 'canva', nome: 'Canva para Educação', objetivos: ['plano', 'colab'],
-    links: [['Abrir Canva Educação', 'https://www.canva.com/pt_br/educacao/']], custo: 'Grátis para professores verificados.',
+    id: 'canva', nome: 'Canva para Educação', objetivos: ['plano', 'colab'], guia: true,
+    links: [['Abrir Canva Educação', 'https://www.canva.com/pt_br/educacao/']], custo: 'Grátis para professores da Educação Básica verificados (e-mail institucional ou documento). Ensino Superior: veja o Canva Campus da sua instituição.',
     faz: 'Slides, infográficos, folhas de atividade e cartazes com modelos prontos e IA. Os alunos podem criar junto.',
     passos: ['Cadastre-se como professor e envie a comprovação pedida.', 'Busque um modelo (apresentação, infográfico, folha de atividade).', 'Edite textos, imagens e cores.', 'Use a IA do Canva para gerar texto ou imagens, se quiser.', 'Crie uma turma e convide os alunos para criar juntos.', 'Apresente, compartilhe o link ou baixe.'],
     dica: 'Infográficos feitos pelos alunos são uma ótima forma de avaliação.',
@@ -317,9 +317,9 @@ Cite a fonte de cada parte.`,
   },
   {
     id: 'planos', nome: 'Geradores de plano de aula', objetivos: ['plano'], guia: true,
-    links: [['Teachy', 'https://www.teachy.com.br/teachers'], ['Chalkie', 'https://chalkie.ai/'], ['Slidesgo', 'https://slidesgo.com/pt/ia/gerador-de-planos-de-aulas'], ['Buscar ensinei', busca('ensinei plano de aula IA')], ['Buscar Qconcursos Avalia', busca('Qconcursos Avalia plano de aula')]],
-    custo: 'A maioria tem plano grátis com créditos limitados.',
-    faz: 'Teachy, Chalkie, Slidesgo, ensinei e Qconcursos Avalia montam planos de aula, slides e materiais com IA.',
+    links: [['Teachy', 'https://www.teachy.com.br/teachers'], ['Chalkie', 'https://chalkie.ai/'], ['Slidesgo', 'https://slidesgo.com/pt/ia/gerador-de-planos-de-aulas'], ['Buscar ensinei', busca('ensinei plano de aula IA')]],
+    custo: 'Todas têm plano grátis limitado. Teachy: créditos limitados. ensinei: 500 créditos (TuCoins) por semana, divididos entre as ferramentas. Chalkie: 5 criações e 10 edições com IA por semana. Slidesgo: até 3 apresentações por mês.',
+    faz: 'Teachy, ensinei, Chalkie e Slidesgo montam planos de aula, slides, provas e materiais com IA. O ChatGPT e o Gemini também servem e têm versão grátis com mais folga de uso.',
     passos: ['Escolha uma das ferramentas abaixo.', 'Cadastre-se com e-mail e senha ou com a conta Google (o cadastro é parecido em todas).', 'Informe série, matéria, tema e duração da aula.', 'Revise o plano: objetivos, tempo de cada etapa e avaliação.', 'Exporte ou copie para o modelo da sua escola.'],
     dica: 'A Teachy alinha os planos à BNCC. Sem cadastro, use o prompt pronto direto numa IA.',
     sim: [
@@ -434,8 +434,8 @@ Inclua: pergunta-problema, ficha de campo (nome popular, nome científico sugeri
 5 paradas (lugares reais), e para cada uma: nome do lugar, o que observar, 1 pergunta para a turma e 1 curiosidade. Termine com uma pergunta que ligue todas as paradas.`,
   },
   {
-    id: 'phet', nome: 'PhET Simulações', materias: ['Física', 'Química', 'Matemática', 'Ciências', 'Biologia'], objetivos: ['simulacao'],
-    links: [['Abrir PhET em português', 'https://phet.colorado.edu/pt_BR/']], custo: 'Grátis.',
+    id: 'phet', nome: 'PhET Simulações', materias: ['Física', 'Química', 'Matemática', 'Ciências', 'Biologia'], objetivos: ['simulacao'], guia: true,
+    links: [['Abrir PhET em português', 'https://phet.colorado.edu/pt_BR/']], custo: 'Grátis, em português. Alguns recursos para professores pedem conta grátis.',
     faz: 'Simulações interativas de Física, Química, Matemática, Biologia e Ciências da Terra. Rodam no navegador.',
     passos: ['Busque uma simulação pelo tema ou pela matéria.', 'Teste antes da aula para saber o que cada controle faz.', 'Projete na sala ou mande o link para os alunos.', 'Guie a exploração com um roteiro de perguntas.'],
     dica: 'Peça que o aluno preveja o resultado antes de mexer na simulação.',
@@ -504,5 +504,182 @@ Atividade:
     prompt: a => `Liste 10 termos-chave sobre "${a.tema}" (${a.materia}, ${a.serie}) que a turma deveria aprender também em Libras.
 
 Para cada termo: definição em linguagem simples (até 12 palavras) e uma frase-exemplo curta, na ordem direta, boa para tradução em Libras.`,
+  },
+  // ---------- Novas do Mini Guia (versão atualizada) ----------
+  {
+    id: 'biorender', nome: 'BioRender', materias: ['Ciências', 'Biologia'], objetivos: ['plano'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir BioRender', 'https://www.biorender.com/']], custo: 'Plano grátis: até 3 ilustrações no total por conta (não por dia). Depois disso, só no plano pago.',
+    faz: 'Cria ilustrações científicas com uma biblioteca de células, organelas, tecidos, órgãos e moléculas. Serve para esquemas, ciclos e processos biológicos.',
+    passos: ['Crie uma conta grátis em biorender.com.', 'Comece por um modelo pronto ou por uma tela em branco.', 'Arraste elementos da biblioteca (células, organelas, moléculas...) para a tela.', 'Edite cores, tamanhos e legendas; se quiser, insira imagens suas.', 'Use a IA para gerar ilustrações, se a sua conta permitir.', 'Baixe a imagem e coloque nos slides ou na prova.'],
+    dica: 'O site está em inglês (o tradutor do navegador ajuda, mas alguns termos ficam em inglês). Quem já usa o Canva se acha rápido. Planeje bem: são só 3 ilustrações grátis.',
+    sim: [
+      ['Início', 'Comece uma ilustração.', '*Escolher um modelo|Assinar o plano pago|Sair'],
+      ['Biblioteca', 'Procure um elemento.', 'campo:mitocôndria'],
+      ['Tela', 'Como montar o esquema da célula?', '*Arrastar os elementos da biblioteca|Desenhar tudo à mão|Digitar um texto longo'],
+      ['Limite', 'O plano grátis permite quantas ilustrações?', '3 por dia|*3 no total por conta|Ilimitadas'],
+    ],
+    prompt: a => `Vou criar uma ilustração científica sobre "${a.tema}" para o ${a.serie} (${a.materia}).
+
+Descreva o esquema ideal: título, lista dos elementos a desenhar (células, organelas, moléculas...), onde posicionar cada um, setas que mostram o processo, legendas curtas (até 6 palavras) e as cores sugeridas. Termine com 3 perguntas que o aluno responde olhando a figura.`,
+  },
+  {
+    id: 'virtualscope', nome: 'VirtualScope (microscópio virtual)', materias: ['Ciências', 'Biologia'], objetivos: ['simulacao'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir VirtualScope', 'https://virtualscope.dbi.udel.edu/index.html']], custo: 'Grátis.',
+    faz: 'Microscópio virtual da Universidade de Delaware, com os mesmos controles de um microscópio real. Os alunos treinam o manuseio antes da aula prática no laboratório.',
+    passos: ['Abra o VirtualScope no navegador.', 'Assista ao vídeo tutorial de cerca de 7 minutos sobre o microscópio composto.', 'Treine os controles: lentes objetivas, foco e iluminação.', 'Explore as estruturas microscópicas disponíveis.', 'Peça que os alunos descrevam e desenhem o que observam.'],
+    dica: 'Use antes da aula prática: os alunos chegam ao laboratório já sabendo mexer no microscópio.',
+    sim: [
+      ['Microscópio', 'Comece pela menor ampliação. O que usar?', '*Objetiva de menor aumento|Objetiva de maior aumento|Tirar a lâmina'],
+      ['Foco', 'A imagem está borrada. O que ajustar?', '*O foco|A cor da tela|O nome do arquivo'],
+      ['Observação', 'O que os alunos fazem ao ver a estrutura?', 'Só olham|*Descrevem e desenham|Fecham o programa'],
+    ],
+    prompt: a => `Vou usar um microscópio virtual antes da aula prática de ${a.materia} sobre "${a.tema}" com o ${a.serie}.
+
+Crie um roteiro de 40 minutos: objetivo, passo a passo de uso do microscópio (da menor para a maior ampliação), 3 estruturas para observar e desenhar, ficha de registro (ampliação, o que vi, desenho) e 4 perguntas de conclusão.`,
+  },
+  {
+    id: 'merlin', nome: 'Merlin Bird ID', materias: ['Ciências', 'Biologia'], objetivos: ['campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir Merlin Bird ID', 'https://merlin.allaboutbirds.org/']], custo: 'Grátis. Funciona sem internet depois de baixar o pacote de aves da região.',
+    faz: 'Aplicativo que identifica aves pelo canto (Sound ID), por foto (Photo ID) ou por perguntas sobre tamanho, cor e comportamento.',
+    passos: ['Instale o Merlin Bird ID e permita acesso à localização.', 'Baixe o pacote de aves da sua região (reúne imagens, cantos e informações).', 'Na tela inicial, escolha: Sound ID, Photo ID, Step by Step ID ou Explore.', 'Sound ID: permita o microfone, toque para gravar e deixe o app ouvir as aves; depois pare para ver as sugestões.', 'Photo ID: fotografe a ave ou escolha uma imagem da galeria.', 'Step by Step ID: informe local e data e responda às perguntas.', 'Confira a espécie sugerida (fotos e cantos) e, se bater, toque em "Essa é a minha ave" para salvar.'],
+    dica: 'Pode errar, principalmente com muito ruído ou cantos parecidos. Baixe o pacote antes de sair a campo e peça que os alunos comparem com outras fontes.',
+    sim: [
+      ['Antes do campo', 'Sem internet no local da atividade. O que fazer antes?', '*Baixar o pacote de aves da região|Nada|Desinstalar o app'],
+      ['Tela inicial', 'Quer identificar pelo canto.', '*Sound ID|Photo ID|Explore'],
+      ['Gravação', 'Há muito barulho de carro. Pode dar problema?', 'Nunca dá|*Sim, o ruído atrapalha a identificação|Só com chuva'],
+      ['Resultado', 'Apareceu uma sugestão de espécie. E agora?', 'Aceitar sem olhar|*Comparar fotos e canto e confirmar|Apagar o app'],
+    ],
+    prompt: a => `Planeje uma atividade de observação de aves no entorno da escola para o ${a.serie} (${a.materia}, tema: "${a.tema}"), usando um app de identificação por som, foto e perguntas.
+
+Inclua: preparação (baixar o pacote antes), regras de silêncio e respeito aos animais, divisão em duplas, ficha de registro (hora, local, canto ou foto, espécie sugerida, conferiu em outra fonte?) e 4 perguntas de discussão sobre os erros do app.`,
+  },
+  {
+    id: 'pictureinsect', nome: 'Picture Insect', materias: ['Ciências', 'Biologia'], objetivos: ['campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Buscar o app Picture Insect', busca('Picture Insect identificador de insetos app')]], custo: 'Versão grátis com restrições de uso. Não exige conta.',
+    faz: 'Aplicativo que usa IA para identificar insetos por foto e também permite pesquisar espécies pelo nome, com características e habitat.',
+    passos: ['Instale o Picture Insect na loja de aplicativos (não precisa criar conta).', 'Na tela inicial, escolha a identificação por fotografia.', 'Tire a foto pela câmera ou escolha uma imagem da galeria.', 'Confirme o envio para o app analisar e sugerir a espécie.', 'Abra o resultado e veja características, aparência e habitat.', 'Para pesquisar sem foto, use a busca pelo nome da espécie.', 'Compare com outras fontes: veja se as características e a região batem com o inseto encontrado.'],
+    dica: 'O app nem sempre considera a localização e pode sugerir espécies que não ocorrem na sua região. Use como apoio, não como resposta final.',
+    sim: [
+      ['Tela inicial', 'Encontrou um inseto. Como começar?', '*Identificação por fotografia|Pesquisar um endereço|Mudar o idioma'],
+      ['Foto', 'Qual foto ajuda mais?', 'Borrada e de longe|*Nítida e bem enquadrada|Sem inseto'],
+      ['Resultado', 'O app sugeriu uma espécie que não vive no Brasil. O que fazer?', 'Aceitar|*Conferir em outras fontes e na distribuição geográfica|Ignorar a foto'],
+    ],
+    prompt: a => `Crie uma atividade de investigação com insetos para o ${a.serie} (${a.materia}, tema: "${a.tema}") usando um app de identificação por foto.
+
+Inclua: como fotografar sem machucar o animal, ficha de registro, um quadro para comparar a sugestão do app com uma segunda fonte, e 4 perguntas sobre os limites da identificação automática.`,
+  },
+  {
+    id: 'anatomyzone', nome: 'AnatomyZone', materias: ['Ciências', 'Biologia', 'Educação Física'], objetivos: ['video', 'simulacao'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir AnatomyZone', 'https://anatomyzone.com/']], custo: 'Grátis. O site está em inglês, mas dá para ativar legendas em português.',
+    faz: 'Videoaulas e tutoriais ilustrados de anatomia humana e neuroanatomia: cabeça, pescoço, membros, costas, tórax, abdômen e pelve.',
+    passos: ['Abra o site (em inglês).', 'Escolha a região do corpo que vai estudar.', 'Assista ao vídeo e ative as legendas em português no player.', 'Pause nas imagens para os alunos nomearem as estruturas.', 'Use como complemento das aulas de Ciências e Biologia.'],
+    dica: 'Peça que os alunos assistam em casa e tragam três estruturas e suas funções.',
+    sim: [
+      ['Site', 'O vídeo está em inglês. Como acompanhar?', '*Ativar legendas em português|Desistir|Trocar de site'],
+      ['Vídeo', 'Quer que a turma identifique a estrutura.', 'Acelerar|*Pausar na imagem|Fechar'],
+    ],
+    prompt: a => `Crie um roteiro de estudo com videoaulas de anatomia para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: o que assistir (descreva o tipo de vídeo), 6 estruturas para identificar, quadro "estrutura x função" para preencher e 3 perguntas de relação com o dia a dia.`,
+  },
+  {
+    id: 'eic', nome: 'EIC: Jogos Educativos (USP)', materias: ['Ciências', 'Biologia'], objetivos: ['jogo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir EIC', 'https://eic.ifsc.usp.br/']], custo: 'Grátis.',
+    faz: 'Coleção de jogos educativos do Espaço Interativo de Ciências (USP): genética, síntese de proteínas, células, microscopia, sistema imunológico, biodiversidade e doenças tropicais.',
+    passos: ['Abra o site do EIC.', 'Escolha o jogo pelo tema da aula.', 'Jogue antes para conhecer as regras.', 'Use na revisão do conteúdo ou como complemento da aula.', 'Peça que os alunos expliquem o que aprenderam.'],
+    dica: 'Ótimo para fechar um assunto: jogue em duplas e discuta os erros.',
+    sim: [
+      ['Site', 'Procure o jogo certo.', 'campo:síntese de proteínas'],
+      ['Jogo', 'Antes de usar com a turma:', '*Jogar e conhecer as regras|Mandar sem testar|Apagar'],
+    ],
+    prompt: a => `Vou usar um jogo educativo digital sobre "${a.tema}" em aula de ${a.materia} com o ${a.serie}.
+
+Monte: uma pergunta de abertura, instruções para jogar em duplas, 5 perguntas para discutir depois do jogo e uma atividade de registro de 5 linhas.`,
+  },
+  {
+    id: 'hhmi', nome: 'HHMI BioInteractive', materias: ['Ciências', 'Biologia'], objetivos: ['simulacao', 'video'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir BioInteractive', 'https://www.biointeractive.org/']], custo: 'Grátis. Site em inglês (dá para ativar a tradução).',
+    faz: 'Materiais gratuitos feitos com cientistas: vídeos de pesquisas reais, simulações, animações e atividades baseadas em dados. Aproxima os alunos da prática científica.',
+    passos: ['Abra o site e ative a tradução para o português no navegador.', 'Busque pelo tema (vídeos, simulações e atividades).', 'Escolha um recurso e teste antes da aula.', 'Baixe a atividade, se houver.', 'Atenção: os arquivos baixados continuam em inglês e precisam ser traduzidos à parte.'],
+    dica: 'Peça ao ChatGPT ou ao Gemini para traduzir as atividades baixadas.',
+    sim: [
+      ['Site', 'Está em inglês. O que fazer?', '*Ativar a tradução do navegador|Desistir|Trocar o idioma do computador'],
+      ['Download', 'A atividade baixada ficou em inglês. E agora?', '*Traduzir o arquivo separadamente|Nada, o site traduz sozinho|Apagar'],
+    ],
+    prompt: a => `Traduza e adapte para o ${a.serie} em português do Brasil a atividade de ${a.materia} sobre "${a.tema}" que vou colar abaixo. Mantenha os dados, simplifique termos difíceis, numere as instruções e inclua 3 perguntas de interpretação de dados no fim.
+
+Atividade:
+[cole aqui o texto em inglês]`,
+  },
+  {
+    id: 'herpetohelp', nome: 'HerpetoHelp', materias: ['Ciências', 'Biologia', 'Geografia'], objetivos: ['campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir HerpetoHelp', 'https://herpetohelp.com.br/']], custo: 'Grátis.',
+    faz: 'Reúne registros de anfíbios e répteis do Brasil. Consulta por município, estado, bioma ou área, com mapas de distribuição, espécies ameaçadas e exportação para planilha.',
+    passos: ['Abra o site.', 'Escolha o local: município, estado, bioma ou desenhe uma área.', 'Veja as espécies registradas e os mapas de distribuição.', 'Confira quais estão ameaçadas.', 'Exporte para planilha para trabalhar em sala.'],
+    dica: 'Use para listar a fauna do município da escola antes de uma atividade sobre biodiversidade local.',
+    sim: [
+      ['Consulta', 'Quer a fauna do seu município.', 'campo:Porto Alegre'],
+      ['Resultado', 'Como levar os dados para a aula?', '*Exportar para planilha|Copiar à mão|Imprimir a tela inteira'],
+    ],
+    prompt: a => `Com base numa lista de espécies de anfíbios e répteis da nossa região, crie uma atividade para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: como organizar a lista numa planilha, 5 perguntas de análise (quantas espécies, quais ameaçadas, que ambientes ocupam), um desafio de pesquisa e uma forma de apresentar os resultados.`,
+  },
+  {
+    id: 'herpetodex', nome: 'Herpetodex (anfíbios anuros)', materias: ['Ciências', 'Biologia'], objetivos: ['campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir Herpetodex', 'https://www.herpetodex.com.br/']], custo: 'Grátis.',
+    faz: 'Guia com informações e fotografias de espécies de sapos, rãs e pererecas (ordem Anura). Bom para as aulas de Zoologia.',
+    passos: ['Abra o site (ou o aplicativo).', 'Explore as espécies pelas fotografias.', 'Compare as características de sapos, rãs e pererecas.', 'Use na observação e comparação em aula de Zoologia.'],
+    dica: 'Faça uma tabela comparativa com a turma: tamanho, pele, hábitat e canto.',
+    sim: [
+      ['Guia', 'Compare duas espécies.', '*Abrir as fichas lado a lado|Escolher pela cor do site|Fechar'],
+      ['Registro', 'O que anotar?', '*Características e hábitat|Só o nome|Nada'],
+    ],
+    prompt: a => `Crie uma atividade de comparação entre três espécies de anuros (sapo, rã e perereca) para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: tabela de comparação para preencher, 5 perguntas de observação das fotografias e uma conclusão guiada sobre adaptações ao ambiente.`,
+  },
+  {
+    id: 'mapbiomas', nome: 'MapBiomas', materias: ['Ciências', 'Biologia', 'Geografia'], objetivos: ['simulacao', 'campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir MapBiomas', 'https://brasil.mapbiomas.org/']], custo: 'Grátis.',
+    faz: 'Mapas anuais de cobertura e uso da terra no Brasil, feitos com imagens de satélite. Tem gráficos, dados e infográficos sobre biomas, desmatamento, queimadas e recursos hídricos.',
+    passos: ['Abra o site do MapBiomas.', 'Veja os infográficos dos biomas brasileiros.', 'Consulte e baixe mapas com as legendas.', 'Compare as mudanças no território ao longo dos anos.', 'Peça que os alunos interpretem mapas e gráficos.'],
+    dica: 'Compare o mesmo lugar em dois anos diferentes: a mudança na paisagem fica evidente.',
+    sim: [
+      ['Mapas', 'Compare a vegetação nativa em dois anos.', '*Escolher dois anos e comparar|Olhar um único ano|Imprimir'],
+      ['Análise', 'O que os alunos fazem com o mapa?', 'Só olham|*Interpretam a legenda e explicam a mudança|Copiam'],
+    ],
+    prompt: a => `Crie uma atividade de interpretação de mapas e dados de cobertura da terra no Brasil para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: pergunta-problema, roteiro para comparar o mesmo bioma em dois anos, 5 perguntas de interpretação de mapa e gráfico e uma discussão sobre causas e impactos das atividades humanas.`,
+  },
+  {
+    id: 'novaescola', nome: 'Nova Escola: Planos de Aula', materias: ['Ciências'], objetivos: ['plano'], extra: 'Ciências', guia: true,
+    links: [['Planos de aula de Ciências', 'https://novaescola.org.br/planos-de-aula/ciencias']], custo: 'Grátis, com cadastro na plataforma.',
+    faz: 'Planos de aula prontos e alinhados à BNCC, por ano escolar e componente curricular (do 1º ao 9º ano do Ensino Fundamental, incluindo Ciências). Também tem reportagens, cursos e formações.',
+    passos: ['Cadastre-se gratuitamente na Nova Escola.', 'Abra a página de planos de aula de Ciências.', 'Filtre pelo ano escolar.', 'Leia o plano e adapte à sua turma.', 'Use as sugestões de atividades e estratégias.'],
+    dica: 'Os planos servem de ponto de partida: adapte ao seu contexto e ao tempo da sua aula.',
+    sim: [
+      ['Cadastro', 'O acesso é grátis, mas exige:', '*Um cadastro|Cartão de crédito|Nada'],
+      ['Planos', 'Filtre pelo ano.', 'campo:7º ano'],
+      ['Plano', 'Antes de aplicar:', 'Usar sem ler|*Adaptar à sua turma|Imprimir 30 cópias'],
+    ],
+    prompt: a => `Adapte um plano de aula pronto sobre "${a.tema}" (${a.materia}) para o ${a.serie}, com 50 minutos.
+
+Peça-me o texto do plano e, depois, reescreva com: tempos revistos, uma atividade em grupo, avaliação simples e uma adaptação para alunos com dificuldade.`,
+  },
+  {
+    id: 'wikiaves', nome: 'WikiAves', materias: ['Ciências', 'Biologia', 'Geografia'], objetivos: ['campo'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir WikiAves', 'https://www.wikiaves.com.br/index.php']], custo: 'Grátis.',
+    faz: 'Enciclopédia colaborativa das aves brasileiras. Pesquisa por município, fotos, mapas de distribuição, informações e gravações dos cantos.',
+    passos: ['Abra o WikiAves.', 'Pesquise as espécies registradas no município da escola.', 'Compare fotografias, características e cantos.', 'Complemente as atividades de observação da biodiversidade local.', 'Os alunos também podem conhecer como compartilhar registros fotográficos e sonoros.'],
+    dica: 'Combine com o Merlin Bird ID: o app sugere e o WikiAves confirma.',
+    sim: [
+      ['Busca', 'Quais aves vivem perto da escola?', 'campo:Porto Alegre'],
+      ['Espécie', 'Como conferir a identificação?', '*Comparar foto, mapa e canto|Só pelo nome|Não conferir'],
+    ],
+    prompt: a => `Crie uma atividade de pesquisa sobre as aves da região da escola para o ${a.serie} (${a.materia}, tema: "${a.tema}") usando uma enciclopédia colaborativa de aves.
+
+Inclua: etapas da pesquisa, ficha de registro (nome, foto, hábitat, canto), 4 perguntas de comparação e uma proposta de painel com os resultados.`,
   },
 ];

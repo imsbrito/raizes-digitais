@@ -54,3 +54,7 @@ Estes fatos aparecem nas animações (`js/demos.js`). São os que mais importam 
 - [ ] Seção "Sobre" com os nomes, o curso e a disciplina corretos.
 - [ ] Nome do site, **Raízes Digitais**: é provisório, troquem se quiserem.
 - [ ] Imagem de prévia do WhatsApp (`img/capa.png`).
+
+## 5. Conferência feita na atualização do guia (dezembro/2026)
+
+Conferido com a web: Wayground (alunos entram em wayground.com/join só com código e nome) e Edpuzzle (grátis: até 20 atividades salvas). As demais fichas extras seguem **não conferidas ferramenta por ferramenta**: confira passo a passo e limites do plano grátis antes de divulgar. As ferramentas do Mini Guia seguem o texto do guia.

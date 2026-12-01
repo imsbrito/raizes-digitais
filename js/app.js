@@ -39,10 +39,17 @@ CAMPOS.forEach(k => $(k).addEventListener('input', () => {
   if (atual) $('fi-prompt').textContent = atual.prompt(aula());
 }));
 
+// Cor e ícone de cada ficha: pelo objetivo principal (ou pela ferramenta, se tiver cor própria).
+const OBJ_COR = { quiz: '#6B3FA0', jogo: '#C75A1A', aovivo: '#2F74B0', colab: '#A8437E', video: '#B2362B', plano: '#1F5A3C', campo: '#5E8A2A', simulacao: '#1F6F8B', inclusao: '#8E2F63', gestao: '#6B5236' };
+const OBJ_ICONE = { quiz: ['i-folha', '0 0 40 64'], jogo: ['i-joaninha', '0 0 40 40'], aovivo: ['i-borboleta', '0 0 64 48'], colab: ['i-ipe', '0 0 48 48'], video: ['i-sapo', '0 0 72 48'], plano: ['i-folha', '0 0 40 64'], campo: ['i-beijaflor', '0 0 90 64'], simulacao: ['i-araucaria', '0 0 90 110'], inclusao: ['i-ipe', '0 0 48 48'], gestao: ['i-folha', '0 0 40 64'] };
+const corDe = t => OBJ_COR[t.objetivos[0]] || '#1F5A3C';
+const iconeDe = t => { const [id, vb] = OBJ_ICONE[t.objetivos[0]] || OBJ_ICONE.plano; return `<svg class="card-ico" viewBox="${vb}" aria-hidden="true"><use href="#${id}"/></svg>`; };
+const hostDe = t => { try { return new URL(t.links[0][1]).host.replace(/^www\./, ''); } catch { return ''; } };
+
 // ---------- Catálogo ----------
 let filtro = null, atual = null;
 $('chips').innerHTML = `<button class="chip" type="button" data-o="" aria-pressed="true">Todas</button>` +
-  Object.entries(OBJETIVOS).map(([o, t]) => `<button class="chip" type="button" data-o="${o}" aria-pressed="false">${esc(t)}</button>`).join('');
+  Object.entries(OBJETIVOS).filter(([o]) => FERRAMENTAS.some(t => t.guia && t.objetivos.includes(o))).map(([o, t]) => `<button class="chip" type="button" data-o="${o}" aria-pressed="false">${esc(t)}</button>`).join('');
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   filtro = b.dataset.o || null;
@@ -59,18 +66,20 @@ const servePara = (t, m) => !m || !t.materias || t.materias.includes(m);
 function renderGrade() {
   const q = semAcento($('busca').value.trim());
   const materia = $('materia').value;
-  const lista = FERRAMENTAS.filter(t => (!filtro || t.objetivos.includes(filtro)) && servePara(t, materia) &&
+  const lista = FERRAMENTAS.filter(t => t.guia && (!filtro || t.objetivos.includes(filtro)) && servePara(t, materia) &&
     (!q || semAcento([t.nome, t.faz, t.extra || '', ...t.objetivos.map(o => OBJETIVOS[o])].join(' ')).includes(q)));
   $('contagem').textContent = `${lista.length} ${lista.length === 1 ? 'ferramenta' : 'ferramentas'}`;
   $('grade').innerHTML = lista.length ? lista.map(t => `
-    <button class="card" type="button" data-id="${t.id}">
+    <button class="card" type="button" data-id="${t.id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}
       <span class="tags">${t.objetivos.map(o => `<span class="tag">${esc(OBJETIVOS[o])}</span>`).join('')}${t.extra ? `<span class="tag bio">${esc(t.extra)}</span>` : ''}</span>
       <span class="card-nome">${esc(t.nome)}</span>
       <span class="card-faz">${esc(t.faz)}</span>
       <span class="card-pe">${t.guia ? '<span class="selo">Do mini guia</span>' : ''}<span class="abrir">▶ Ver funcionando</span></span>
     </button>`).join('') : '<p class="vazio">Nenhuma ferramenta com esse filtro. Escolha "Todas" ou tente outra palavra.</p>';
 }
-$('grade').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); });
+const clicarCard = e => { const b = e.target.closest('.card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); };
+$('grade').addEventListener('click', clicarCard);
+$('grade-mais').addEventListener('click', clicarCard);
 
 // ---------- Ficha ----------
 const ABAS = [['aba-demo', 'pn-demo'], ['aba-tutorial', 'pn-tutorial'], ['aba-sim', 'pn-sim'], ['aba-prompt', 'pn-prompt']];
@@ -126,16 +135,16 @@ function simular(t) {
     const [tela, missao, ops] = t.sim[i];
     const campo = ops.startsWith('campo:');
     const opcoes = campo ? [] : ops.split('|').map(o => ({ txt: o.replace(/^\*/, ''), certa: o.startsWith('*') }));
-    pn.innerHTML = `<div class="sim">
+    pn.innerHTML = `<div class="sim" style="--marca:${corDe(t)}">
       <div class="sim-prog" aria-label="Etapa ${i + 1} de ${t.sim.length}">${t.sim.map((_, k) => `<span class="${k < i ? 'feito' : k === i ? 'agora' : ''}"></span>`).join('')}</div>
       <div class="sim-tela">
-        <div class="sim-barra"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span><span>Treino · ${esc(t.nome)}</span><b>${esc(tela)}</b></div>
-        <div class="sim-corpo">
+        <div class="sim-barra"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span><span class="sim-url">${esc(hostDe(t) || t.nome)}</span><b>${esc(tela)}</b></div>
+        <div class="sim-mesa"><div class="sim-lado" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="sim-corpo">
           <p class="sim-missao"><span>Missão ${i + 1}</span>${esc(missao)}</p>
           ${campo
             ? `<form class="sim-campo" id="sim-form"><label class="vis-oculto" for="sim-in">Sua resposta</label><input id="sim-in" placeholder="${esc(ops.slice(6))}" autocomplete="off"><button class="btn primario" type="submit">Continuar</button></form>`
             : `<div class="sim-ops">${opcoes.map((o, k) => `<button type="button" class="sim-op" data-k="${k}">${esc(o.txt)}</button>`).join('')}</div>`}
-        </div>
+        </div></div>
       </div>
       <p class="sim-retorno" id="sim-ret" role="status"></p>
     </div>`;
@@ -219,3 +228,23 @@ FERRAMENTAS.forEach(t => t.sim.forEach(([, m, o]) => {
   if (!o.startsWith('campo:')) console.assert(o.split('|').filter(x => x.startsWith('*')).length === 1, `Simulador de ${t.id}: "${m}" precisa de exatamente uma opção certa`);
 }));
 console.assert(FERRAMENTAS.every(t => t.prompt(aula()).includes(aula().tema)), 'Prompt sem o tema da aula');
+
+// ---------- Página "Mais ferramentas" ----------
+// Ferramentas que não estão no Mini Guia ficam numa página à parte (#mais), fora da página inicial.
+const extras = FERRAMENTAS.filter(t => !t.guia);
+$('grade-mais').innerHTML = extras.map(t => `
+  <button class="card" type="button" data-id="${t.id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}
+    <span class="tags">${t.objetivos.map(o => `<span class="tag">${esc(OBJETIVOS[o])}</span>`).join('')}</span>
+    <span class="card-nome">${esc(t.nome)}</span>
+    <span class="card-faz">${esc(t.faz)}</span>
+    <span class="card-pe"><span class="abrir">▶ Ver funcionando</span></span>
+  </button>`).join('');
+$('contagem-mais').textContent = `${extras.length} ferramentas`;
+function rota() {
+  const mais = location.hash === '#mais';
+  document.querySelectorAll('.hero, #equipe, #ferramentas, #ia, #sobre').forEach(el => { el.hidden = mais; });
+  $('mais').hidden = !mais;
+  if (mais) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', rota);
+rota();

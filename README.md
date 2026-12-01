@@ -1,6 +1,6 @@
 # Raízes Digitais
 
-Site para professores: catálogo de 25 ferramentas digitais para a sala de aula. Cada ferramenta tem uma **demonstração animada e interativa** (estilo videoaula), tutorial, treino e prompt pronto. O **laboratório de IA** transforma o PDF ou o tema da aula em quiz jogável, ligar pares, prova, trabalho em grupo ou resumo.
+Site para professores: catálogo de 23 ferramentas digitais do Mini Guia (mais 14 ferramentas extras numa página à parte, em `#mais`) para a sala de aula. Cada ferramenta tem uma **demonstração animada e interativa** (estilo videoaula), tutorial, treino e prompt pronto. O **laboratório de IA** transforma o PDF ou o tema da aula em quiz jogável, ligar pares, prova, trabalho em grupo ou resumo.
 
 Feito a partir do *Mini Guia: Criando Atividades Didáticas com Inteligência Artificial*, de Raquel da Silva Henrique e Renata Lopes Casara (Licenciatura em Ciências Biológicas, UFRGS).
 
@@ -12,8 +12,10 @@ Feito a partir do *Mini Guia: Criando Atividades Didáticas com Inteligência Ar
 | `js/config.js` | **Configuração**: endereço da IA grátis e código do contador de visitas |
 | `img/capa.png` | Imagem que aparece quando o link é compartilhado no WhatsApp |
 | `REVISAO.md` | Lista para a Raquel e a Renata conferirem o conteúdo |
+| `GRAVACAO-VOZ.md` | Texto para Raquel e Renata gravarem a voz (narração das demonstrações) |
 | `css/style.css` | Visual geral (cores, fontes, layout) |
 | `css/demos.css` | Visual das demonstrações |
+| `css/bio.css` | Visual de biologia e universidade: faixa da UFRGS, fauna e flora, créditos das autoras, telas de treino |
 | `js/ferramentas.js` | **O catálogo**: ferramentas, tutoriais, treinos e prompts. Para adicionar ou corrigir uma ferramenta, mexa aqui |
 | `js/demos.js` | As demonstrações animadas e o player |
 | `js/app.js` | Catálogo, ficha com abas e treino |
@@ -86,7 +88,7 @@ O site é servido de graça pelo GitHub Pages, direto da branch `main`. Cada env
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=7` viram `?v=8`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=10` viram `?v=11`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```

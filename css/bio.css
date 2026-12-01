@@ -1,0 +1,128 @@
+/* Camada visual "biologia + universidade": faixa institucional, ilustrações de fauna e flora, créditos das autoras,
+   fichas e telas de treino mais ricas. Vem depois de style.css e demos.css. */
+:root {
+  --marca: var(--mata);
+  --ouro: #C99A1C; --terra: #8A5A33; --agua: #2F74B0; --vinho: #8E2F63;
+}
+
+/* ---------- Faixa institucional ---------- */
+.inst { background: var(--mata); color: var(--sobre-mata); font-size: .82rem; letter-spacing: .02em; }
+.inst-in { max-width: 1120px; margin-inline: auto; padding: 7px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; justify-content: space-between; }
+.inst b { font-family: var(--titulo); font-weight: 700; font-size: .95rem; letter-spacing: .01em; }
+.inst span { opacity: .88; }
+.inst svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+
+.topo-autoras { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--suave); border: 1px solid var(--linha); border-radius: 999px; padding: 4px 12px 4px 6px; text-decoration: none; background: var(--cartao); }
+.topo-autoras svg { width: 22px; height: 22px; }
+.topo-autoras b { color: var(--tinta); }
+.topo-autoras:hover { border-color: var(--folha); }
+@media (max-width: 760px) { .topo-autoras { display: none; } }
+
+/* ---------- Ilustrações (sprite em #sprite) ---------- */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i { display: inline-block; flex-shrink: 0; }
+.fauna { position: absolute; pointer-events: none; }
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(ellipse at 88% 105%, color-mix(in srgb, var(--broto) 70%, transparent), transparent 62%),
+  radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--ipe) 18%, transparent), transparent 40%),
+  var(--papel); }
+.hero-cena { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-in, .trilha { position: relative; z-index: 1; }
+.hero-cena .f { position: absolute; }
+.f-borb1 { width: 74px; top: 22%; right: 40%; color: var(--ipe); animation: voo 7s ease-in-out infinite; }
+.f-borb2 { width: 46px; top: 58%; right: 8%; color: var(--flor); animation: voo 9s ease-in-out -3s infinite; }
+.f-beija { width: 120px; top: 16%; right: 11%; color: var(--folha); animation: voo 6s ease-in-out -1s infinite; }
+.f-sapo { width: 78px; top: 72%; right: 27%; color: var(--musgo); }
+.f-joa { width: 30px; bottom: 90px; left: 3%; color: #C8372D; }
+.f-fol1 { width: 64px; bottom: -6px; left: -6px; color: var(--folha); transform: rotate(18deg); opacity: .5; }
+.f-fol2 { width: 90px; bottom: -14px; left: 40px; color: var(--mata); transform: rotate(-12deg); opacity: .32; }
+.f-fol3 { width: 70px; top: 40px; left: -18px; color: var(--musgo); transform: rotate(120deg); opacity: .28; }
+.f-arau { width: 120px; bottom: 0; right: 1%; color: var(--caule); opacity: .55; }
+@keyframes voo { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(-14px, -12px) rotate(4deg); } }
+@media (max-width: 820px) { .f-beija, .f-arau, .f-sapo { display: none; } .f-borb1 { right: 12%; top: 8%; } }
+
+/* ---------- Autoras ---------- */
+.autoras-faixa { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: stretch; }
+.autora-mini { display: flex; align-items: center; gap: 10px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px 18px 18px 999px; padding: 6px 18px 6px 8px; box-shadow: 0 6px 16px -12px color-mix(in srgb, var(--mata) 60%, transparent); }
+.autora-mini svg { width: 40px; height: 40px; }
+.autora-mini b { display: block; font-family: var(--titulo); font-size: 1.05rem; line-height: 1.15; }
+.autora-mini small { color: var(--suave); font-size: .78rem; }
+.por { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--suave); }
+
+.equipe { background: linear-gradient(180deg, var(--mata), color-mix(in srgb, var(--mata) 82%, #000)); color: var(--sobre-mata); position: relative; overflow: hidden; border-block: 4px solid var(--ipe); }
+.equipe-in { max-width: 1120px; margin-inline: auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 26px; position: relative; z-index: 1; }
+.equipe .rotulo { color: var(--ipe); }
+.equipe h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); max-width: 26ch; }
+.equipe .lede { color: color-mix(in srgb, var(--sobre-mata) 82%, transparent); }
+.equipe-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.autora { background: color-mix(in srgb, #fff 94%, var(--mata)); color: #15301F; border-radius: 6px 28px 6px 28px; padding: 22px; display: flex; gap: 18px; align-items: center; box-shadow: 0 18px 30px -22px #000; }
+.autora svg { width: 78px; height: 78px; flex-shrink: 0; }
+.autora h3 { font-size: 1.55rem; }
+.autora p { color: #4D6555; font-size: .95rem; }
+.autora .papel { display: inline-block; margin-top: 6px; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--folha); border-radius: 999px; padding: 2px 10px; }
+.equipe-fundo { position: absolute; inset: 0; pointer-events: none; opacity: .13; }
+.equipe-fundo .i { position: absolute; color: #fff; }
+
+/* ---------- Seções ---------- */
+body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M20 98C8 80 8 52 20 38c12 14 12 42 0 60z' fill='%233E9A62' fill-opacity='.045'/%3E%3Cpath d='M86 40c-8-12-8-30 0-40 8 10 8 28 0 40z' fill='%237E9C3A' fill-opacity='.05'/%3E%3Ccircle cx='96' cy='96' r='4' fill='%23E5AE10' fill-opacity='.08'/%3E%3C/svg%3E"); }
+.sec-cab .rotulo { display: inline-flex; align-items: center; gap: 8px; }
+.sec-cab .rotulo::before { content: ""; width: 26px; height: 2px; background: var(--folha); border-radius: 2px; }
+.sec-cab h2::after { content: ""; display: block; width: 70px; height: 10px; margin-top: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='10' viewBox='0 0 70 10'%3E%3Cpath d='M0 5h46' stroke='%233E9A62' stroke-width='2'/%3E%3Cpath d='M50 5C54 0 60 0 64 2c-2 4-8 6-14 3z' fill='%233E9A62'/%3E%3Cpath d='M54 6c4 3 10 3 14 1' fill='none' stroke='%23E5AE10' stroke-width='2'/%3E%3C/svg%3E") no-repeat; }
+
+/* ---------- Fichas do catálogo ---------- */
+.card { border-radius: 6px 26px 6px 26px; border-top: 4px solid var(--marca-card, var(--folha)); background-image: linear-gradient(180deg, color-mix(in srgb, var(--broto) 22%, transparent), transparent 55%); }
+.card::after { display: none; }
+.card-ico { position: absolute; right: 10px; top: 10px; width: 38px; height: 38px; color: var(--marca-card, var(--folha)); opacity: .85; }
+.card .tags { padding-right: 46px; }
+.card-nome { font-size: 1.28rem; }
+.card:hover .card-ico { transform: rotate(-8deg) scale(1.08); }
+.card-ico { transition: transform .25s; }
+
+/* ---------- Ficha aberta ---------- */
+.ficha .fi-cab { border-bottom: 2px solid var(--linha); padding-bottom: 12px; position: relative; }
+.ficha .fi-cab h2 { color: var(--mata); }
+.ficha .custo { background: var(--faixa); border-left: 4px solid var(--ipe); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+
+/* ---------- Telas de demonstração ---------- */
+.demo-palco { background: linear-gradient(180deg, color-mix(in srgb, var(--broto) 26%, var(--papel)), var(--papel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--folha) 15%, transparent); }
+.d-tela { border-radius: 12px; padding-top: 38px; box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--mata) 70%, #000); overflow: hidden; }
+.d-tela::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: var(--marca); }
+.d-tela::after { content: ""; position: absolute; left: 10px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .85; box-shadow: 13px 0 0 #fff, 26px 0 0 #fff; }
+.d-tela .d-rot { color: #fff; left: 62px; top: 5px; font-size: .7rem; z-index: 1; }
+.d-cel { box-shadow: 0 16px 26px -18px #000; border-color: #1c2b22; }
+.d-cel::before { content: ""; position: absolute; top: 5px; left: 50%; width: 38px; height: 4px; border-radius: 3px; background: #1c2b22; transform: translateX(-50%); }
+.d-item { display: grid; gap: 1px; background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--folha); border-radius: 6px 10px 10px 6px; padding: 7px 12px; text-align: left; }
+.d-item small { color: var(--suave); }
+.d-ondas { display: flex; align-items: center; justify-content: center; gap: 4px; height: 90px; }
+.d-ondas i { width: 6px; height: 14px; border-radius: 3px; background: var(--folha); animation: onda 1s ease-in-out calc(var(--i) * -.09s) infinite; }
+@keyframes onda { 0%, 100% { height: 12px; } 50% { height: 74px; } }
+
+/* ---------- Treino (simulador) ---------- */
+.sim-tela { border: 0; border-radius: 14px; background: var(--cartao); box-shadow: 0 18px 34px -24px color-mix(in srgb, var(--mata) 80%, #000), 0 0 0 1.5px var(--linha); }
+.sim-barra { background: color-mix(in srgb, var(--marca) 14%, var(--cartao)); border-bottom: 2px solid var(--marca); padding: 9px 14px; gap: 12px; flex-wrap: nowrap; }
+.sim-barra .bolinhas i { background: var(--marca); opacity: .8; }
+.sim-url { flex: 1; min-width: 0; background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 2px 12px; font-size: .78rem; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sim-barra b { margin-left: 0; background: var(--marca); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: .78rem; white-space: nowrap; }
+.sim-mesa { display: grid; grid-template-columns: 54px minmax(0, 1fr); min-height: 230px; }
+.sim-lado { background: color-mix(in srgb, var(--marca) 9%, var(--faixa)); border-right: 1px solid var(--linha); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; }
+.sim-lado i { width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--marca) 22%, var(--cartao)); }
+.sim-lado i:first-child { background: var(--marca); }
+.sim-corpo { background: var(--cartao); padding: 22px; gap: 18px; }
+.sim-missao { font-size: 1.12rem; }
+.sim-missao span { display: inline-block; justify-self: start; background: var(--ipe); color: #15301F; border-radius: 999px; padding: 1px 12px; margin-bottom: 4px; }
+.sim-op { border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--marca) 40%, var(--linha)); background: color-mix(in srgb, var(--marca) 5%, var(--cartao)); font-weight: 700; padding: 11px 18px; box-shadow: 0 3px 0 color-mix(in srgb, var(--marca) 30%, var(--linha)); transition: transform .1s, box-shadow .1s; }
+.sim-op:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--marca); }
+.sim-op:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.sim-campo input { border: 1.5px solid var(--marca); border-radius: 10px; padding: 10px 14px; font: inherit; background: var(--cartao); color: inherit; }
+.sim-prog span { height: 8px; border-radius: 4px; }
+.sim-prog .agora { background: var(--ipe); }
+@media (max-width: 520px) { .sim-mesa { grid-template-columns: 1fr; } .sim-lado { display: none; } .sim-url { display: none; } }
+
+/* ---------- Rodapé ---------- */
+.rodape { border-top: 4px solid var(--ipe); background: var(--mata); color: var(--sobre-mata); max-width: none; text-align: center; padding-block: 28px; }
+.rodape a { color: var(--ipe); }
+.rodape .rod-nomes { font-family: var(--titulo); font-size: 1.15rem; font-weight: 700; }
+.rodape p + p { margin-top: 4px; opacity: .85; font-size: .9rem; }
+
+/* Sobre */
+.sobre-txt { border-left: 4px solid var(--folha); padding-left: 18px; }

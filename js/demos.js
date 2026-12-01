@@ -316,29 +316,40 @@ const chatIA = t => {
 // ---------- Identificação pela câmera (Seek, iNaturalist, Pl@ntNet) ----------
 const flor = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 160V80" class="caule"/><path d="M80 120c-20-4-30-16-32-30 16 2 28 12 32 30zM80 105c18-6 26-18 26-32-14 4-24 14-26 32z" class="folha"/>
   ${[0, 72, 144, 216, 288].map(a => `<ellipse cx="80" cy="52" rx="14" ry="26" transform="rotate(${a} 80 70)" class="petala"/>`).join('')}<circle cx="80" cy="70" r="9" class="miolo"/></svg>`;
+const joaninha = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M20 140c20-6 40-8 60-8s40 2 60 8" class="caule"/><ellipse cx="80" cy="92" rx="38" ry="34" fill="#C8372D"/><path d="M80 58v68" stroke="#15301F" stroke-width="3"/><circle cx="80" cy="56" r="14" fill="#15301F"/><circle cx="64" cy="82" r="6" fill="#15301F"/><circle cx="96" cy="82" r="6" fill="#15301F"/><circle cx="60" cy="104" r="5" fill="#15301F"/><circle cx="100" cy="104" r="5" fill="#15301F"/><path d="M72 44c-6-10-12-12-16-12M88 44c6-10 12-12 16-12" stroke="#15301F" stroke-width="2.5" fill="none"/></svg>`;
+const ave = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M10 138h140" class="caule"/><path d="M40 138c0-50 20-78 56-78 18 0 30 10 36 24l16 6-16 8c-4 30-26 40-92 40z" fill="#E5AE10"/><path d="M96 60c-8-12 2-26 16-22-6 6-4 12 4 16z" fill="#15301F"/><path d="M60 130c-6-30 4-52 30-60-6 26-8 44-6 60z" fill="#7B5A1C"/><circle cx="116" cy="70" r="3.5" fill="#15301F"/></svg>`;
+const CAM = {
+  base: { obj: flor, trilha: 'Plantas › Bignoniaceae › Handroanthus', ok: 'Isso! Flores amarelas em cacho e alta semelhança.', erro: 'Pouco provável: a semelhança é baixa. Compare a cor da flor.',
+    sug: [['Ipê-amarelo', 'Handroanthus albus', 86], ['Ipê-branco', 'Tabebuia roseoalba', 9], ['Caroba', 'Jacaranda micrantha', 3]],
+    l0: 'Abra o app e aponte a câmera para a planta, o bicho ou o fungo, bem enquadrado.' },
+  pictureinsect: { obj: joaninha, trilha: 'Insetos › Coleoptera › Coccinellidae', ok: 'Isso! Élitros vermelhos com pontos pretos. Falta conferir se ela ocorre na sua região.', erro: 'Pouco provável: confira o formato do corpo e o número de pontos.',
+    sug: [['Joaninha-de-sete-pontos', 'Coccinella septempunctata', 78], ['Joaninha-asiática', 'Harmonia axyridis', 14], ['Besouro-de-folha', 'Chrysomelidae', 5]],
+    l0: 'Abra o Picture Insect, escolha a identificação por fotografia e tire a foto do inseto (ou escolha uma da galeria).' },
+};
 const camera = t => {
-  const sug = [['Ipê-amarelo', 'Handroanthus albus', 86], ['Ipê-branco', 'Tabebuia roseoalba', 9], ['Caroba', 'Jacaranda micrantha', 3]];
+  const d = CAM[t.id] || CAM.base, sug = d.sug;
   const fim = {
     seek: ['Cada descoberta vira um distintivo. Os alunos colecionam conquistas enquanto exploram o pátio.', '<div class="d-centro"><div class="d-selo">🌼<b>Botânico iniciante</b><small>5 plantas encontradas</small></div></div>'],
     inaturalist: ['A observação vai para um mapa público, e pessoas da comunidade confirmam ou corrigem a identificação.', '<div class="d-mapa"><span class="d-pino">📍</span><div class="d-card-obs"><b>Ipê-amarelo</b><small>Pátio da escola · hoje</small><span class="surge">✔ Iara concorda</span><span class="surge">✔ especialista concorda</span><em class="surge">Grau de pesquisa</em></div></div>'],
-    plantnet: ['Compare a foto com as imagens de referência antes de confirmar. A flor costuma dar mais certeza que a folha.', `<div class="d-ref">${[1, 2, 3, 4].map(() => `<div class="surge">${flor}</div>`).join('')}</div>`],
+    plantnet: ['Compare a foto com as imagens de referência antes de confirmar. A flor costuma dar mais certeza que a folha.', `<div class="d-ref">${[1, 2, 3, 4].map(() => `<div class="surge">${d.obj}</div>`).join('')}</div>`],
+    pictureinsect: ['Abra o resultado para ver características e habitat e compare com outras fontes: o app pode sugerir espécies que não ocorrem na sua região.', '<div class="d-centro"><div class="d-selo">🐞<b>Confira a distribuição</b><small>Use como apoio, não como resposta final</small></div></div>'],
   }[t.id];
   return [
-    { leg: 'Abra o app e aponte a câmera para a planta, o bicho ou o fungo, bem enquadrado.', dur: 5000,
-      cena: p => { p.innerHTML = cel(`<div class="d-visor">${flor}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>`, 'Câmera do app'); } },
+    { leg: d.l0, dur: 5000,
+      cena: p => { p.innerHTML = cel(`<div class="d-visor">${d.obj}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>`, 'Câmera do app'); } },
     { leg: 'O app analisa a imagem e sugere quem é: primeiro o grupo maior, depois família, gênero e espécie, com a porcentagem de semelhança.', dur: 8000,
       cena: (p, c) => {
-        p.innerHTML = `<div class="d-duo">${cel(`<div class="d-visor lendo">${flor}<div class="d-scan"></div></div>`, 'Câmera do app')}
-          ${tela(`<p class="d-trilha-tax surge">Plantas › Bignoniaceae › Handroanthus</p>${sug.map(([n, s, v]) => `<div class="d-sug surge"><b>${n}</b> <i>${s}</i><span><b style="--v:${v}%"></b></span><em>${v}%</em></div>`).join('')}`, 'Sugestões')}</div>`;
+        p.innerHTML = `<div class="d-duo">${cel(`<div class="d-visor lendo">${d.obj}<div class="d-scan"></div></div>`, 'Câmera do app')}
+          ${tela(`<p class="d-trilha-tax surge">${d.trilha}</p>${sug.map(([n, s, v]) => `<div class="d-sug surge"><b>${n}</b> <i>${s}</i><span><b style="--v:${v}%"></b></span><em>${v}%</em></div>`).join('')}`, 'Sugestões')}</div>`;
         surgir(p, '.surge', c, 700); c.t(900, () => p.querySelectorAll('[style*="--v"]').forEach(e => e.classList.add('cresce')));
       } },
     { leg: 'Sua vez: olhe a foto e escolha a sugestão mais provável.', sua: true,
       cena: (p, c) => {
-        p.innerHTML = `<div class="d-duo">${cel(`<div class="d-visor">${flor}</div>`, 'Sua foto')}${tela(`<div class="d-opcoes">${sug.map(([n, s, v], i) => `<button type="button" data-i="${i}"><b>${n}</b> <i>${s}</i> · ${v}%</button>`).join('')}</div><p class="d-fb" id="d-fb"></p>`, 'Qual é?')}</div>`;
+        p.innerHTML = `<div class="d-duo">${cel(`<div class="d-visor">${d.obj}</div>`, 'Sua foto')}${tela(`<div class="d-opcoes">${sug.map(([n, s, v], i) => `<button type="button" data-i="${i}"><b>${n}</b> <i>${s}</i> · ${v}%</button>`).join('')}</div><p class="d-fb" id="d-fb"></p>`, 'Qual é?')}</div>`;
         q(p, '.d-opcoes').onclick = e => {
           const b = e.target.closest('button'); if (!b) return;
-          if (b.dataset.i === '0') { b.classList.add('ok'); q(p, '#d-fb').textContent = 'Isso! Flores amarelas em cacho e alta semelhança.'; q(p, '.d-opcoes').onclick = null; c.feito(); }
-          else { b.classList.add('nao'); q(p, '#d-fb').textContent = 'Pouco provável: a semelhança é baixa. Compare a cor da flor.'; }
+          if (b.dataset.i === '0') { b.classList.add('ok'); q(p, '#d-fb').textContent = d.ok; q(p, '.d-opcoes').onclick = null; c.feito(); }
+          else { b.classList.add('nao'); q(p, '#d-fb').textContent = d.erro; }
         };
       } },
     { leg: fim[0], dur: 6500, cena: (p, c) => { p.innerHTML = tela(fim[1], t.nome); surgir(p, '.surge', c, 700); } },
@@ -588,6 +599,76 @@ const editorModelo = t => {
   ];
 };
 
+// ---------- Identificação por som (Merlin Bird ID) ----------
+const ondas = `<div class="d-ondas">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`;
+const somAves = t => [
+  { leg: 'Abra o Merlin, toque em Sound ID e permita o microfone. Antes de ir a campo, baixe o pacote de aves da sua região para funcionar sem internet.', dur: 7000,
+    cena: p => { p.innerHTML = cel(`${ondas}<button class="btn primario" type="button" tabindex="-1">● Gravando</button>`, 'Sound ID'); } },
+  { leg: 'Enquanto a ave canta, as espécies prováveis aparecem na tela e se destacam quando o canto é reconhecido.', dur: 7500,
+    cena: (p, c) => {
+      const aves = [['Bem-te-vi', 'Pitangus sulphuratus', 92], ['Sabiá-laranjeira', 'Turdus rufiventris', 41], ['João-de-barro', 'Furnarius rufus', 18]];
+      p.innerHTML = `<div class="d-duo">${cel(ondas, 'Sound ID')}
+        ${tela(aves.map(([n, s, v]) => `<div class="d-sug surge"><b>${n}</b> <i>${s}</i><span><b style="--v:${v}%"></b></span><em>${v}%</em></div>`).join(''), 'Quem está cantando?')}</div>`;
+      surgir(p, '.surge', c, 900); c.t(1200, () => p.querySelectorAll('[style*="--v"]').forEach(e => e.classList.add('cresce')));
+    } },
+  { leg: 'Sua vez: o canto soou como "bem-te-vi!". Qual espécie você confirma?', sua: true,
+    cena: (p, c) => {
+      const ops = [['Bem-te-vi', 'Pitangus sulphuratus'], ['João-de-barro', 'Furnarius rufus'], ['Sabiá-laranjeira', 'Turdus rufiventris']];
+      p.innerHTML = tela(`<div class="d-centro">${ave}</div><div class="d-opcoes">${ops.map(([n, s], i) => `<button type="button" data-i="${i}"><b>${n}</b> <i>${s}</i></button>`).join('')}</div><p class="d-fb" id="d-fb"></p>`, 'Confira o canto e a foto');
+      q(p, '.d-opcoes').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.i === '0') { b.classList.add('ok'); q(p, '#d-fb').textContent = 'Isso! Toque em "Essa é a minha ave" para salvar na sua lista.'; q(p, '.d-opcoes').onclick = null; c.feito(); }
+        else { b.classList.add('nao'); q(p, '#d-fb').textContent = 'Ouça o canto de referência dessa espécie e compare.'; }
+      };
+    } },
+  { leg: 'Lembre os alunos: o app pode errar com muito ruído ou cantos parecidos. Compare com a foto, o canto de referência e outras fontes, como o WikiAves.', dur: 7000,
+    cena: p => { p.innerHTML = tela('<div class="d-centro"><div class="d-selo">🐦<b>Essa é a minha ave</b><small>Bem-te-vi · salva na lista pessoal</small></div></div>', t.nome); } },
+];
+
+// ---------- Consulta em site de dados (HerpetoHelp, WikiAves, MapBiomas, Nova Escola...) ----------
+const CONSULTA = {
+  herpetohelp: { rot: 'Consulta por local', busca: 'Porto Alegre (RS)', lbl: 'Espécies registradas',
+    itens: [['Sapo-cururu', 'Rhinella icterica · anfíbio'], ['Perereca-de-banheiro', 'Scinax fuscovarius · anfíbio'], ['Lagarto-teiú', 'Salvator merianae · réptil'], ['Jararaca-pintada', 'Bothrops pubescens · réptil']],
+    l1: 'Escolha o local (município, estado, bioma ou área desenhada no mapa) e veja as espécies de anfíbios e répteis já registradas ali, com mapa de distribuição.',
+    l2: 'Sua vez: você precisa levar a lista para trabalhar em aula. Qual botão usar?', ops: ['Exportar para planilha', 'Imprimir a tela', 'Fechar a consulta'], fb: 'Isso! A planilha deixa os alunos contarem, agruparem e comparar espécies.', l3: 'Confira também quais espécies estão ameaçadas e use a lista para uma atividade sobre a fauna do município da escola.' },
+  herpetodex: { rot: 'Guia de anuros', busca: 'perereca', lbl: 'Espécies',
+    itens: [['Perereca-de-banheiro', 'Scinax fuscovarius'], ['Rã-manteiga', 'Leptodactylus latrans'], ['Sapo-cururu', 'Rhinella icterica'], ['Rã-touro', 'Aquarana catesbeiana']],
+    l1: 'Navegue pelas espécies de anuros (sapos, rãs e pererecas) e veja fotografias e informações de cada uma.',
+    l2: 'Sua vez: abra a ficha de uma espécie para comparar características com a turma. O que clicar?', ops: ['A foto e o nome da espécie', 'O logotipo do site', 'A barra de endereço'], fb: 'Isso! Compare tamanho, pele e hábitat entre sapos, rãs e pererecas.', l3: 'Monte com a turma um quadro comparativo: tamanho, pele, hábitat e canto.' },
+  wikiaves: { rot: 'Aves por município', busca: 'Porto Alegre', lbl: 'Aves registradas',
+    itens: [['Bem-te-vi', 'Pitangus sulphuratus'], ['Sabiá-laranjeira', 'Turdus rufiventris'], ['João-de-barro', 'Furnarius rufus'], ['Quero-quero', 'Vanellus chilensis']],
+    l1: 'Pesquise o município da escola e veja as aves registradas, com fotos, mapa de distribuição e gravações dos cantos.',
+    l2: 'Sua vez: para conferir uma identificação sugerida por um app, o que você abre?', ops: ['Fotos, mapa e canto da espécie', 'Só o nome', 'Nada, o app nunca erra'], fb: 'Isso! Comparar foto, região e canto é o que confirma a identificação.', l3: 'Combine com o Merlin Bird ID: o app sugere e o WikiAves ajuda a confirmar.' },
+  mapbiomas: { rot: 'Mapas e infográficos', busca: 'Pampa', lbl: 'Cobertura e uso da terra',
+    itens: [['Formação campestre', 'área de campo nativo'], ['Floresta', 'mata nativa'], ['Agropecuária', 'lavouras e pastagem'], ['Água', 'rios, lagos e açudes']],
+    l1: 'Escolha um bioma e veja o mapa de cobertura e uso da terra, os gráficos e os infográficos feitos com imagens de satélite.',
+    l2: 'Sua vez: como mostrar o que mudou na paisagem ao longo do tempo?', ops: ['Comparar o mapa de dois anos', 'Olhar um único ano', 'Imprimir só a legenda'], fb: 'Isso! A comparação entre anos deixa o desmatamento e o avanço da agropecuária visíveis.', l3: 'Peça que os alunos leiam a legenda, interpretem o gráfico e expliquem as causas das mudanças.' },
+  novaescola: { rot: 'Planos de aula de Ciências', busca: '7º ano', lbl: 'Planos',
+    itens: [['Os biomas brasileiros', '7º ano · 2 aulas'], ['Cadeias alimentares', '7º ano · 1 aula'], ['Ecossistemas e equilíbrio', '7º ano · 2 aulas'], ['Máquinas simples', '7º ano · 1 aula']],
+    l1: 'Entre com o cadastro gratuito, abra os planos de aula de Ciências e filtre pelo ano escolar. Todos são alinhados à BNCC.',
+    l2: 'Sua vez: achou um plano pronto. O que fazer antes de aplicar?', ops: ['Adaptar à sua turma e ao seu tempo de aula', 'Aplicar sem ler', 'Trocar o título'], fb: 'Isso! O plano é um ponto de partida: ajuste atividades, tempos e avaliação.', l3: 'Use as sugestões de atividades e estratégias do plano para montar a sua aula.' },
+};
+const consulta = t => {
+  const d = CONSULTA[t.id];
+  return [
+    { leg: d.l1, dur: 8000,
+      cena: (p, c) => {
+        p.innerHTML = tela(`<div class="d-caixa"><span id="d-dig"></span><b>🔍</b></div><p class="d-lbl">${d.lbl}</p>${d.itens.map(([n, s]) => `<div class="d-item surge"><b>${n}</b><small>${s}</small></div>`).join('')}`, d.rot);
+        digitar(q(p, '#d-dig'), d.busca, c, 90, () => surgir(p, '.surge', c, 600));
+      } },
+    { leg: d.l2, sua: true,
+      cena: (p, c) => {
+        p.innerHTML = tela(`<p class="d-lbl">${d.lbl}</p>${d.itens.slice(0, 2).map(([n, s]) => `<div class="d-item"><b>${n}</b><small>${s}</small></div>`).join('')}<div class="d-opcoes">${d.ops.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="d-fb" id="d-fb"></p>`, d.rot);
+        q(p, '.d-opcoes').onclick = e => {
+          const b = e.target.closest('button'); if (!b) return;
+          if (b.dataset.i === '0') { b.classList.add('ok'); q(p, '#d-fb').textContent = d.fb; q(p, '.d-opcoes').onclick = null; c.feito(); }
+          else { b.classList.add('nao'); q(p, '#d-fb').textContent = 'Releia a pergunta e tente outra opção.'; }
+        };
+      } },
+    { leg: d.l3, dur: 6000, cena: p => { p.innerHTML = tela(`<div class="d-centro"><div class="d-selo">✔<b>${t.nome}</b><small>Pronto para usar na aula</small></div></div>`, d.rot); } },
+  ];
+};
+
 const DEMOS = {
   chatgpt: chatIA, notebooklm: chatIA, planos: chatIA,
   kahoot: quizAoVivo, wayground: quizAoVivo,
@@ -596,6 +677,8 @@ const DEMOS = {
   inaturalist: camera, seek: camera, plantnet: camera, earth: terra,
   phet: simulacao, biodigital: modelo3d, vlibras: libras, handtalk: libras,
   classroomscreen: lousa, classroom: turma, genially: editorModelo, canva: editorModelo,
+  biorender: editorModelo, virtualscope: simulacao, merlin: somAves, pictureinsect: camera, anatomyzone: video, eic: listaJogo,
+  hhmi: simulacao, herpetohelp: consulta, herpetodex: consulta, mapbiomas: consulta, novaescola: consulta, wikiaves: consulta,
 };
 
 // ---------- Narração ----------
@@ -635,7 +718,7 @@ function tocarDemo(el, t) {
     </div>
     <p class="nota">Demonstração com telas genéricas para mostrar como a ferramenta funciona. <a href="${yt}" target="_blank" rel="noopener">Ver vídeos de quem usa no YouTube ↗</a></p>
   </div>`;
-  const palco = $('d-palco'), segs = el.querySelectorAll('.demo-prog span');
+  const palco = $('d-palco'); palco.style.setProperty('--marca', corDe(t)); const segs = el.querySelectorAll('.demo-prog span');
   const limpar = () => { timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; clearTimeout(auto); calar(); };
   const ctl = {
     t: (ms, fn) => { const x = setTimeout(fn, ms); timers.push(x); return x; },
