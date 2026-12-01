@@ -87,3 +87,53 @@ dialog#ficha::backdrop { animation: esmaece .3s ease both; }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
 .filtros .chips { flex: 1 1 520px; }
 .filtro-dir { margin-left: auto; }
+
+/* ---------- Tema claro e escuro ---------- */
+.tema-bt { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--linha); background: var(--cartao); color: var(--tinta); cursor: pointer; display: inline-grid; place-items: center; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), border-color .2s; }
+.tema-bt:hover { border-color: var(--folha); transform: rotate(18deg) scale(1.06); }
+.tema-bt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.tema-bt .sol { fill: var(--ipe); stroke: var(--ipe); }
+.tema-bt .lua { fill: var(--ceu); stroke: var(--ceu); }
+.tema-bt .raios { stroke: var(--ipe); transform-origin: 12px 12px; animation: gira 14s linear infinite; }
+:root:not([data-tema="escuro"]) .tema-bt .lua { display: none; }
+:root[data-tema="escuro"] .tema-bt .sol, :root[data-tema="escuro"] .tema-bt .raios { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) .tema-bt .sol, :root:not([data-tema]) .tema-bt .raios { display: none; } :root:not([data-tema]) .tema-bt .lua { display: block; } }
+html.troca-tema *, html.troca-tema *::before, html.troca-tema *::after { transition: background-color .55s ease, color .55s ease, border-color .55s ease, fill .55s ease !important; }
+
+/* ---------- Visitas e voltar ao topo ---------- */
+.visitas { font-size: .9rem; opacity: .9; }
+.visitas b { color: var(--ipe); font-family: var(--titulo); font-size: 1.1rem; }
+.topo-bt { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; background: var(--mata); color: var(--sobre-mata); font-size: 1.3rem; font-weight: 800; box-shadow: 0 10px 22px -10px #000a; animation: sobeBt .4s cubic-bezier(.3, 1.6, .5, 1); transition: transform .2s; }
+.topo-bt:hover { transform: translateY(-4px); }
+@keyframes sobeBt { from { opacity: 0; transform: translateY(20px) scale(.6); } }
+
+/* ---------- Mais movimento ---------- */
+body { animation: aparece .6s ease both; }
+@keyframes aparece { from { opacity: 0; } }
+.pet { position: absolute; top: -30px; width: 16px; height: 16px; pointer-events: none; z-index: 0; opacity: 0; animation: cai var(--dur, 12s) linear var(--atraso, 0s) infinite; }
+.pet svg { width: 100%; height: 100%; display: block; animation: gira var(--giro, 6s) linear infinite; }
+@keyframes cai { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: .85; } 50% { transform: translate(calc(var(--x, 30px) * .5), 260px); } 90% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--x, 30px), 560px); } }
+.sec-cab h2::after { width: 0; transition: width .9s cubic-bezier(.2, .7, .2, 1) .35s; }
+.sec-cab.in h2::after { width: 70px; }
+.card { transform-style: preserve-3d; }
+.card.tilt { transition: transform .08s linear, box-shadow .25s; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); }
+.comece-card:hover .card-ico { animation: balanca 1s ease-in-out infinite; }
+.chips .chip { position: relative; overflow: hidden; }
+.chips .chip::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), #ffffff66 0, transparent 60%); opacity: 0; transform: scale(.3); }
+.chips .chip.onda::after { animation: onda .55s ease-out; }
+@keyframes onda { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(2.4); } }
+.equipe-fundo .i { animation: voo 9s ease-in-out infinite; }
+.equipe-fundo .i:nth-child(2) { animation-delay: -3s; }
+.autora svg { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.autora:hover svg { transform: scale(1.12); }
+.busca { transition: box-shadow .25s, border-color .25s, width .3s; }
+.busca:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--folha) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { .pet, .topo-bt { animation: none; } body { animation: none; } .sec-cab h2::after { width: 70px; } }
+
+/* Faixas verdes: mesmo verde-escuro nos dois temas, com texto claro (boa leitura) */
+.inst, .rodape { background: #1F5A3C; color: #fff; }
+.equipe { background: linear-gradient(180deg, #1F5A3C, #143F2A); color: #fff; }
+.equipe .lede { color: #DDEBE2; }
+.equipe .rotulo { color: #F2C94C; }
+.rodape a, .visitas b { color: #F2C94C; }
+:root[data-tema="escuro"] .equipe, :root[data-tema="escuro"] .inst, :root[data-tema="escuro"] .rodape { border-color: #F2C94C; }

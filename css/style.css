@@ -9,8 +9,14 @@
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --raio: 14px;
 }
+:root[data-tema="escuro"] {
+    --papel: #0C1712; --cartao: #13231A; --faixa: #102019; --tinta: #E1EEE4; --suave: #9DB8A6; --linha: #254331;
+    --mata: #86D3A4; --sobre-mata: #0C1712; --folha: #4FAE74; --musgo: #93B24E; --broto: #2E5A3B; --caule: #8D6F4F;
+    --ipe: #EDBE2E; --flor: #DB82B6; --ceu: #6FA9DC; --chip: #1A3023; --ok: #7FD39E; --erro: #F08A7E; --erro-fundo: #3A1A17; --ok-fundo: #163A25;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema]) {
     --papel: #0C1712; --cartao: #13231A; --faixa: #102019; --tinta: #E1EEE4; --suave: #9DB8A6; --linha: #254331;
     --mata: #86D3A4; --sobre-mata: #0C1712; --folha: #4FAE74; --musgo: #93B24E; --broto: #2E5A3B; --caule: #8D6F4F;
     --ipe: #EDBE2E; --flor: #DB82B6; --ceu: #6FA9DC; --chip: #1A3023; --ok: #7FD39E; --erro: #F08A7E; --erro-fundo: #3A1A17; --ok-fundo: #163A25;
