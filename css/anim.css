@@ -1,0 +1,89 @@
+/* Animações de navegação. Todas respeitam "reduzir movimento" (veja o fim do arquivo). */
+
+/* Barra de progresso da rolagem e cabeçalho */
+.progresso { position: fixed; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, var(--folha), var(--ipe)); z-index: 60; pointer-events: none; }
+.topo { transition: box-shadow .3s, padding .3s; }
+.topo.rolou { box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--mata) 70%, transparent); }
+.topo nav a.ativo { background: var(--chip); color: var(--tinta); }
+
+/* Entrada ao rolar */
+.rev { opacity: 0; transform: translateY(26px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 90ms); }
+.rev.in { opacity: 1; transform: none; }
+
+/* Título do início: palavras sobem uma a uma */
+.hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.55em); animation: sobe .8s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--w) * 110ms + 150ms); }
+.hero .lede, .hero .acoes { opacity: 0; animation: sobe .8s cubic-bezier(.2, .7, .2, 1) .85s forwards; }
+.hero .acoes { animation-delay: 1.05s; }
+.hero .rotulo { animation: sobe .7s ease both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(.55em); } to { opacity: 1; transform: none; } }
+
+/* Fauna do início: batida de asas, voo e passagem do beija-flor */
+.f-borb1, .f-borb2 { animation: voo 7s ease-in-out infinite, bate .32s ease-in-out infinite alternate; }
+@keyframes bate { to { scale: .72 1; } }
+.f-beija { animation: voo 6s ease-in-out -1s infinite, paira 2.2s ease-in-out infinite; }
+@keyframes paira { 50% { rotate: -5deg; } }
+.hero-cena { transform: translateY(calc(var(--py, 0) * 1px)); will-change: transform; }
+.f-arau { transform-origin: 50% 100%; animation: balanca 6s ease-in-out infinite; }
+@keyframes balanca { 50% { rotate: 1.4deg; } }
+
+/* Cartões do catálogo */
+.card { animation: entra .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms); transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s; }
+@keyframes entra { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+.card:hover { transform: translateY(-5px) rotate(-.4deg); }
+.card:active { transform: translateY(-1px) scale(.99); }
+.card .abrir { transition: transform .25s; display: inline-block; }
+.card:hover .abrir { transform: translateX(5px); }
+.card-ico { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.card:hover .card-ico { transform: rotate(-12deg) scale(1.15); }
+.comece-card { animation: entra .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+
+/* Botões de tema */
+.chip { transition: background .2s, color .2s, transform .15s, border-color .2s; }
+.chip:hover { transform: translateY(-2px); }
+.chip[aria-pressed="true"] { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop { 50% { transform: scale(1.08); } }
+.btn { transition: transform .15s, filter .2s, background .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.btn.primario { background-image: linear-gradient(110deg, transparent 30%, #ffffff30 50%, transparent 70%); background-size: 250% 100%; background-position: 120% 0; }
+.btn.primario:hover { background-position: -20% 0; transition: background-position .7s, transform .15s; box-shadow: 0 8px 18px -10px var(--mata); }
+
+/* Ficha (janela) e abas */
+dialog#ficha[open] { animation: abre .38s cubic-bezier(.2, .8, .2, 1); }
+dialog#ficha::backdrop { animation: esmaece .3s ease both; }
+@keyframes abre { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes esmaece { from { opacity: 0; } }
+.painel:not([hidden]) { animation: troca .4s ease both; }
+@keyframes troca { from { opacity: 0; transform: translateY(8px); } }
+.abas [role="tab"] { transition: color .2s, border-color .2s, background .2s; }
+.passos li { animation: troca .45s ease both; }
+.passos li:nth-child(2) { animation-delay: .06s; } .passos li:nth-child(3) { animation-delay: .12s; } .passos li:nth-child(4) { animation-delay: .18s; } .passos li:nth-child(n+5) { animation-delay: .24s; }
+
+/* Treino: respostas e etapas */
+.sim { animation: troca .4s ease both; }
+.sim-op.certa { animation: certo .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes certo { 40% { transform: scale(1.06); } }
+.sim-prog .agora { animation: piscar 1.4s ease-in-out infinite; }
+.sim-fim-bicho { animation: voo 5s ease-in-out infinite; }
+
+/* Autoras */
+.autora { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.autora:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 24px 34px -22px #000; }
+.autora svg { animation: gira 40s linear infinite; }
+@keyframes gira { to { rotate: 360deg; } }
+
+/* Troca de página (#mais) */
+#mais:not([hidden]) { animation: troca .5s ease both; }
+.contagem { transition: opacity .2s; }
+
+/* Reduzir movimento */
+@media (prefers-reduced-motion: reduce) {
+  .rev, .hero h1 .w, .hero .lede, .hero .acoes, .card, .comece-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero-cena { transform: none; }
+  .progresso { display: none; }
+}
+
+/* Filtros em uma linha */
+.filtros { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.filtros .chips { flex: 1 1 520px; }
+.filtro-dir { margin-left: auto; }

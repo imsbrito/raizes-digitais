@@ -19,6 +19,7 @@ Feito a partir do *Mini Guia: Criando Atividades Didáticas com Inteligência Ar
 | `js/ferramentas.js` | **O catálogo**: ferramentas, tutoriais, treinos e prompts. Para adicionar ou corrigir uma ferramenta, mexa aqui |
 | `js/demos.js` | As demonstrações animadas e o player |
 | `js/demos2.js` | Demonstrações próprias de cada ferramenta (cenas e telas por ferramenta). Para corrigir uma demonstração, mexa aqui |
+| `js/anim.js` e `css/anim.css` | Animações de navegação (entrada ao rolar, título, progresso da rolagem). Respeitam "reduzir movimento" |
 | `js/app.js` | Catálogo, ficha com abas e treino |
 | `js/ia.js` | IA grátis, Gemini, leitura de PDF e jogos gerados |
 | `servidor/` | Mini servidor da IA grátis (Cloudflare). **Não vai para o GitHub Pages** |
@@ -89,7 +90,7 @@ O site é servido de graça pelo GitHub Pages, direto da branch `main`. Cada env
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=14` viram `?v=15`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=16` viram `?v=17`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```

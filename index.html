@@ -21,10 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="stylesheet" href="css/demos.css?v=14">
-<link rel="stylesheet" href="css/demos2.css?v=14">
-<link rel="stylesheet" href="css/bio.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/demos.css?v=16">
+<link rel="stylesheet" href="css/demos2.css?v=16">
+<link rel="stylesheet" href="css/bio.css?v=16">
+<link rel="stylesheet" href="css/anim.css?v=16">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -84,7 +85,7 @@
 <div class="inst">
   <div class="inst-in">
     <b><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folha"/></svg>Universidade Federal do Rio Grande do Sul</b>
-    <span>Licenciatura em Ciências Biológicas · Atividade Extensionista · Práticas Integradoras</span>
+    <span>Licenciatura em Ciências Biológicas</span>
   </div>
 </div>
 
@@ -98,7 +99,6 @@
       <a href="#ferramentas">Ferramentas</a>
       <a href="#ia">IA com seu PDF</a>
       <a href="#equipe">Autoras</a>
-      <a href="#sobre">Sobre</a>
     </nav>
     <a class="topo-autoras" href="#equipe" aria-label="Projeto de Raquel da Silva Henrique e Renata Lopes Casara"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><span>por <b>Raquel</b> e <b>Renata</b></span></a>
   </div>
@@ -120,7 +120,7 @@
       <div class="hero-txt">
         <p class="rotulo">Guia para professores · UFRGS</p>
         <h1>Tecnologia que <em>cresce</em> junto com a sua aula</h1>
-        <p class="lede">Encontre a ferramenta certa para cada momento da aula, veja cada uma funcionando numa demonstração interativa e deixe a IA transformar o conteúdo da sua aula em prova, quiz ou trabalho, de graça.</p>
+        <p class="lede">Ferramentas digitais para a sua aula, com demonstração, treino e IA que cria atividades a partir do seu PDF.</p>
         <div class="acoes">
           <a class="btn primario" href="#ferramentas">Ver as ferramentas</a>
           <a class="btn contorno" href="#ia">Criar atividade com IA</a>
@@ -128,12 +128,6 @@
       </div>
       <canvas id="ramos" class="ramos" aria-hidden="true"></canvas>
     </div>
-    <ol class="trilha" aria-label="Como usar o site">
-      <li><b>Escolha</b> pelo objetivo da aula</li>
-      <li><b>Aprenda</b> no tutorial</li>
-      <li><b>Veja</b> funcionando e treine</li>
-      <li><b>Crie</b> com a IA e o seu PDF</li>
-    </ol>
   </section>
 
   <section class="equipe" id="equipe" aria-labelledby="eq-t">
@@ -149,7 +143,7 @@
         <p class="rotulo">Quem criou e responde por este projeto</p>
         <h2 id="eq-t">Raquel e Renata, licenciandas em Ciências Biológicas da UFRGS</h2>
       </div>
-      <p class="lede">Este site nasceu do <em>Mini Guia: Um HD externo para professores</em>, de Raquel da Silva Henrique e Renata Lopes Casara, produzido na atividade extensionista da disciplina Práticas Integradoras. A curadoria das ferramentas e o conteúdo são de autoria e responsabilidade delas.</p>
+      <p class="lede">Este site nasceu do <em>Mini Guia: Um HD externo para professores</em>, produzido na atividade extensionista da UFRGS. A curadoria e o conteúdo são delas.</p>
       <div class="equipe-cartoes">
         <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Raquel da Silva Henrique</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
         <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Renata Lopes Casara</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
@@ -161,7 +155,6 @@
     <div class="sec-cab">
       <p class="rotulo">Herbário de ferramentas</p>
       <h2 id="ferr-t">Qual ferramenta usar na sua próxima aula?</h2>
-      <p class="lede">Filtre pelo que você quer fazer. Cada ficha mostra a ferramenta funcionando numa demonstração interativa, com tutorial, treino e um prompt pronto para preparar o conteúdo com IA.</p>
     </div>
 
     <details class="aula" id="aula-box">
@@ -174,13 +167,11 @@
       </div>
     </details>
 
-    <div class="comece"><h3>Comece por aqui</h3><p class="nota">Em dúvida? Estas três resolvem a maioria das aulas.</p><div class="comece-grade" id="comece"></div></div>
+    <div class="comece"><h3>Comece por aqui</h3><div class="comece-grade" id="comece"></div></div>
 
     <div class="filtros">
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por objetivo"></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tema da aula"></div>
       <div class="filtro-dir">
-      <select id="tema" aria-label="Filtrar por tema da aula"></select>
-      <select id="materia" aria-label="Filtrar por matéria"></select>
       <input class="busca" id="busca" type="search" placeholder="Buscar (ex.: quiz, Libras, vídeo)" aria-label="Buscar ferramenta">
     </div>
     </div>
@@ -192,7 +183,6 @@
     <div class="sec-cab">
       <p class="rotulo">Fora do Mini Guia</p>
       <h2 id="mais-t">Mais ferramentas</h2>
-      <p class="lede">Ferramentas que não fazem parte do Mini Guia, mas que também podem ajudar na sua aula. Cada uma tem demonstração, tutorial, treino e prompt pronto.</p>
       <p><a class="btn contorno" href="#ferramentas">← Voltar ao início</a></p>
     </div>
     <p class="contagem" id="contagem-mais" aria-live="polite"></p>
@@ -203,7 +193,7 @@
     <div class="sec-cab">
       <p class="rotulo">Laboratório de IA</p>
       <h2 id="ia-t">Do PDF da aula para a atividade pronta</h2>
-      <p class="lede">Envie o material da sua aula e escolha o que a IA deve criar. Quiz e ligar pares viram atividades jogáveis aqui mesmo; prova, trabalho e resumo saem prontos para copiar ou baixar.</p>
+      <p class="lede">Envie o material da aula e escolha o que a IA deve criar.</p>
     </div>
 
     <div class="ia-passos">
@@ -298,20 +288,11 @@
     </div>
   </section>
 
-  <section class="secao sobre" id="sobre" aria-labelledby="sobre-t">
-    <div class="sec-cab">
-      <p class="rotulo">Bom saber</p>
-      <h2 id="sobre-t">Use com cuidado</h2>
-    </div>
-    <div class="sobre-txt">
-      <p>A tecnologia, quando usada de forma consciente, se torna uma aliada do ensino e da aprendizagem. Este site reúne ferramentas para professores de qualquer matéria, com atenção especial ao ensino de Ciências e Biologia.</p>
-      <p class="nota">As demonstrações e os treinos usam telas genéricas, criadas para ensinar como cada ferramenta funciona. Não são as ferramentas reais nem têm ligação com as empresas. Planos grátis e limites mudam: confira no site de cada uma.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="rodape">
   <p>Raízes Digitais · Raquel e Renata · UFRGS · <a href="#mais">Mais ferramentas</a></p>
+  <p>As demonstrações usam telas genéricas. Planos grátis e limites mudam: confira no site de cada ferramenta.</p>
 </footer>
 
 <section class="aluno" id="aluno" hidden aria-labelledby="aluno-t">
@@ -334,7 +315,7 @@
     </div>
     <p id="fi-faz"></p>
     <p class="custo" id="fi-custo"></p>
-    <div class="fi-extra"><span class="conferido" id="fi-conf"></span><a class="btn contorno" id="fi-whats" href="#" target="_blank" rel="noopener">Enviar esta ficha no WhatsApp</a></div>
+    <div class="fi-extra"><a class="btn contorno" id="fi-whats" href="#" target="_blank" rel="noopener">Enviar esta ficha no WhatsApp</a></div>
     <div class="abas" role="tablist" aria-label="Partes da ficha">
       <button role="tab" id="aba-demo" aria-controls="pn-demo" aria-selected="true" type="button">▶ Veja funcionando</button>
       <button role="tab" id="aba-tutorial" aria-controls="pn-tutorial" aria-selected="false" type="button">Tutorial</button>
@@ -361,11 +342,12 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=14"></script>
-<script src="js/ferramentas.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
-<script src="js/demos.js?v=14"></script>
-<script src="js/demos2.js?v=14"></script>
-<script src="js/ia.js?v=14"></script>
+<script src="js/config.js?v=16"></script>
+<script src="js/ferramentas.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
+<script src="js/demos.js?v=16"></script>
+<script src="js/demos2.js?v=16"></script>
+<script src="js/ia.js?v=16"></script>
+<script src="js/anim.js?v=16"></script>
 </body>
 </html>

@@ -47,47 +47,41 @@ const iconeDe = t => { const [id, vb] = OBJ_ICONE[t.objetivos[0]] || OBJ_ICONE.p
 const hostDe = t => { try { return new URL(t.links[0][1]).host.replace(/^www\./, ''); } catch { return ''; } };
 
 // ---------- Catálogo ----------
-let filtro = null, atual = null, temaSel = '';
-$('chips').innerHTML = `<button class="chip" type="button" data-o="" aria-pressed="true">Todas</button>` +
-  Object.entries(OBJETIVOS).filter(([o]) => FERRAMENTAS.some(t => t.guia && t.objetivos.includes(o))).map(([o, t]) => `<button class="chip" type="button" data-o="${o}" aria-pressed="false">${esc(t)}</button>`).join('');
+// Filtro simples: temas da aula (botões) e busca. Só as ferramentas do Mini Guia aparecem aqui.
+let atual = null, temaSel = '';
+$('chips').innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Todas</button>` +
+  Object.entries(TEMAS).map(([k, [n]]) => `<button class="chip" type="button" data-t="${k}" aria-pressed="false">${esc(n)}</button>`).join('');
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
-  filtro = b.dataset.o || null;
+  temaSel = b.dataset.t;
   $('chips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
   renderGrade();
 });
 $('busca').addEventListener('input', renderGrade);
-$('materia').innerHTML = '<option value="">Todas as matérias</option>' + MATERIAS.map(m => `<option>${esc(m)}</option>`).join('');
-$('materia').addEventListener('change', renderGrade);
 
 const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-// Ferramenta sem "materias" serve para qualquer matéria.
-const servePara = (t, m) => !m || !t.materias || t.materias.includes(m);
-function renderGrade() {
-  const q = semAcento($('busca').value.trim());
-  const materia = $('materia').value;
-  const lista = FERRAMENTAS.filter(t => t.guia && (!temaSel || TEMAS[temaSel][1].includes(t.id)) && (!filtro || t.objetivos.includes(filtro)) && servePara(t, materia) &&
-    (!q || semAcento([t.nome, t.faz, t.extra || '', ...t.objetivos.map(o => OBJETIVOS[o])].join(' ')).includes(q)));
-  $('contagem').textContent = `${lista.length} ${lista.length === 1 ? 'ferramenta' : 'ferramentas'}`;
-  $('grade').innerHTML = lista.length ? lista.map(t => `
-    <button class="card" type="button" data-id="${t.id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}
-      <span class="tags">${t.objetivos.map(o => `<span class="tag">${esc(OBJETIVOS[o])}</span>`).join('')}${t.extra ? `<span class="tag bio">${esc(t.extra)}</span>` : ''}</span>
+const cardHtml = (t, i) => `
+    <button class="card" type="button" data-id="${t.id}" style="--marca-card:${corDe(t)};--i:${i}">${iconeDe(t)}
+      <span class="tag">${esc(OBJETIVOS[t.objetivos[0]])}</span>
       <span class="card-nome">${esc(t.nome)}</span>
       <span class="card-faz">${esc(t.faz)}</span>
-      <span class="card-pe">${t.guia ? '<span class="selo">Do mini guia</span>' : ''}<span class="abrir">▶ Ver funcionando</span></span>
-    </button>`).join('') : '<p class="vazio">Nenhuma ferramenta com esse filtro. Escolha "Todas" ou tente outra palavra.</p>';
+      <span class="abrir">Ver funcionando →</span>
+    </button>`;
+function renderGrade() {
+  const q = semAcento($('busca').value.trim());
+  const lista = FERRAMENTAS.filter(t => t.guia && (!temaSel || TEMAS[temaSel][1].includes(t.id)) &&
+    (!q || semAcento([t.nome, t.faz, ...t.objetivos.map(o => OBJETIVOS[o])].join(' ')).includes(q)));
+  $('contagem').textContent = `${lista.length} ${lista.length === 1 ? 'ferramenta' : 'ferramentas'}`;
+  $('grade').innerHTML = lista.length ? lista.map(cardHtml).join('') : '<p class="vazio">Nenhuma ferramenta com esse filtro. Escolha "Todas" ou tente outra palavra.</p>';
 }
 const clicarCard = e => { const b = e.target.closest('.card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); };
 $('grade').addEventListener('click', clicarCard);
 $('grade-mais').addEventListener('click', clicarCard);
 
-
-// ---------- Tema da aula e "Comece por aqui" ----------
-
-$('tema').innerHTML = '<option value="">Todos os temas</option>' + Object.entries(TEMAS).map(([k, [n]]) => `<option value="${k}">${esc(n)}</option>`).join('');
-$('tema').addEventListener('change', () => { temaSel = $('tema').value; renderGrade(); });
+// ---------- "Comece por aqui" ----------
 $('comece').innerHTML = COMECE.map(([id, frase]) => { const t = FERRAMENTAS.find(x => x.id === id); return `<button class="comece-card" type="button" data-id="${id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}<span class="comece-frase">${esc(frase)}</span><b>${esc(t.nome)} →</b></button>`; }).join('');
 $('comece').addEventListener('click', e => { const b = e.target.closest('.comece-card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); });
+
 // ---------- Ficha ----------
 const ABAS = [['aba-demo', 'pn-demo'], ['aba-tutorial', 'pn-tutorial'], ['aba-sim', 'pn-sim'], ['aba-prompt', 'pn-prompt']];
 function mostrarAba(id) {
@@ -108,8 +102,8 @@ function abrirFicha(t) {
   $('fi-nome').textContent = t.nome;
   $('fi-tags').textContent = t.objetivos.map(o => OBJETIVOS[o]).concat(t.extra || []).join(' · ');
   $('fi-faz').textContent = t.faz;
-  $('fi-custo').textContent = [t.custo, `Serve para: ${t.materias ? t.materias.join(', ') : 'todas as matérias'}.`].filter(Boolean).join(' ');
-  $('fi-conf').textContent = NAO_CONFERIDOS.includes(t.id) ? 'Confira os limites do plano grátis no site oficial.' : 'Passos e planos grátis conferidos em ' + CONFERIDO_EM + '. Podem mudar: veja no site oficial.';
+  $('fi-custo').textContent = t.custo || '';
+  $('fi-custo').hidden = !t.custo;
   const linkFicha = location.origin + location.pathname + '#f=' + t.id;
   $('fi-whats').href = 'https://wa.me/?text=' + encodeURIComponent('Olha esta ferramenta para a sala de aula: ' + t.nome + ' – ' + t.faz + ' ' + linkFicha);
   contar('ferramenta-' + t.id);
@@ -261,17 +255,11 @@ console.assert(FERRAMENTAS.every(t => t.prompt(aula()).includes(aula().tema)), '
 // ---------- Página "Mais ferramentas" ----------
 // Ferramentas que não estão no Mini Guia ficam numa página à parte (#mais), fora da página inicial.
 const extras = FERRAMENTAS.filter(t => !t.guia);
-$('grade-mais').innerHTML = extras.map(t => `
-  <button class="card" type="button" data-id="${t.id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}
-    <span class="tags">${t.objetivos.map(o => `<span class="tag">${esc(OBJETIVOS[o])}</span>`).join('')}</span>
-    <span class="card-nome">${esc(t.nome)}</span>
-    <span class="card-faz">${esc(t.faz)}</span>
-    <span class="card-pe"><span class="abrir">▶ Ver funcionando</span></span>
-  </button>`).join('');
+document.getElementById('grade-mais').innerHTML = extras.map(cardHtml).join('');
 $('contagem-mais').textContent = `${extras.length} ferramentas`;
 function rota() {
   const mais = location.hash === '#mais';
-  document.querySelectorAll('.hero, #equipe, #ferramentas, #ia, #sobre').forEach(el => { el.hidden = mais; });
+  document.querySelectorAll('.hero, #equipe, #ferramentas, #ia').forEach(el => { el.hidden = mais; });
   $('mais').hidden = !mais;
   if (mais) window.scrollTo(0, 0);
 }

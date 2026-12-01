@@ -160,3 +160,15 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .sim-resumo { text-align: left; max-width: 520px; margin: 6px auto; padding-left: 22px; display: grid; gap: 4px; color: var(--suave); font-size: .95rem; }
 .sim-resumo b { color: var(--tinta); }
 .demo-palco::after { content: ""; position: absolute; right: -12px; bottom: -12px; width: 90px; height: 90px; background: var(--folha); opacity: .1; border-radius: 0 60% 0 60%; pointer-events: none; }
+
+/* ---------- Menos informação na tela ---------- */
+body { background-image: none; }
+.f-borb2, .f-joa, .f-fol3 { display: none; }
+.equipe-fundo .i:nth-child(n+3) { display: none; }
+.card-faz { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .tag { align-self: flex-start; }
+.card { gap: 8px; }
+.card .abrir { font-weight: 700; color: var(--marca-card, var(--folha)); font-size: .9rem; }
+.filtros { gap: 12px; }
+.fi-extra { justify-content: flex-end; border-top: 0; padding-top: 0; }
+.rodape p + p { margin-top: 2px; }

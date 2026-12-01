@@ -104,7 +104,7 @@ Para cada uma: enunciado, 4 alternativas, a correta e uma explicação de 1 fras
     dica: 'O texto de apoio deixa as perguntas mais fiéis ao que você deu em aula. O prompt pronto gera esse texto.',
     sim: [
       ['Aba inicial', 'Escreva o tema da atividade.', 'campo:Células eucariontes'],
-      ['Configurar', 'Escolha o tipo de questionário.', '*Múltipla escolha|Somente leitura|Sem perguntas'],
+      ['Configurar', 'Selecione o tipo de questionário que deseja.', '*Escolher o tipo que combina com a atividade|Pular essa etapa|Fechar a ferramenta'],
       ['Configurar', 'Defina o nível de escolaridade.', 'Pós-graduação|*8º ano|Sem nível'],
       ['Texto de apoio', 'Quer as perguntas fiéis à sua aula. O que fazer?', '*Colar um texto de apoio|Pular|Trocar o idioma'],
       ['Revisão', 'Questões geradas. Antes de enviar:', 'Enviar direto|*Analisar e editar|Gerar de novo sem ler'],
@@ -203,7 +203,7 @@ Para a questão aberta, dê os critérios de correção.`,
     links: [['Abrir Mentimeter', 'https://www.mentimeter.com/pt-BR']], custo: 'Grátis: apresentações ilimitadas e até 50 participantes por mês. Os alunos entram sem conta, mas precisam de celular ou computador com internet.',
     faz: 'Enquetes, nuvem de palavras e perguntas ao vivo projetadas na tela. Os alunos respondem pelo celular, sem cadastro.',
     passos: ['Crie uma apresentação.', 'Escolha o tipo de slide: nuvem de palavras, múltipla escolha, escala ou pergunta aberta.', 'Projete na sala.', 'Os alunos entram em menti.com com o código que aparece na tela.', 'As respostas aparecem na hora, sem identificar quem respondeu.'],
-    dica: 'Ótimo no começo da aula para descobrir o que a turma já sabe.',
+    dica: 'Ótimo no começo da aula para descobrir o que a turma já sabe. Cada aluno precisa de celular ou computador com internet.',
     sim: [
       ['Apresentações', 'Comece uma apresentação nova.', '*Nova apresentação|Modelos|Lixeira'],
       ['Tipo de slide', 'Quer ver as palavras que a turma associa ao tema.', 'Escala|*Nuvem de palavras|Ranking'],
@@ -300,7 +300,7 @@ Cite a fonte de cada parte.`,
     id: 'canva', nome: 'Canva para Educação', objetivos: ['plano', 'colab'], guia: true,
     links: [['Abrir Canva Educação', 'https://www.canva.com/pt_br/educacao/']], custo: 'Grátis para professores da Educação Básica verificados (e-mail institucional ou documento). Ensino Superior: veja o Canva Campus da sua instituição.',
     faz: 'Slides, infográficos, folhas de atividade e cartazes com modelos prontos e IA. Os alunos podem criar junto.',
-    passos: ['Cadastre-se como professor e envie a comprovação pedida.', 'Busque um modelo (apresentação, infográfico, folha de atividade).', 'Edite textos, imagens e cores.', 'Use a IA do Canva para gerar texto ou imagens, se quiser.', 'Crie uma turma e convide os alunos para criar juntos.', 'Apresente, compartilhe o link ou baixe.'],
+    passos: ['Crie a conta e passe pela verificação de professor (e-mail institucional ou documento que comprove que você atua). Vale para Educação Básica; no Ensino Superior, veja o Canva Campus da sua instituição.', 'Busque um modelo (apresentação, infográfico, folha de atividade).', 'Edite textos, imagens e cores.', 'Use a IA do Canva para gerar texto ou imagens, se quiser.', 'Crie uma turma e convide os alunos para criar juntos.', 'Apresente, compartilhe o link ou baixe. Dá para gravar a apresentação com a sua imagem e voz junto aos slides.'],
     dica: 'Infográficos feitos pelos alunos são uma ótima forma de avaliação.',
     sim: [
       ['Início', 'Procure um modelo.', 'campo:infográfico ciclo da água'],
@@ -436,8 +436,8 @@ Inclua: pergunta-problema, ficha de campo (nome popular, nome científico sugeri
   {
     id: 'phet', nome: 'PhET Simulações', materias: ['Física', 'Química', 'Matemática', 'Ciências', 'Biologia'], objetivos: ['simulacao'], guia: true,
     links: [['Abrir PhET em português', 'https://phet.colorado.edu/pt_BR/']], custo: 'Grátis, em português. Alguns recursos para professores pedem conta grátis.',
-    faz: 'Simulações interativas de Física, Química, Matemática, Biologia e Ciências da Terra. Rodam no navegador.',
-    passos: ['Busque uma simulação pelo tema ou pela matéria.', 'Teste antes da aula para saber o que cada controle faz.', 'Projete na sala ou mande o link para os alunos.', 'Guie a exploração com um roteiro de perguntas.'],
+    faz: 'Simulações interativas de Biologia, Física, Química e Matemática. Os alunos testam hipóteses e observam os fenômenos direto no navegador.',
+    passos: ['Abra phet.colorado.edu/pt_BR: o site tem versão em português.', 'Na seção Biologia, escolha uma simulação: seleção natural, transporte celular, expressão gênica, neurônios, visão colorida ou escala de pH, entre outras.', 'Teste antes da aula para saber o que cada controle faz.', 'Na aba "Atividades" há propostas feitas por outros professores. Alguns recursos para professores pedem uma conta gratuita.', 'Projete na sala ou mande o link e guie a exploração com perguntas.'],
     dica: 'Peça que o aluno preveja o resultado antes de mexer na simulação.',
     sim: [
       ['Simulações', 'Procure pelo tema.', 'campo:seleção natural'],
