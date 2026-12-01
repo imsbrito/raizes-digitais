@@ -137,3 +137,8 @@ body { animation: aparece .6s ease both; }
 .equipe .rotulo { color: #F2C94C; }
 .rodape a, .visitas b { color: #F2C94C; }
 :root[data-tema="escuro"] .equipe, :root[data-tema="escuro"] .inst, :root[data-tema="escuro"] .rodape { border-color: #F2C94C; }
+
+/* ---------- Aviso "em desenvolvimento" ---------- */
+.em-dev-tag { display: inline-block; background: var(--ipe); color: #15301F; border-radius: 999px; padding: 1px 10px; font-size: .7rem; letter-spacing: .06em; vertical-align: 1px; margin-left: 6px; }
+.em-dev { background: color-mix(in srgb, var(--ipe) 18%, var(--cartao)); border: 1.5px dashed var(--ipe); border-left-width: 6px; border-radius: 10px; padding: 12px 16px; font-size: .95rem; }
+.etapa h3 small { font-weight: 400; color: var(--suave); font-size: .8em; }

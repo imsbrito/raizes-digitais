@@ -20,7 +20,7 @@
   }
 
   // Entrada ao rolar: blocos ganham .rev e recebem .in quando aparecem na tela.
-  const alvos = document.querySelectorAll('.sec-cab, .comece, .filtros, .contagem, .equipe-in > *, .autora');
+  const alvos = document.querySelectorAll('.sec-cab, .comece, .filtros, .contagem, .equipe-in > *, .autora, #ia .etapa, .em-dev');
   alvos.forEach(el => { el.classList.add('rev'); const irmaos = [...el.parentElement.children].filter(x => x.classList.contains('rev')); el.style.setProperty('--d', Math.min(irmaos.indexOf(el), 4)); });
   if ('IntersectionObserver' in window && !reduz) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });

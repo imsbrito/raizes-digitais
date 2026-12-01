@@ -253,7 +253,7 @@ document.getElementById('grade-mais').innerHTML = extras.map(cardHtml).join('');
 $('contagem-mais').textContent = `${extras.length} ferramentas`;
 function rota() {
   const mais = location.hash === '#mais';
-  document.querySelectorAll('.hero, #equipe, #ferramentas').forEach(el => { el.hidden = mais; });
+  document.querySelectorAll('.hero, #equipe, #ferramentas, #ia').forEach(el => { el.hidden = mais; });
   $('mais').hidden = !mais;
   if (mais) window.scrollTo(0, 0);
 }

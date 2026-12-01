@@ -22,11 +22,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
 <script>try{var t=localStorage.getItem("tema-site");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=19">
-<link rel="stylesheet" href="css/demos.css?v=19">
-<link rel="stylesheet" href="css/demos2.css?v=19">
-<link rel="stylesheet" href="css/bio.css?v=19">
-<link rel="stylesheet" href="css/anim.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/demos.css?v=20">
+<link rel="stylesheet" href="css/demos2.css?v=20">
+<link rel="stylesheet" href="css/bio.css?v=20">
+<link rel="stylesheet" href="css/anim.css?v=20">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -98,6 +98,7 @@
     </a>
     <nav aria-label="Seções">
       <a href="#ferramentas">Ferramentas</a>
+      <a href="#ia">IA</a>
       <a href="#equipe">Autoras</a>
     </nav>
     <button class="tema-bt" id="tema-bt" type="button" aria-label="Trocar entre tema claro e escuro" title="Tema claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sol" cx="12" cy="12" r="5"/><g class="raios"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><path class="lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -124,6 +125,7 @@
         <p class="lede">Ferramentas digitais para a sua aula, cada uma com demonstração, tutorial e treino.</p>
         <div class="acoes">
           <a class="btn primario" href="#ferramentas">Ver as ferramentas</a>
+          <a class="btn contorno" href="#ia">Perguntar à IA</a>
         </div>
       </div>
       <canvas id="ramos" class="ramos" aria-hidden="true"></canvas>
@@ -177,6 +179,62 @@
     </div>
     <p class="contagem" id="contagem" aria-live="polite"></p>
     <div class="grade" id="grade"></div>
+  </section>
+
+  <section class="secao ia" id="ia" aria-labelledby="ia-t">
+    <div class="sec-cab">
+      <p class="rotulo">Laboratório de IA <span class="em-dev-tag">Em desenvolvimento</span></p>
+      <h2 id="ia-t">Pergunte à IA sobre o seu PDF</h2>
+      <p class="lede">Envie o material da aula e faça perguntas rápidas, com Gemini, ChatGPT ou Claude.</p>
+    </div>
+
+    <div class="em-dev" role="note">
+      <b>Em desenvolvimento.</b> A IA funciona com a <b>sua chave de API</b>, e cada serviço tem regras próprias: o <b>Gemini</b> tem plano grátis com limite de uso; o <b>ChatGPT</b> e o <b>Claude</b> cobram pelo uso da API, à parte da assinatura do chat. Teste com poucas perguntas e confira os limites no site de cada um.
+    </div>
+
+    <div class="ia-passos">
+      <div class="etapa" id="etapa-chave">
+        <h3><span class="num">1</span> Qual IA usar</h3>
+        <div class="modos" id="modos" role="radiogroup" aria-label="Qual IA usar"></div>
+        <details class="mini" id="tutorial-chave" open></details>
+        <div class="linha">
+          <label class="vis-oculto" for="chave">Chave de API</label>
+          <input id="chave" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui a sua chave">
+          <button class="btn primario" id="salvar-chave" type="button">Salvar e testar</button>
+          <button class="btn texto" id="apagar-chave" type="button">Apagar</button>
+        </div>
+        <p class="status" id="chave-status" role="status"></p>
+        <p class="nota">A chave fica salva só neste navegador e vai direto para o serviço escolhido, sem passar por nenhum servidor nosso.</p>
+        <p class="nota aviso" id="aviso-prov"></p>
+      </div>
+
+      <div class="etapa">
+        <h3><span class="num">2</span> Envie um PDF <small>(opcional)</small></h3>
+        <label class="soltar" id="soltar" for="pdf">
+          <input id="pdf" type="file" accept="application/pdf,.pdf">
+          <span id="pdf-nome">Arraste o PDF aqui ou clique para escolher (até 20 MB)</span>
+        </label>
+        <button class="btn texto" id="tirar-pdf" type="button" hidden>Remover PDF</button>
+        <p class="nota" id="pdf-dica"></p>
+        <p class="nota">Não envie nomes, notas ou dados pessoais de alunos.</p>
+      </div>
+
+      <div class="etapa">
+        <h3><span class="num">3</span> Pergunte</h3>
+        <div class="chips" id="sugestoes" aria-label="Sugestões de pergunta"></div>
+        <form id="ia-form" class="chat-f">
+          <label class="vis-oculto" for="ia-pergunta">Sua pergunta</label>
+          <textarea id="ia-pergunta" rows="3" placeholder="Ex.: Crie 5 perguntas de revisão sobre este texto, com gabarito"></textarea>
+          <button class="btn primario" id="perguntar" type="submit">Perguntar</button>
+        </form>
+        <p class="status" id="ia-status" role="status"></p>
+        <div id="ia-resp-caixa" hidden>
+          <pre class="res-texto" id="ia-resp"></pre>
+          <div class="linha"><button class="btn contorno" id="copiar-resp" type="button">Copiar resposta</button><span class="status" id="copiado-resp" role="status"></span></div>
+          <p class="nota">Revise tudo antes de levar para a turma: a IA pode errar fatos ou fugir do conteúdo enviado.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="secao" id="mais" aria-labelledby="mais-t" hidden>
@@ -237,12 +295,13 @@
   </div>
 </dialog>
 
-<script src="js/ferramentas.js?v=19"></script>
-<script src="js/app.js?v=19"></script>
-<script src="js/demos.js?v=19"></script>
-<script src="js/demos2.js?v=19"></script>
-<script src="js/anim.js?v=19"></script>
-<script src="js/vida.js?v=19"></script>
+<script src="js/ferramentas.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
+<script src="js/demos.js?v=20"></script>
+<script src="js/demos2.js?v=20"></script>
+<script src="js/ia.js?v=20"></script>
+<script src="js/anim.js?v=20"></script>
+<script src="js/vida.js?v=20"></script>
 <button class="topo-bt" id="topo-bt" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 </body>
 </html>
