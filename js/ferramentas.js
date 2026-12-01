@@ -141,7 +141,7 @@ No máximo 25 palavras por tela.`,
   },
   {
     id: 'wordwall', nome: 'Wordwall', objetivos: ['jogo'],
-    links: [['Abrir Wordwall', 'https://wordwall.net/pt']], custo: 'Plano grátis com número limitado de atividades.',
+    links: [['Abrir Wordwall', 'https://wordwall.net/pt']], custo: 'Grátis: até 5 atividades salvas, com anúncios. Alguns modelos e relatórios são pagos.',
     faz: 'Jogos rápidos como ligar pares, roleta, palavras cruzadas e caça-palavras, a partir de uma lista de conteúdo.',
     passos: ['Crie uma conta e clique em "Criar atividade".', 'Escolha um modelo (Combinar, Questionário, Palavras cruzadas...).', 'Cole os pares ou as perguntas.', 'Compartilhe o link ou projete na sala.', 'O mesmo conteúdo troca de modelo com um clique.'],
     dica: 'Bom para revisar vocabulário e conceitos no começo ou no fim da aula.',
@@ -260,15 +260,15 @@ Para cada uma, diga em que momento do vídeo ela faz sentido (ex.: "depois da ex
   },
   {
     id: 'khan', nome: 'Khan Academy', materias: ['Matemática', 'Ciências', 'Biologia', 'Física', 'Química', 'História', 'Língua Portuguesa'], objetivos: ['video', 'quiz'],
-    links: [['Abrir Khan Academy', 'https://pt.khanacademy.org/']], custo: 'Grátis.',
+    links: [['Abrir Khan Academy', 'https://pt.khanacademy.org/']], custo: 'Grátis. Em algumas redes de ensino a lista de alunos vem da secretaria e não pode ser alterada.',
     faz: 'Vídeos e exercícios em português de várias matérias, alinhados à BNCC. O professor atribui conteúdos e acompanha o progresso.',
-    passos: ['Crie uma conta de professor.', 'Crie uma turma; os alunos entram com o código da turma.', 'Escolha o curso e atribua vídeos e exercícios por tema.', 'Defina prazos.', 'Acompanhe o progresso e as habilidades com dificuldade.'],
+    passos: ['Crie uma conta de professor.', 'Na página inicial, clique em "Criar uma classe", dê um nome e escolha o curso.', 'Adicione os alunos à turma.', 'Use o recurso "Recomendação" para atribuir vídeos e exercícios específicos.', 'Acompanhe o progresso e as habilidades com dificuldade.'],
     dica: 'Os exercícios corrigem sozinhos e dão dica ao aluno: bom para reforço.',
     sim: [
-      ['Painel do professor', 'Crie a turma.', '*Adicionar turma|Explorar cursos|Configurações'],
-      ['Turma', 'Como os alunos entram?', 'Com sua senha|*Com o código da turma|Por convite impresso'],
+      ['Página inicial', 'Crie a turma.', '*Criar uma classe|Explorar cursos|Configurações'],
+      ['Turma', 'Como indicar vídeos e exercícios específicos para os alunos?', 'Mandar por e-mail|*Usar o recurso "Recomendação"|Imprimir a página'],
       ['Cursos', 'Procure o conteúdo.', 'campo:Células'],
-      ['Atribuir', 'Mande exercícios com prazo.', '*Atribuir|Salvar para depois|Compartilhar no Facebook'],
+      ['Recomendação', 'Confirme a indicação para a turma.', '*Salvar a recomendação|Fechar sem salvar|Excluir a turma'],
     ],
     prompt: a => `Monte uma sequência de reforço de 1 semana sobre "${a.tema}" para o ${a.serie} (${a.materia}), usando vídeos e exercícios on-line.
 
@@ -277,9 +277,9 @@ No fim: como o professor confere quem precisa de ajuda.`,
   },
   {
     id: 'notebooklm', nome: 'NotebookLM', objetivos: ['plano', 'video'],
-    links: [['Abrir NotebookLM', 'https://notebooklm.google.com/']], custo: 'Grátis com conta Google.',
+    links: [['Abrir NotebookLM', 'https://notebooklm.google.com/']], custo: 'Tem plano grátis com conta Google, com limite de cadernos, fontes e perguntas por dia (confira no site).',
     faz: 'IA do Google que estuda só os materiais que você enviar (PDFs, links, textos) e cria resumos, guias de estudo, perguntas, mapas mentais e resumos em áudio.',
-    passos: ['Entre com sua conta Google.', 'Crie um "Novo notebook".', 'Envie as fontes: PDFs da aula, links, textos ou vídeos do YouTube.', 'Faça perguntas: as respostas mostram de qual fonte saíram.', 'Gere guia de estudo, perguntas frequentes, mapa mental ou resumo em áudio.', 'Compartilhe o notebook com a turma, se quiser.'],
+    passos: ['Entre com sua conta Google.', 'Crie um "Novo notebook".', 'Envie as fontes: PDFs da aula, links, textos ou vídeos do YouTube.', 'Faça perguntas: as respostas mostram de qual fonte saíram.', 'No painel Estúdio, gere guia de estudos, resumo em áudio (conversa de dois apresentadores de IA), mapa mental, flashcards ou quiz.', 'Compartilhe o notebook com a turma, se quiser.'],
     dica: 'Como a IA responde só com base nas fontes, ela inventa menos. Confira as citações.',
     sim: [
       ['Início', 'Comece um caderno de estudos.', '*Novo notebook|Configurações|Ajuda'],
@@ -343,12 +343,12 @@ Inclua:
     id: 'classroom', nome: 'Google Sala de Aula', objetivos: ['gestao'],
     links: [['Abrir Google Sala de Aula', 'https://classroom.google.com/']], custo: 'Grátis com conta Google.',
     faz: 'Organiza a turma on-line: materiais, tarefas com prazo, correção com nota e comentários, tudo num só lugar.',
-    passos: ['Entre em classroom.google.com e clique em "+" > "Criar turma".', 'Compartilhe o código da turma com os alunos.', 'Em "Atividades", crie tarefa, teste ou material.', 'Anexe arquivos, links ou um Google Forms e defina o prazo.', 'Corrija, comente e devolva com nota.'],
+    passos: ['Entre em classroom.google.com e clique em "+" > "Criar turma".', 'Compartilhe o código da turma com os alunos.', 'Na aba "Atividades", clique em "Criar" e escolha Atividade, Atividade com teste (cria um Formulário) ou Material.', 'Anexe arquivos, links ou um Google Forms e defina o prazo.', 'Corrija, comente e devolva com nota.'],
     dica: 'Organize as atividades por tópicos (unidades) para a turma achar tudo rápido.',
     sim: [
       ['Início', 'Crie a turma.', '*+ Criar turma|Participar de turma|Agenda'],
       ['Turma', 'Dê um nome.', 'campo:Biologia 1º ano A'],
-      ['Atividades', 'Mande um trabalho com prazo.', 'Material|*Tarefa|Pergunta'],
+      ['Atividades', 'Mande um trabalho com prazo.', 'Material|*Atividade|Mural'],
       ['Corrigir', 'Trabalho corrigido. Como o aluno recebe a nota?', 'Por e-mail seu|*Clicando em Devolver|Ele não recebe'],
     ],
     prompt: a => `Escreva as instruções de uma tarefa sobre "${a.tema}" para postar na sala de aula on-line do ${a.serie} (${a.materia}).
@@ -357,7 +357,7 @@ Inclua: título, objetivo em 1 frase, passo a passo numerado para o aluno, o que
   },
   {
     id: 'classroomscreen', nome: 'Classroomscreen', objetivos: ['gestao'],
-    links: [['Abrir Classroomscreen', 'https://classroomscreen.com/']], custo: 'Tem versão grátis; dá para usar sem conta.',
+    links: [['Abrir Classroomscreen', 'https://classroomscreen.com/']], custo: 'Grátis, com todos os widgets. Dá para usar sem conta, mas ao fechar ou atualizar a página a tela se perde; com conta grátis você salva o layout e listas de nomes.',
     faz: 'Tela para projetar na lousa com cronômetro, sorteador de nomes, semáforo de trabalho, medidor de barulho e QR code.',
     passos: ['Abra o site no computador ligado ao projetor.', 'Escolha os widgets na barra de baixo.', 'Use o sorteador com a lista de nomes da turma.', 'Ligue o cronômetro para as etapas da atividade.', 'Use o semáforo para indicar silêncio, cochicho ou conversa.'],
     dica: 'O medidor de barulho ajuda a turma a se autorregular em trabalhos em grupo.',
@@ -405,10 +405,10 @@ Cartela 4x4 com 16 itens possíveis de achar numa escola brasileira (ex.: "uma p
   },
   {
     id: 'plantnet', nome: 'Pl@ntNet', materias: ['Ciências', 'Biologia'], objetivos: ['campo'], extra: 'Ciências e Biologia',
-    links: [['Abrir Pl@ntNet', 'https://plantnet.org/']], custo: 'Grátis.',
+    links: [['Abrir Pl@ntNet na web', 'https://identify.plantnet.org/'], ['Site do projeto', 'https://plantnet.org/']], custo: 'Grátis.',
     faz: 'Identifica plantas pela foto de folha, flor, fruto ou casca, com a porcentagem de confiança de cada sugestão.',
-    passos: ['Instale o app ou use o site.', 'Fotografe uma parte da planta: folha, flor, fruto ou casca.', 'Diga qual parte fotografou.', 'Veja as sugestões e a porcentagem de semelhança.', 'Compare com as fotos de referência antes de confirmar.'],
-    dica: 'Discuta com a turma por que a flor costuma dar uma identificação mais certeira que a folha.',
+    passos: ['Instale o app ou use o site identify.plantnet.org.', 'Fotografe uma parte da planta: folha, flor, fruto ou casca, bem nítida e centralizada.', 'Diga qual parte fotografou. Para melhorar o resultado, combine fotos de mais de uma parte da mesma planta.', 'Veja as sugestões e a porcentagem de semelhança.', 'Compare com as fotos de referência antes de confirmar.'],
+    dica: 'Flor e fruto costumam dar identificações mais certeiras; a casca é a mais difícil. Discuta isso com a turma.',
     sim: [
       ['Câmera', 'Qual parte da planta fotografar primeiro?', '*Flor ou folha bem nítida|O vaso|O chão'],
       ['Órgão', 'Fotografou uma folha. Indique isso.', 'Flor|*Folha|Fruto'],
@@ -422,12 +422,12 @@ Inclua: pergunta-problema, ficha de campo (nome popular, nome científico sugeri
     id: 'earth', nome: 'Google Earth', materias: ['Geografia', 'História', 'Ciências', 'Biologia'], objetivos: ['campo', 'simulacao'],
     links: [['Abrir Google Earth', 'https://earth.google.com/web/']], custo: 'Grátis, roda no navegador.',
     faz: 'Globo 3D para explorar biomas, relevo, cidades e mudanças na paisagem. Dá para criar projetos com marcadores, fotos e textos.',
-    passos: ['Abra o Google Earth no navegador.', 'Busque um lugar pelo nome.', 'Use o modo 3D e o Street View para explorar.', 'Abra "Projetos" e crie um com marcadores, fotos e descrições.', 'Compartilhe o projeto com a turma ou apresente em sala.'],
+    passos: ['Abra o Google Earth no navegador.', 'Busque um lugar pelo nome.', 'Use o modo 3D e o Street View para explorar.', 'Crie um projeto (em "Projetos" ou em Novo > Novo mapa) e adicione marcadores, fotos e descrições com o botão Adicionar.', 'Em Mais > Compartilhar, copie o link do projeto (por padrão ele é particular e fica salvo no seu Google Drive) ou apresente em sala.'],
     dica: 'Compare um mesmo lugar em anos diferentes para discutir desmatamento e urbanização.',
     sim: [
       ['Globo', 'Encontre um bioma.', 'campo:Pantanal'],
       ['Mapa', 'Quer ver o relevo de lado.', '*Ativar 3D|Zoom out total|Fechar'],
-      ['Projetos', 'Monte um roteiro com 5 paradas.', '*Novo projeto com marcadores|Imprimir mapa|Trocar idioma'],
+      ['Projetos', 'Monte um roteiro com 5 paradas.', '*Novo projeto e Adicionar > Marcador de local|Imprimir mapa|Trocar idioma'],
     ],
     prompt: a => `Crie um roteiro de "viagem virtual" num globo 3D sobre "${a.tema}" para o ${a.serie} (${a.materia}).
 
@@ -455,7 +455,7 @@ Sugira qual simulação do PhET combina com o tema e crie um roteiro investigati
   },
   {
     id: 'biodigital', nome: 'BioDigital Human', materias: ['Biologia', 'Ciências', 'Educação Física'], objetivos: ['simulacao'], extra: 'Ciências e Biologia',
-    links: [['Abrir BioDigital', 'https://human.biodigital.com/']], custo: 'Tem plano grátis.',
+    links: [['Abrir BioDigital', 'https://human.biodigital.com/']], custo: 'O plano grátis foi reduzido em maio de 2026 e traz só o conteúdo básico de Anatomia e Fisiologia. Planos de escola são pagos (há teste grátis). Confira no site.',
     faz: 'Corpo humano em 3D: gire, aproxime e isole sistemas, órgãos e estruturas. Tem modelos prontos de anatomia e doenças.',
     passos: ['Crie uma conta e abra a biblioteca de modelos.', 'Escolha um sistema ou órgão.', 'Gire, aproxime e use a ferramenta de isolar ou esconder estruturas.', 'Use os rótulos para nomear as partes.', 'Projete ou compartilhe o link do modelo.'],
     dica: 'Esconda os rótulos e peça para a turma adivinhar a estrutura.',
@@ -472,7 +472,7 @@ Inclua: 6 estruturas para localizar, a função de cada uma em 1 frase, um desaf
     id: 'vlibras', nome: 'VLibras', objetivos: ['inclusao'],
     links: [['Abrir VLibras', 'https://www.gov.br/governodigital/pt-br/vlibras']], custo: 'Grátis (Governo Federal).',
     faz: 'Traduz texto em português para Libras com um avatar 3D. Tem extensão de navegador e aplicativo.',
-    passos: ['Instale a extensão do navegador ou o app.', 'Selecione o texto da atividade.', 'O avatar sinaliza o texto em Libras.', 'Textos curtos e diretos são traduzidos com mais precisão.'],
+    passos: ['Na página do VLibras no gov.br, em "Use o VLibras", instale a extensão para Chrome ou Firefox (ou o app).', 'Selecione o texto da atividade, clique com o botão direito e escolha "Traduzir".', 'O avatar abre e sinaliza o texto em Libras.', 'Textos curtos e diretos são traduzidos com mais precisão.'],
     dica: 'Não substitui um intérprete, mas ajuda no dia a dia. O prompt pronto adapta textos para linguagem simples.',
     sim: [
       ['Navegador', 'Primeiro passo:', '*Instalar a extensão|Trocar de navegador|Desligar o som'],
@@ -492,9 +492,9 @@ Atividade:
   },
   {
     id: 'handtalk', nome: 'Hand Talk', objetivos: ['inclusao'],
-    links: [['Abrir Hand Talk', 'https://www.handtalk.me/br/']], custo: 'App grátis.',
+    links: [['Abrir Hand Talk', 'https://www.handtalk.me/br/']], custo: 'App grátis. Para trocar entre os avatares Hugo e Maya e traduzir com áudio é preciso fazer login; alguns recursos são pagos.',
     faz: 'Aplicativo que traduz texto e voz em português para Libras com avatares 3D. Tem dicionário de sinais.',
-    passos: ['Instale o app Hand Talk.', 'Digite ou fale a frase.', 'O avatar sinaliza em Libras.', 'Ajuste a velocidade para acompanhar melhor.', 'Use o dicionário para aprender sinais de termos da matéria.'],
+    passos: ['Instale o app Hand Talk.', 'Digite a palavra ou frase (com login, também dá para usar áudio).', 'O avatar sinaliza em Libras.', 'Ajuste a velocidade para acompanhar melhor.', 'Use o dicionário (aba no menu de baixo) para buscar sinais de termos da matéria; ele funciona offline.'],
     dica: 'Aprenda com a turma os sinais de 5 termos da aula: é inclusão para todos.',
     sim: [
       ['App', 'Traduza uma frase da aula.', 'campo:A célula é a unidade da vida'],
@@ -683,3 +683,22 @@ Peça-me o texto do plano e, depois, reescreva com: tempos revistos, uma ativida
 Inclua: etapas da pesquisa, ficha de registro (nome, foto, hábitat, canto), 4 perguntas de comparação e uma proposta de painel com os resultados.`,
   },
 ];
+
+// Temas de aula: para o filtro "Tema da aula" e o bloco "Comece por aqui". Uma ferramenta pode estar em vários temas.
+const TEMAS = {
+  celulas: ['Células e microscopia', ['virtualscope', 'biorender', 'eic', 'biodigital', 'phet', 'hhmi', 'conker', 'kahoot', 'genially']],
+  biodiv: ['Biodiversidade e saída de campo', ['inaturalist', 'seek', 'merlin', 'pictureinsect', 'plantnet', 'wikiaves', 'herpetohelp', 'herpetodex']],
+  corpo: ['Corpo humano', ['anatomyzone', 'biodigital', 'phet']],
+  ambiente: ['Ambiente, biomas e dados', ['mapbiomas', 'earth', 'hhmi', 'padlet']],
+  planejar: ['Planejar e preparar a aula', ['planos', 'novaescola', 'canva', 'chatgpt', 'notebooklm', 'biorender']],
+  avaliar: ['Revisar e avaliar', ['kahoot', 'conker', 'forms', 'wayground', 'plickers', 'mentimeter', 'genially', 'wordwall', 'edpuzzle', 'khan']],
+};
+// "Comece por aqui": ferramenta e a situação em que ela resolve.
+const COMECE = [
+  ['kahoot', 'Quero revisar o conteúdo valendo ponto'],
+  ['conker', 'Quero um quiz pronto em poucos minutos'],
+  ['seek', 'Quero levar a turma para observar a natureza'],
+];
+// Data da última conferência dos limites dos planos grátis.
+const CONFERIDO_EM = 'dezembro de 2026';
+const NAO_CONFERIDOS = ['forms']; // ainda sem conferência na web: a ficha pede para checar no site oficial

@@ -47,7 +47,7 @@ const iconeDe = t => { const [id, vb] = OBJ_ICONE[t.objetivos[0]] || OBJ_ICONE.p
 const hostDe = t => { try { return new URL(t.links[0][1]).host.replace(/^www\./, ''); } catch { return ''; } };
 
 // ---------- Catálogo ----------
-let filtro = null, atual = null;
+let filtro = null, atual = null, temaSel = '';
 $('chips').innerHTML = `<button class="chip" type="button" data-o="" aria-pressed="true">Todas</button>` +
   Object.entries(OBJETIVOS).filter(([o]) => FERRAMENTAS.some(t => t.guia && t.objetivos.includes(o))).map(([o, t]) => `<button class="chip" type="button" data-o="${o}" aria-pressed="false">${esc(t)}</button>`).join('');
 $('chips').addEventListener('click', e => {
@@ -66,7 +66,7 @@ const servePara = (t, m) => !m || !t.materias || t.materias.includes(m);
 function renderGrade() {
   const q = semAcento($('busca').value.trim());
   const materia = $('materia').value;
-  const lista = FERRAMENTAS.filter(t => t.guia && (!filtro || t.objetivos.includes(filtro)) && servePara(t, materia) &&
+  const lista = FERRAMENTAS.filter(t => t.guia && (!temaSel || TEMAS[temaSel][1].includes(t.id)) && (!filtro || t.objetivos.includes(filtro)) && servePara(t, materia) &&
     (!q || semAcento([t.nome, t.faz, t.extra || '', ...t.objetivos.map(o => OBJETIVOS[o])].join(' ')).includes(q)));
   $('contagem').textContent = `${lista.length} ${lista.length === 1 ? 'ferramenta' : 'ferramentas'}`;
   $('grade').innerHTML = lista.length ? lista.map(t => `
@@ -81,6 +81,13 @@ const clicarCard = e => { const b = e.target.closest('.card'); if (b) abrirFicha
 $('grade').addEventListener('click', clicarCard);
 $('grade-mais').addEventListener('click', clicarCard);
 
+
+// ---------- Tema da aula e "Comece por aqui" ----------
+
+$('tema').innerHTML = '<option value="">Todos os temas</option>' + Object.entries(TEMAS).map(([k, [n]]) => `<option value="${k}">${esc(n)}</option>`).join('');
+$('tema').addEventListener('change', () => { temaSel = $('tema').value; renderGrade(); });
+$('comece').innerHTML = COMECE.map(([id, frase]) => { const t = FERRAMENTAS.find(x => x.id === id); return `<button class="comece-card" type="button" data-id="${id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}<span class="comece-frase">${esc(frase)}</span><b>${esc(t.nome)} →</b></button>`; }).join('');
+$('comece').addEventListener('click', e => { const b = e.target.closest('.comece-card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); });
 // ---------- Ficha ----------
 const ABAS = [['aba-demo', 'pn-demo'], ['aba-tutorial', 'pn-tutorial'], ['aba-sim', 'pn-sim'], ['aba-prompt', 'pn-prompt']];
 function mostrarAba(id) {
@@ -102,6 +109,9 @@ function abrirFicha(t) {
   $('fi-tags').textContent = t.objetivos.map(o => OBJETIVOS[o]).concat(t.extra || []).join(' · ');
   $('fi-faz').textContent = t.faz;
   $('fi-custo').textContent = [t.custo, `Serve para: ${t.materias ? t.materias.join(', ') : 'todas as matérias'}.`].filter(Boolean).join(' ');
+  $('fi-conf').textContent = NAO_CONFERIDOS.includes(t.id) ? 'Confira os limites do plano grátis no site oficial.' : 'Passos e planos grátis conferidos em ' + CONFERIDO_EM + '. Podem mudar: veja no site oficial.';
+  const linkFicha = location.origin + location.pathname + '#f=' + t.id;
+  $('fi-whats').href = 'https://wa.me/?text=' + encodeURIComponent('Olha esta ferramenta para a sala de aula: ' + t.nome + ' – ' + t.faz + ' ' + linkFicha);
   contar('ferramenta-' + t.id);
   $('fi-passos').innerHTML = t.passos.map(p => `<li>${esc(p)}</li>`).join('');
   $('fi-dica').textContent = t.dica;
@@ -118,54 +128,73 @@ $('fi-copiar').addEventListener('click', () => copiar($('fi-prompt').textContent
 
 // ---------- Simulador ----------
 // Treino com telas genéricas: o professor segue as missões clicando na opção certa ou digitando.
+// Cada etapa mostra uma "tela" da ferramenta, diz o que fazer e explica o resultado. Depois de 2 erros, a resposta certa aparece.
 function simular(t) {
   const pn = $('pn-sim');
-  let i = 0;
+  let i = 0, acertosDeCara = 0, erros = 0;
+  const N = t.sim.length;
+  const barra = () => `<div class="sim-prog" aria-label="Etapa ${i + 1} de ${N}">${t.sim.map((_, k) => `<span class="${k < i ? 'feito' : k === i ? 'agora' : ''}"></span>`).join('')}</div>`;
+  const esqueleto = '<div class="sim-esq" aria-hidden="true"><i style="width:62%"></i><i style="width:86%"></i><i style="width:48%"></i></div>';
+
+  const fim = () => {
+    const nota = acertosDeCara === N ? 'Perfeito: todas de primeira!' : `Você acertou ${acertosDeCara} de ${N} de primeira.`;
+    pn.innerHTML = `<div class="sim-fim" style="--marca:${corDe(t)}">
+      <svg viewBox="0 0 90 64" aria-hidden="true" class="sim-fim-bicho"><use href="#i-beijaflor"/></svg>
+      <h3>Treino concluído!</h3>
+      <p class="sim-nota">${nota}</p>
+      <ol class="sim-resumo">${t.sim.map(([tela, missao]) => `<li><b>${esc(tela)}</b> ${esc(missao)}</li>`).join('')}</ol>
+      <p>Agora é só repetir no site de verdade.</p>
+      <div class="linha"><a class="btn primario" href="${esc(t.links[0][1])}" target="_blank" rel="noopener">${esc(t.links[0][0])}</a>
+      <button class="btn contorno" type="button" id="sim-de-novo">Treinar de novo</button></div></div>`;
+    $('sim-de-novo').onclick = () => simular(t);
+  };
+
   const passo = () => {
-    if (i >= t.sim.length) {
-      pn.innerHTML = `<div class="sim-fim">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V22" stroke="currentColor" stroke-width="3"/><path class="f1" d="M24 24C10 24 6 10 6 6c12 0 18 7 18 18z"/><path class="f2" d="M24 20c0-10 7-16 18-16 0 6-4 16-18 16z"/></svg>
-        <h3>Treino concluído!</h3>
-        <p>Você passou por ${t.sim.length} etapas de ${esc(t.nome)}. Agora é só repetir no site real.</p>
-        <div class="linha"><a class="btn primario" href="${esc(t.links[0][1])}" target="_blank" rel="noopener">${esc(t.links[0][0])}</a>
-        <button class="btn contorno" type="button" id="sim-de-novo">Treinar de novo</button></div></div>`;
-      $('sim-de-novo').onclick = () => simular(t);
-      return;
-    }
+    if (i >= N) return fim();
+    erros = 0;
     const [tela, missao, ops] = t.sim[i];
     const campo = ops.startsWith('campo:');
     const opcoes = campo ? [] : ops.split('|').map(o => ({ txt: o.replace(/^\*/, ''), certa: o.startsWith('*') }));
     pn.innerHTML = `<div class="sim" style="--marca:${corDe(t)}">
-      <div class="sim-prog" aria-label="Etapa ${i + 1} de ${t.sim.length}">${t.sim.map((_, k) => `<span class="${k < i ? 'feito' : k === i ? 'agora' : ''}"></span>`).join('')}</div>
+      ${barra()}
       <div class="sim-tela">
         <div class="sim-barra"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span><span class="sim-url">${esc(hostDe(t) || t.nome)}</span><b>${esc(tela)}</b></div>
-        <div class="sim-mesa"><div class="sim-lado" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="sim-corpo">
-          <p class="sim-missao"><span>Missão ${i + 1}</span>${esc(missao)}</p>
-          ${campo
-            ? `<form class="sim-campo" id="sim-form"><label class="vis-oculto" for="sim-in">Sua resposta</label><input id="sim-in" placeholder="${esc(ops.slice(6))}" autocomplete="off"><button class="btn primario" type="submit">Continuar</button></form>`
-            : `<div class="sim-ops">${opcoes.map((o, k) => `<button type="button" class="sim-op" data-k="${k}">${esc(o.txt)}</button>`).join('')}</div>`}
-        </div></div>
+        <div class="sim-mesa"><div class="sim-lado" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="sim-corpo">
+            <p class="sim-etapa">Etapa ${i + 1} de ${N}</p>
+            <p class="sim-missao"><i class="sim-icone" aria-hidden="true">▶</i>${esc(missao)}</p>
+            ${esqueleto}
+            ${campo
+              ? `<form class="sim-campo" id="sim-form"><label class="vis-oculto" for="sim-in">Sua resposta</label><input id="sim-in" placeholder="${esc(ops.slice(6))}" autocomplete="off"><button class="btn primario" type="submit">Confirmar</button></form><p class="nota">Pode digitar o exemplo do campo ou o seu próprio.</p>`
+              : `<div class="sim-ops">${opcoes.map((o, k) => `<button type="button" class="sim-op" data-k="${k}">${esc(o.txt)}</button>`).join('')}</div>`}
+          </div>
+        </div>
       </div>
       <p class="sim-retorno" id="sim-ret" role="status"></p>
     </div>`;
     const ret = $('sim-ret');
+    const avancar = ms => setTimeout(() => { i++; passo(); }, ms);
     if (campo) {
       $('sim-form').onsubmit = e => {
         e.preventDefault();
-        if (!$('sim-in').value.trim()) { ret.textContent = 'Digite alguma coisa para continuar (pode usar o exemplo do campo).'; ret.className = 'sim-retorno erro'; return; }
-        i++; passo();
+        if (!$('sim-in').value.trim()) { ret.textContent = 'Digite alguma coisa para continuar. Pode usar o exemplo do campo.'; ret.className = 'sim-retorno erro'; return; }
+        acertosDeCara++; ret.textContent = 'Certo! Seguindo para a próxima etapa.'; ret.className = 'sim-retorno ok'; avancar(700);
       };
       $('sim-in').focus();
     } else {
       pn.querySelector('.sim-ops').onclick = e => {
-        const b = e.target.closest('.sim-op'); if (!b) return;
+        const b = e.target.closest('.sim-op'); if (!b || b.disabled) return;
+        const todos = pn.querySelectorAll('.sim-op');
         if (opcoes[b.dataset.k].certa) {
-          b.classList.add('certa'); ret.textContent = 'Isso!'; ret.className = 'sim-retorno ok';
-          pn.querySelectorAll('.sim-op').forEach(x => { x.disabled = true; });
-          setTimeout(() => { i++; passo(); }, 650);
+          b.classList.add('certa'); todos.forEach(x => { x.disabled = true; });
+          if (!erros) acertosDeCara++;
+          ret.textContent = erros ? 'Isso! Agora você sabe qual é.' : 'Certo! Seguindo para a próxima etapa.'; ret.className = 'sim-retorno ok'; avancar(erros ? 1500 : 800);
         } else {
-          b.classList.add('errada'); b.disabled = true;
-          ret.textContent = 'Ainda não. Leia a missão de novo e tente outra opção.'; ret.className = 'sim-retorno erro';
+          erros++; b.classList.add('errada'); b.disabled = true;
+          if (erros >= 2) {
+            todos.forEach(x => { if (opcoes[x.dataset.k].certa) x.classList.add('revela'); });
+            ret.textContent = 'A opção marcada em verde é a certa. Clique nela para continuar.'; ret.className = 'sim-retorno erro';
+          } else { ret.textContent = 'Ainda não. Releia a missão e tente outra opção.'; ret.className = 'sim-retorno erro'; }
         }
       };
     }
@@ -248,3 +277,11 @@ function rota() {
 }
 window.addEventListener('hashchange', rota);
 rota();
+
+// Link direto para uma ficha: ...#f=kahoot
+function abrirPorLink() {
+  const m = location.hash.match(/^#f=([\w-]+)$/);
+  const t = m && FERRAMENTAS.find(x => x.id === m[1]);
+  if (t) { history.replaceState(null, '', location.pathname); abrirFicha(t); }
+}
+abrirPorLink();

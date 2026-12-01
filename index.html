@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=10">
-<link rel="stylesheet" href="css/demos.css?v=10">
-<link rel="stylesheet" href="css/bio.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/demos.css?v=13">
+<link rel="stylesheet" href="css/bio.css?v=13">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -124,13 +124,6 @@
           <a class="btn primario" href="#ferramentas">Ver as ferramentas</a>
           <a class="btn contorno" href="#ia">Criar atividade com IA</a>
         </div>
-        <div>
-          <p class="por">Um projeto de</p>
-          <div class="autoras-faixa">
-            <a class="autora-mini" href="#equipe" style="text-decoration:none;color:inherit"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><span><b>Raquel da Silva Henrique</b><small>Ciências Biológicas · UFRGS</small></span></a>
-            <a class="autora-mini" href="#equipe" style="text-decoration:none;color:inherit"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><span><b>Renata Lopes Casara</b><small>Ciências Biológicas · UFRGS</small></span></a>
-          </div>
-        </div>
       </div>
       <canvas id="ramos" class="ramos" aria-hidden="true"></canvas>
     </div>
@@ -180,9 +173,12 @@
       </div>
     </details>
 
+    <div class="comece"><h3>Comece por aqui</h3><p class="nota">Em dúvida? Estas três resolvem a maioria das aulas.</p><div class="comece-grade" id="comece"></div></div>
+
     <div class="filtros">
       <div class="chips" id="chips" role="group" aria-label="Filtrar por objetivo"></div>
       <div class="filtro-dir">
+      <select id="tema" aria-label="Filtrar por tema da aula"></select>
       <select id="materia" aria-label="Filtrar por matéria"></select>
       <input class="busca" id="busca" type="search" placeholder="Buscar (ex.: quiz, Libras, vídeo)" aria-label="Buscar ferramenta">
     </div>
@@ -303,11 +299,10 @@
 
   <section class="secao sobre" id="sobre" aria-labelledby="sobre-t">
     <div class="sec-cab">
-      <p class="rotulo">Quem cultivou</p>
-      <h2 id="sobre-t">Sobre o projeto</h2>
+      <p class="rotulo">Bom saber</p>
+      <h2 id="sobre-t">Use com cuidado</h2>
     </div>
     <div class="sobre-txt">
-      <p>O <b>Raízes Digitais</b> nasceu do <em>Mini Guia: Um HD externo para professores</em> (Ferramentas, simuladores e recursos para conectar na sua aula), elaborado por <b>Raquel da Silva Henrique</b> e <b>Renata Lopes Casara</b>, licenciandas em Ciências Biológicas da Universidade Federal do Rio Grande do Sul, na disciplina Práticas Integradoras II.</p>
       <p>A tecnologia, quando usada de forma consciente, se torna uma aliada do ensino e da aprendizagem. Este site reúne ferramentas para professores de qualquer matéria, com atenção especial ao ensino de Ciências e Biologia.</p>
       <p class="nota">As demonstrações e os treinos usam telas genéricas, criadas para ensinar como cada ferramenta funciona. Não são as ferramentas reais nem têm ligação com as empresas. Planos grátis e limites mudam: confira no site de cada uma.</p>
     </div>
@@ -315,9 +310,7 @@
 </main>
 
 <footer class="rodape">
-  <p class="rod-nomes">Raquel da Silva Henrique e Renata Lopes Casara</p>
-  <p>Raízes Digitais · Licenciatura em Ciências Biológicas · Universidade Federal do Rio Grande do Sul</p>
-  <p><a href="#mais">Mais ferramentas</a> · <a href="#equipe">Quem criou</a></p>
+  <p>Raízes Digitais · Raquel e Renata · UFRGS · <a href="#mais">Mais ferramentas</a></p>
 </footer>
 
 <section class="aluno" id="aluno" hidden aria-labelledby="aluno-t">
@@ -340,6 +333,7 @@
     </div>
     <p id="fi-faz"></p>
     <p class="custo" id="fi-custo"></p>
+    <div class="fi-extra"><span class="conferido" id="fi-conf"></span><a class="btn contorno" id="fi-whats" href="#" target="_blank" rel="noopener">Enviar esta ficha no WhatsApp</a></div>
     <div class="abas" role="tablist" aria-label="Partes da ficha">
       <button role="tab" id="aba-demo" aria-controls="pn-demo" aria-selected="true" type="button">▶ Veja funcionando</button>
       <button role="tab" id="aba-tutorial" aria-controls="pn-tutorial" aria-selected="false" type="button">Tutorial</button>
@@ -366,10 +360,10 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=10"></script>
-<script src="js/ferramentas.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
-<script src="js/demos.js?v=10"></script>
-<script src="js/ia.js?v=10"></script>
+<script src="js/config.js?v=13"></script>
+<script src="js/ferramentas.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
+<script src="js/demos.js?v=13"></script>
+<script src="js/ia.js?v=13"></script>
 </body>
 </html>

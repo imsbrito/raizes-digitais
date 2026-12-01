@@ -88,7 +88,7 @@ O site é servido de graça pelo GitHub Pages, direto da branch `main`. Cada env
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=10` viram `?v=11`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=13` viram `?v=14`, e assim por diante. Isso obriga o navegador de quem já visitou o site a baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```

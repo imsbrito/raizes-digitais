@@ -126,3 +126,37 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 
 /* Sobre */
 .sobre-txt { border-left: 4px solid var(--folha); padding-left: 18px; }
+
+/* ---------- Comece por aqui ---------- */
+.comece { display: grid; gap: 10px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 6px 26px 6px 26px; padding: 18px 20px; border-left: 6px solid var(--ipe); }
+.comece h3 { font-size: 1.3rem; }
+.comece-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.comece-card { position: relative; text-align: left; font: inherit; color: inherit; cursor: pointer; background: color-mix(in srgb, var(--marca-card) 8%, var(--cartao)); border: 1.5px solid color-mix(in srgb, var(--marca-card) 45%, var(--linha)); border-radius: 12px; padding: 14px 54px 14px 14px; display: grid; gap: 4px; transition: transform .15s, box-shadow .15s; }
+.comece-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px var(--marca-card); }
+.comece-card .card-ico { top: 12px; right: 12px; width: 34px; height: 34px; }
+.comece-frase { font-weight: 700; }
+.comece-card b { color: var(--marca-card); font-family: var(--titulo); }
+.filtro-dir { flex-wrap: wrap; }
+.filtro-dir select { max-width: 100%; }
+
+/* Compartilhar e conferência */
+.fi-extra { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; border-top: 1px dashed var(--linha); padding-top: 10px; margin-top: 4px; }
+.conferido { font-size: .82rem; color: var(--suave); }
+
+/* ---------- Treino: etapas mais claras ---------- */
+.sim-etapa { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.sim-missao { display: flex; align-items: flex-start; gap: 12px; font-size: 1.25rem; line-height: 1.3; font-family: var(--titulo); font-weight: 600; }
+.sim-icone { font-style: normal; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--marca); color: #fff; display: inline-grid; place-items: center; font-size: .8rem; font-family: var(--texto); }
+.sim-esq { display: grid; gap: 7px; opacity: .55; }
+.sim-esq i { display: block; height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--marca) 20%, var(--linha)); }
+.sim-op.revela { background: var(--ok-fundo); border-color: var(--ok); animation: pulsa 1s ease-in-out infinite; }
+@keyframes pulsa { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ok) 30%, transparent); } }
+.sim-retorno { font-size: 1.02rem; padding: 8px 12px; border-radius: 10px; min-height: 2.6em; }
+.sim-retorno.ok { background: var(--ok-fundo); }
+.sim-retorno.erro { background: var(--erro-fundo); }
+.sim-fim { padding: 10px 6px 20px; text-align: center; }
+.sim-fim-bicho { width: 92px; height: 66px; color: var(--marca); }
+.sim-nota { font-size: 1.15rem; font-weight: 700; color: var(--marca); }
+.sim-resumo { text-align: left; max-width: 520px; margin: 6px auto; padding-left: 22px; display: grid; gap: 4px; color: var(--suave); font-size: .95rem; }
+.sim-resumo b { color: var(--tinta); }
+.demo-palco::after { content: ""; position: absolute; right: -12px; bottom: -12px; width: 90px; height: 90px; background: var(--folha); opacity: .1; border-radius: 0 60% 0 60%; pointer-events: none; }

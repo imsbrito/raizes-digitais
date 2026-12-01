@@ -684,8 +684,27 @@ const DEMOS = {
 // ---------- Narração ----------
 // Usa a voz em português do próprio navegador (grátis, sem internet extra). Preferência salva por professor.
 const temVoz = 'speechSynthesis' in window;
+const temNarracao = temVoz;
 let narrar = temVoz && ler('demo-som') === true;
+// Narração com a voz de Raquel e Renata: se existir audio/manifest.json com o texto da legenda, toca o áudio gravado;
+// se não existir (ou o arquivo faltar), usa a voz do navegador. Nome do arquivo: audio/<hash do texto>.mp3
+const hashTexto = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+let audiosGravados = new Set(), audioTocando = null;
+fetch('audio/manifest.json').then(r => r.ok ? r.json() : []).then(l => { audiosGravados = new Set(l); }).catch(() => {});
+function tocarGravado(texto) {
+  const h = hashTexto(texto);
+  if (!audiosGravados.has(h)) return false;
+  audioTocando = new Audio(`audio/${h}.mp3`);
+  audioTocando.onerror = () => { audiosGravados.delete(h); audioTocando = null; falarNavegador(texto); };
+  audioTocando.play().catch(() => {});
+  return true;
+}
 function falar(texto) {
+  if (!narrar) return;
+  calar();
+  if (!tocarGravado(texto)) falarNavegador(texto);
+}
+function falarNavegador(texto) {
   if (!temVoz || !narrar) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
@@ -694,7 +713,7 @@ function falar(texto) {
   if (voz) u.voice = voz;
   speechSynthesis.speak(u);
 }
-const calar = () => { if (temVoz) speechSynthesis.cancel(); };
+const calar = () => { if (temVoz) speechSynthesis.cancel(); if (audioTocando) { audioTocando.pause(); audioTocando = null; } };
 // Com narração, a cena dura pelo menos o tempo de ler a legenda em voz alta.
 const duracao = (s, leg) => narrar ? Math.max(s.dur, leg.length * 68 + 900) : s.dur;
 
