@@ -16,15 +16,6 @@
     if (typeof contar === 'function') contar('tema-' + novo);
   });
 
-  // ---------- Contador de visitas (GoatCounter, sem cookies) ----------
-  // O script de contagem é carregado por js/app.js. Aqui só mostramos o total no rodapé, se o painel permitir.
-  const vis = document.getElementById('visitas');
-  if (vis && typeof CONTADOR !== 'undefined' && CONTADOR) {
-    fetch(`https://${CONTADOR}.goatcounter.com/counter/TOTAL.json`)
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => { vis.innerHTML = `<b>${d.count}</b> visitas ao site`; vis.hidden = false; })
-      .catch(() => {});
-  }
 
   // ---------- Voltar ao topo ----------
   const topoBt = document.getElementById('topo-bt');

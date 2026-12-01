@@ -3,13 +3,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 
-// Contador de visitas GoatCounter (sem cookies). Só liga se CONTADOR estiver preenchido em js/config.js.
-if (CONTADOR) {
-  const s = Object.assign(document.createElement('script'), { async: true, src: 'https://gc.zgo.at/count.js' });
-  s.dataset.goatcounter = `https://${CONTADOR}.goatcounter.com/count`;
-  document.head.append(s);
-}
-const contar = evento => { try { window.goatcounter?.count?.({ path: evento, title: evento, event: true }); } catch {} };
+const contar = () => {}; // sem contador de visitas por enquanto
 
 // Copia texto; se o navegador recusar, seleciona o elemento para Ctrl+C.
 function copiar(texto, el, status) {
