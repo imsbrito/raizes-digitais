@@ -190,6 +190,11 @@ function simular(t) {
   passo();
 }
 
+// ---------- Botões "Copiar" da seção de prompts ----------
+document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', () => {
+  const el = $(b.dataset.copiar); copiar(el.textContent, el, b.nextElementSibling);
+}));
+
 // ---------- Ramos do topo (decorativo) ----------
 function desenharRamos() {
   const cv = $('ramos'); if (!cv || !cv.getContext) return;
@@ -253,7 +258,7 @@ document.getElementById('grade-mais').innerHTML = extras.map(cardHtml).join('');
 $('contagem-mais').textContent = `${extras.length} ferramentas`;
 function rota() {
   const mais = location.hash === '#mais';
-  document.querySelectorAll('.hero, #equipe, #ferramentas, #ia').forEach(el => { el.hidden = mais; });
+  document.querySelectorAll('.hero, #equipe, #ferramentas, #prompts, #ia').forEach(el => { el.hidden = mais; });
   $('mais').hidden = !mais;
   if (mais) window.scrollTo(0, 0);
 }

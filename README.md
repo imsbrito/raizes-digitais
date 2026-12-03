@@ -1,6 +1,6 @@
 # Raízes Digitais
 
-Site para professores: catálogo de 23 ferramentas digitais do Mini Guia *Um HD externo para professores*, de Raquel da Silva Henrique e Renata Lopes Casara (Licenciatura em Ciências Biológicas, UFRGS). Cada ferramenta tem demonstração animada, tutorial, treino e prompt pronto. Outras 14 ferramentas ficam numa página à parte (`#mais`), fora da página inicial.
+Site para professores: catálogo de 29 ferramentas digitais do Mini Guia *Um HD externo para professores*, de Raquel da Silva Henrique e Renata Lopes Casara (Licenciatura em Ciências Biológicas, UFRGS). Cada ferramenta tem demonstração animada, tutorial, treino e prompt pronto. Há também a seção "Do simples ao elaborado", sobre como escrever prompts. Outras 13 ferramentas ficam numa página à parte (`#mais`), fora da página inicial.
 
 ## Arquivos
 
@@ -33,7 +33,7 @@ O site é servido pelo GitHub Pages, direto da branch `main`. Cada envio atualiz
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=21` viram `?v=22`, e assim por diante. Isso faz o navegador de quem já visitou baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=22` viram `?v=23`, e assim por diante. Isso faz o navegador de quem já visitou baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```

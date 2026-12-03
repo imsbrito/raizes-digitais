@@ -469,14 +469,15 @@ Sugira qual simulação do PhET combina com o tema e crie um roteiro investigati
 Inclua: 6 estruturas para localizar, a função de cada uma em 1 frase, um desafio de "adivinhe a estrutura" com dicas e 3 perguntas que liguem estrutura e função.`,
   },
   {
-    id: 'vlibras', nome: 'VLibras', objetivos: ['inclusao'],
+    id: 'vlibras', nome: 'VLibras', objetivos: ['inclusao'], guia: true,
     links: [['Abrir VLibras', 'https://www.gov.br/governodigital/pt-br/vlibras']], custo: 'Grátis (Governo Federal).',
-    faz: 'Traduz texto em português para Libras com um avatar 3D. Tem extensão de navegador e aplicativo.',
-    passos: ['Na página do VLibras no gov.br, em "Use o VLibras", instale a extensão para Chrome ou Firefox (ou o app).', 'Selecione o texto da atividade, clique com o botão direito e escolha "Traduzir".', 'O avatar abre e sinaliza o texto em Libras.', 'Textos curtos e diretos são traduzidos com mais precisão.'],
+    faz: 'Traduz textos e conteúdos digitais em português para Libras com um personagem virtual. Apoia a acessibilidade e a comunicação de pessoas surdas.',
+    passos: ['Abra a Play Store (Android) ou a App Store (iPhone).', 'Busque "VLibras" e localize o aplicativo oficial.', 'Toque em Instalar (ou Obter), aguarde o download e abra o aplicativo.', 'Digite ou cole a palavra, frase ou texto que quer traduzir.', 'Toque em "Traduzir".', 'Observe o avatar virtual reproduzir a tradução em Libras.', 'No computador, dá para usar a extensão de navegador: selecione o texto, clique com o botão direito e escolha "Traduzir".'],
     dica: 'Não substitui um intérprete, mas ajuda no dia a dia. O prompt pronto adapta textos para linguagem simples.',
     sim: [
-      ['Navegador', 'Primeiro passo:', '*Instalar a extensão|Trocar de navegador|Desligar o som'],
-      ['Página', 'Traduza o enunciado da atividade.', 'Imprimir|*Selecionar o texto|Fechar a aba'],
+      ['Loja de aplicativos', 'Procure o aplicativo.', 'campo:VLibras'],
+      ['Aplicativo', 'Digite o enunciado da atividade.', 'campo:A célula é a unidade da vida'],
+      ['Aplicativo', 'Texto digitado. O que tocar?', '*Traduzir|Compartilhar|Sair'],
       ['Avatar', 'A tradução ficou confusa. O que ajuda?', '*Frases mais curtas e diretas|Texto mais longo|Letra maior'],
     ],
     prompt: a => `Adapte a atividade abaixo sobre "${a.tema}" (${a.materia}, ${a.serie}) para linguagem simples, pensando em alunos com deficiência auditiva, dislexia, TDAH ou TEA.
@@ -682,15 +683,91 @@ Peça-me o texto do plano e, depois, reescreva com: tempos revistos, uma ativida
 
 Inclua: etapas da pesquisa, ficha de registro (nome, foto, hábitat, canto), 4 perguntas de comparação e uma proposta de painel com os resultados.`,
   },
+  // ---------- Incluídas na atualização do Mini Guia (inclusão, árvore da vida e museus) ----------
+  {
+    id: 'envision', nome: 'Envision AI', objetivos: ['inclusao'], guia: true,
+    links: [['Buscar o app Envision AI', busca('Envision AI aplicativo Envision Technologies')]], custo: 'Grátis, com criação de conta.',
+    faz: 'Aplicativo com inteligência artificial para pessoas cegas ou com baixa visão: pela câmera, identifica textos, objetos e cores, descreve ambientes e transforma tudo em áudio.',
+    passos: ['Abra a Play Store (Android) ou a App Store (iPhone).', 'Digite "Envision AI" na busca.', 'Localize o aplicativo oficial, desenvolvido pela Envision Technologies B.V.', 'Toque em Instalar (ou Obter) e aguarde o download.', 'Abra o aplicativo e crie uma conta gratuita.', 'Permita o acesso à câmera.', 'Escolha a função: leitura de textos, identificação de objetos ou descrição de ambientes.', 'Aponte a câmera e aguarde as informações em áudio.'],
+    dica: 'Teste antes com o material da aula: texto bem iluminado e enquadrado é lido com mais facilidade.',
+    sim: [
+      ['Loja de aplicativos', 'Procure o aplicativo.', 'campo:Envision AI'],
+      ['Primeiro uso', 'O que o app precisa que você permita?', '*Acesso à câmera|Acesso aos contatos|Nada'],
+      ['Funções', 'O aluno quer ouvir o texto de uma folha.', '*Leitura de textos|Identificação de objetos|Descrição de ambientes'],
+      ['Câmera', 'Como receber a informação?', '*Apontar a câmera e ouvir o áudio|Digitar o texto|Imprimir'],
+    ],
+    prompt: a => `Adapte uma atividade de ${a.materia} sobre "${a.tema}" para o ${a.serie}, pensando em um aluno cego ou com baixa visão que usa um aplicativo que lê textos e descreve imagens em áudio.
+
+Inclua: instruções curtas e numeradas, descrição em texto de cada figura, alternativa tátil ou oral para o que depende só da visão e o que o professor deve testar antes da aula.`,
+  },
+  {
+    id: 'onezoom', nome: 'OneZoom: a Árvore da Vida', materias: ['Ciências', 'Biologia'], objetivos: ['simulacao'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir OneZoom', 'https://www.onezoom.org/']], custo: 'Grátis.',
+    faz: 'Árvore da vida interativa: explore as relações entre 2.228.001 espécies e 105.511 imagens numa única página com zoom. Cada folha é uma espécie e os galhos mostram a evolução a partir de ancestrais comuns.',
+    passos: ['Abra onezoom.org.', 'Aproxime com o zoom para percorrer os galhos.', 'Busque uma espécie ou grupo de interesse.', 'Cada folha representa uma espécie; siga os galhos para achar ancestrais comuns.', 'Se preferir, faça uma visita guiada pela árvore.'],
+    dica: 'Peça que a turma descubra o ancestral comum entre dois seres que parecem muito diferentes.',
+    sim: [
+      ['Árvore da vida', 'Encontre um grupo.', 'campo:mamíferos'],
+      ['Árvore', 'O que representa cada folha?', '*Uma espécie diferente|Um continente|Um ano'],
+      ['Galhos', 'Como descobrir o parentesco entre duas espécies?', '*Seguir os galhos até o ancestral comum|Comparar as cores da tela|Contar as letras do nome'],
+    ],
+    prompt: a => `Crie uma atividade de exploração de uma árvore da vida interativa para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: 3 pares de seres vivos para procurar o ancestral comum, um quadro de registro, 4 perguntas sobre parentesco e evolução e um cuidado para não passar a ideia de que uma espécie atual descende de outra atual.`,
+  },
+  {
+    id: 'museuzoousp', nome: 'Museu de Zoologia da USP', materias: ['Ciências', 'Biologia'], objetivos: ['simulacao'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir a visita virtual', 'https://mz.usp.br/pt/exposicao-virtual/']], custo: 'Grátis.',
+    faz: 'Visita virtual em 360° ao museu: explore os espaços, observe as exposições e conheça espécies, a fauna, a evolução e a diversidade dos seres vivos.',
+    passos: ['Abra a página da exposição virtual.', 'Entre na visita em 360°.', 'Arraste a tela para olhar ao redor e avance pelos espaços.', 'Observe as exposições e as espécies.', 'Relacione o que viu com fauna, evolução e diversidade.'],
+    dica: 'Dê uma lista de itens para os alunos encontrarem durante a visita.',
+    sim: [
+      ['Visita 360°', 'Como olhar ao redor?', '*Arrastar a tela|Desligar o monitor|Aumentar o volume'],
+      ['Exposição', 'O que a turma faz diante de um animal?', 'Só passa adiante|*Observa e registra características|Fecha a aba'],
+    ],
+    prompt: a => `Crie um roteiro de visita virtual em 360° a um museu de zoologia para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+Inclua: 5 desafios de observação, ficha de registro (animal, características, ambiente) e 3 perguntas sobre evolução e diversidade para discutir depois.`,
+  },
+  {
+    id: 'museuunicamp', nome: 'Museu de Zoologia Virtual (Unicamp)', materias: ['Ciências', 'Biologia'], objetivos: ['video'], extra: 'Ciências e Biologia', guia: true,
+    links: [['Abrir o Museu Virtual', 'https://www3.ib.unicamp.br/museuvirtual/']], custo: 'Grátis, conteúdo educativo aberto.',
+    faz: 'Projeto da equipe do Museu de Zoologia do Instituto de Biologia da Unicamp, com conteúdo aberto sobre a biodiversidade animal em vídeos, fotos e textos.',
+    passos: ['Abra o site do Museu Virtual.', 'Navegue pelos conteúdos sobre biodiversidade animal.', 'Escolha vídeos, fotos ou textos ligados à sua aula.', 'Selecione o material antes e indique para a turma.'],
+    dica: 'Divida a turma em grupos: cada um explora um animal e apresenta com uma foto.',
+    sim: [
+      ['Museu Virtual', 'Que tipos de material há?', '*Vídeos, fotos e textos|Apenas planilhas|Apenas jogos'],
+      ['Seleção', 'Antes da aula:', '*Escolher o material do tema|Mandar o site sem olhar|Imprimir tudo'],
+    ],
+    prompt: a => `Vou usar vídeos, fotos e textos de um museu de zoologia virtual em aula de ${a.materia} sobre "${a.tema}" com o ${a.serie}.
+
+Monte uma atividade em grupos: o que cada grupo pesquisa, ficha de registro, 4 perguntas e formato de apresentação de 3 minutos.`,
+  },
+  {
+    id: 'museunacional', nome: 'Museu Nacional no Google Arts & Culture', materias: ['Ciências', 'Biologia', 'História', 'Geografia'], objetivos: ['simulacao'], guia: true,
+    links: [['Abrir a visita virtual', 'https://artsandculture.google.com/story/RAVxwQA_-ABfJw']], custo: 'Grátis.',
+    faz: 'Visita virtual a destaques do acervo do Museu Nacional: objetos históricos, fósseis, meteoritos, múmias, peças arqueológicas e coleções de zoologia.',
+    passos: ['Abra a história do Museu Nacional no Google Arts & Culture.', 'Role a página para percorrer os destaques.', 'Observe fósseis, meteoritos, múmias, peças arqueológicas e coleções de zoologia.', 'Escolha os itens ligados à sua aula e proponha perguntas.'],
+    dica: 'Funciona bem em trabalho interdisciplinar com História e Geografia.',
+    sim: [
+      ['Visita', 'Como percorrer a exposição?', '*Rolar a página pelos destaques|Fazer um download|Pagar o ingresso'],
+      ['Acervo', 'A aula é sobre a história da vida. O que observar?', '*Os fósseis|A cor do site|O menu'],
+    ],
+    prompt: a => `Crie uma atividade com uma visita virtual ao Museu Nacional do Brasil para o ${a.serie} (${a.materia}, tema: "${a.tema}").
+
+O acervo inclui fósseis, meteoritos, múmias, peças arqueológicas, objetos históricos e coleções de zoologia. Inclua: 3 itens para observar, 4 perguntas e uma conversa sobre a importância de preservar museus.`,
+  },
 ];
 
 // Temas de aula: para o filtro "Tema da aula" e o bloco "Comece por aqui". Uma ferramenta pode estar em vários temas.
 const TEMAS = {
   celulas: ['Células e microscopia', ['virtualscope', 'biorender', 'eic', 'biodigital', 'phet', 'hhmi', 'conker', 'kahoot', 'genially']],
-  biodiv: ['Biodiversidade e saída de campo', ['inaturalist', 'seek', 'merlin', 'pictureinsect', 'plantnet', 'wikiaves', 'herpetohelp', 'herpetodex']],
+  biodiv: ['Biodiversidade e saída de campo', ['inaturalist', 'seek', 'merlin', 'pictureinsect', 'plantnet', 'wikiaves', 'herpetohelp', 'herpetodex', 'onezoom', 'museuzoousp', 'museuunicamp']],
   corpo: ['Corpo humano', ['anatomyzone', 'biodigital', 'phet']],
   ambiente: ['Ambiente, biomas e dados', ['mapbiomas', 'earth', 'hhmi', 'padlet']],
   planejar: ['Planejar e preparar a aula', ['planos', 'novaescola', 'canva', 'chatgpt', 'notebooklm', 'biorender']],
+  museus: ['Evolução e museus', ['onezoom', 'museuzoousp', 'museuunicamp', 'museunacional']],
+  inclusao: ['Inclusão e acessibilidade', ['vlibras', 'envision']],
   avaliar: ['Revisar e avaliar', ['kahoot', 'conker', 'forms', 'wayground', 'plickers', 'mentimeter', 'genially', 'wordwall', 'edpuzzle', 'khan']],
 };
 // "Comece por aqui": ferramenta e a situação em que ela resolve.

@@ -272,3 +272,12 @@ dialog::backdrop { background: rgb(8 24 16 / .6); }
   .imp-gabarito { break-before: page; }
   @page { margin: 2cm; }
 }
+
+/* Do simples ao elaborado */
+.pr-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start; }
+#prompts .etapa:last-child { grid-column: auto; }
+.pr-tabela { overflow-x: auto; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px; }
+.pr-tabela table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .92rem; }
+.pr-tabela caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+.pr-tabela th, .pr-tabela td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--linha); }
+.pr-lista { margin: 0; padding-left: 20px; display: grid; gap: 6px; }

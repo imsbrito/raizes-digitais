@@ -130,3 +130,21 @@ i.v { background: #3E9A62; } i.a { background: #E5AE10; }
   .u-micro, .u-esp, .u-tempo, .u-ed { grid-template-columns: 1fr; }
   .u-lado { grid-auto-flow: column; }
 }
+
+/* árvore da vida, visita 360°, leitura em áudio e acervo */
+.u-arv { position: relative; padding-top: 6px; }
+.u-arv svg { display: block; width: 100%; height: 170px; fill: none; stroke: var(--caule); stroke-width: 4; stroke-linecap: round; }
+.u-arv span { position: absolute; top: 12px; transform: translateX(-50%); font-size: .72rem; font-weight: 700; background: var(--chip); border: 2px solid transparent; border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+.u-arv span.sel { border-color: var(--ipe); background: color-mix(in srgb, var(--ipe) 30%, var(--papel)); }
+.u-pano { position: relative; height: 170px; overflow: hidden; border-radius: 12px; background: linear-gradient(#D9ECE0 0 68%, #B89B72 68%); }
+.u-sala { display: flex; gap: 46px; width: max-content; padding: 60px 20px 0; font-size: 2.6rem; animation: girar 9s ease-in-out infinite alternate; }
+.u-pano b { position: absolute; right: 8px; top: 8px; background: var(--marca); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .8rem; }
+@keyframes girar { to { transform: translateX(-40%); } }
+@media (prefers-reduced-motion: reduce) { .u-sala { animation: none; } }
+.u-ouvir { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.u-folha { display: grid; justify-items: center; border: 3px dashed var(--marca); border-radius: 12px; padding: 14px 34px; }
+.u-folha b { font-size: 2.6rem; }
+.u-acervo { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.u-acervo div { display: grid; justify-items: center; text-align: center; gap: 2px; border: 1.5px solid var(--linha); border-bottom: 4px solid var(--marca); border-radius: 40px 40px 8px 8px; padding: 14px 8px 8px; }
+.u-acervo i { font-style: normal; font-size: 2rem; }
+.u-acervo small { color: var(--suave); }

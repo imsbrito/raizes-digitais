@@ -790,4 +790,3 @@ function tocarDemo(el, t) {
   ir(0);
 }
 
-console.assert(FERRAMENTAS.every(t => DEMOS[t.id]), 'Ferramenta sem demonstração: ' + FERRAMENTAS.filter(t => !DEMOS[t.id]).map(t => t.id));

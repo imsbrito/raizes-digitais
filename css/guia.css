@@ -46,3 +46,8 @@ dialog#boasvindas[open] { animation: bvAbre .5s cubic-bezier(.2, .9, .25, 1.1); 
 .nav-bt:hover { background: var(--chip); color: var(--tinta); }
 .rod-bt { color: #F2C94C; padding: 0; text-decoration: underline; }
 .rod-bt:hover { background: none; color: #fff; }
+
+@media (max-width: 620px) {
+  .topo nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 0; }
+  .topo nav a, .topo .nav-bt { padding: 6px 6px; font-size: .85rem; white-space: nowrap; }
+}

@@ -10,7 +10,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Raízes Digitais">
 <meta property="og:title" content="Raízes Digitais: ferramentas digitais para a sala de aula">
-<meta property="og:description" content="Demonstrações interativas de 23 ferramentas para a sala de aula, com tutorial e treino. Grátis para professores.">
+<meta property="og:description" content="Demonstrações interativas de 29 ferramentas para a sala de aula, com tutorial e treino. Grátis para professores.">
 <meta property="og:url" content="https://imsbrito.github.io/raizes-digitais/">
 <meta property="og:image" content="https://imsbrito.github.io/raizes-digitais/img/capa.png">
 <meta property="og:image:width" content="1200">
@@ -22,12 +22,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
 <script>try{var t=localStorage.getItem("tema-site");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/demos.css?v=21">
-<link rel="stylesheet" href="css/demos2.css?v=21">
-<link rel="stylesheet" href="css/bio.css?v=21">
-<link rel="stylesheet" href="css/anim.css?v=21">
-<link rel="stylesheet" href="css/guia.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/demos.css?v=22">
+<link rel="stylesheet" href="css/demos2.css?v=22">
+<link rel="stylesheet" href="css/bio.css?v=22">
+<link rel="stylesheet" href="css/anim.css?v=22">
+<link rel="stylesheet" href="css/guia.css?v=22">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -99,6 +99,7 @@
     </a>
     <nav aria-label="Seções">
       <a href="#ferramentas">Ferramentas</a>
+      <a href="#prompts">Prompts</a>
       <a href="#ia">IA</a>
       <a href="#equipe">Autoras</a>
       <button class="nav-bt" type="button" data-abrir-guia>Como usar</button>
@@ -181,6 +182,87 @@
     </div>
     <p class="contagem" id="contagem" aria-live="polite"></p>
     <div class="grade" id="grade"></div>
+  </section>
+
+  <section class="secao" id="prompts" aria-labelledby="pr-t">
+    <div class="sec-cab">
+      <p class="rotulo">Do simples ao elaborado</p>
+      <h2 id="pr-t">O poder dos prompts</h2>
+      <p class="lede">Veja como pequenas mudanças no pedido transformam o que a IA entrega.</p>
+    </div>
+
+    <div class="pr-par">
+      <article class="etapa">
+        <h3>Prompt simples</h3>
+        <pre class="prompt" id="pr-simples" tabindex="0">Crie questões de Ciências sobre células vegetais para alunos do 6º ano do Ensino Fundamental.</pre>
+        <p class="nota">Mais aberto e sujeito às escolhas da IA.</p>
+        <div class="linha"><button class="btn contorno" type="button" data-copiar="pr-simples">Copiar</button><span class="status" role="status"></span></div>
+      </article>
+      <article class="etapa">
+        <h3>Prompt elaborado</h3>
+        <pre class="prompt" id="pr-elaborado" tabindex="0">Atue como um professor de Ciências do Ensino Fundamental e elabore uma atividade com 10 questões sobre células vegetais, destinada a estudantes do 6º ano.
+
+As questões devem abordar as principais estruturas das células vegetais, como parede celular, membrana plasmática, citoplasma, núcleo, cloroplastos e vacúolo, explorando suas funções e características.
+
+Organize a atividade da seguinte maneira:
+- 5 questões de múltipla escolha, com quatro alternativas cada;
+- 3 questões de verdadeiro ou falso;
+- 2 questões discursivas que estimulem a interpretação e a compreensão do conteúdo.
+
+Utilize uma linguagem simples, adequada à faixa escolar, e evite perguntas excessivamente técnicas. Procure variar o nível de dificuldade e elaborar questões que estimulem não apenas a memorização, mas também a compreensão dos conceitos.
+
+Ao final, apresente o gabarito com as respostas corretas e uma breve justificativa para cada questão.</pre>
+        <p class="nota">Mais direcionado e próximo das necessidades do professor.</p>
+        <div class="linha"><button class="btn primario" type="button" data-copiar="pr-elaborado">Copiar</button><span class="status" role="status"></span></div>
+      </article>
+    </div>
+    <div class="linha">
+      <a class="btn contorno" href="https://chatgpt.com/" target="_blank" rel="noopener">Testar no ChatGPT</a>
+      <a class="btn contorno" href="https://claude.ai/" target="_blank" rel="noopener">Testar no Claude</a>
+      <a class="btn contorno" href="https://gemini.google.com/?hl=pt-BR" target="_blank" rel="noopener">Testar no Gemini</a>
+    </div>
+
+    <div class="pr-tabela" tabindex="0">
+      <table>
+        <caption>Quadro comparativo</caption>
+        <thead><tr><th scope="col">Aspecto</th><th scope="col">Prompt simples</th><th scope="col">Prompt elaborado</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Solicitação</th><td>Pede questões sobre células vegetais.</td><td>Solicita a elaboração de uma atividade completa.</td></tr>
+          <tr><th scope="row">Contexto</th><td>Informa apenas a disciplina e o ano escolar.</td><td>Define o papel da IA como professor de Ciências e o público-alvo.</td></tr>
+          <tr><th scope="row">Conteúdo</th><td>Não especifica quais conceitos devem ser abordados.</td><td>Indica as estruturas celulares que devem aparecer nas questões.</td></tr>
+          <tr><th scope="row">Quantidade</th><td>Não determina o número de questões.</td><td>Solicita 10 questões.</td></tr>
+          <tr><th scope="row">Formato</th><td>Não define os tipos de questões.</td><td>Especifica múltipla escolha, verdadeiro ou falso e discursivas.</td></tr>
+          <tr><th scope="row">Linguagem</th><td>Não apresenta orientações sobre a linguagem.</td><td>Solicita linguagem simples e adequada ao 6º ano.</td></tr>
+          <tr><th scope="row">Dificuldade</th><td>Não estabelece níveis de dificuldade.</td><td>Solicita variedade de dificuldade e questões que estimulem a compreensão.</td></tr>
+          <tr><th scope="row">Gabarito</th><td>Não solicita respostas.</td><td>Solicita gabarito com justificativas.</td></tr>
+          <tr><th scope="row">Resultado esperado</th><td>Mais aberto e sujeito às escolhas da IA.</td><td>Mais direcionado e próximo das necessidades do professor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pr-par">
+      <article class="etapa">
+        <h3>Como criar um prompt elaborado?</h3>
+        <ul class="pr-lista">
+          <li><b>Contextualização:</b> definir o papel que a IA deverá assumir.</li>
+          <li><b>Objetivo:</b> explicar claramente o que se deseja produzir.</li>
+          <li><b>Público-alvo:</b> indicar para quem o material será destinado.</li>
+          <li><b>Conteúdo:</b> especificar os assuntos que deverão ser abordados.</li>
+          <li><b>Critérios:</b> orientar sobre linguagem, nível de dificuldade e características do resultado.</li>
+          <li><b>Formato:</b> determinar como o conteúdo deverá ser organizado e apresentado.</li>
+          <li><b>Complementos:</b> pedir informações adicionais, exemplos, justificativas ou gabaritos, quando necessário.</li>
+        </ul>
+      </article>
+      <article class="etapa">
+        <h3>Dicas extras</h3>
+        <ul class="pr-lista">
+          <li>Seja específico com números, quantidades e formatos, porque o que fica vago volta vago.</li>
+          <li>Dê um exemplo do resultado esperado, quando possível.</li>
+          <li>Informe o que evitar, como termos difíceis ou textos longos.</li>
+          <li>Se o resultado não ficar bom, ajuste o prompt e peça de novo. Refinar faz parte do processo.</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
   <section class="secao ia" id="ia" aria-labelledby="ia-t">
@@ -308,14 +390,14 @@
   </div>
 </dialog>
 
-<script src="js/ferramentas.js?v=21"></script>
-<script src="js/app.js?v=21"></script>
-<script src="js/demos.js?v=21"></script>
-<script src="js/demos2.js?v=21"></script>
-<script src="js/ia.js?v=21"></script>
-<script src="js/anim.js?v=21"></script>
-<script src="js/vida.js?v=21"></script>
-<script src="js/guia.js?v=21"></script>
+<script src="js/ferramentas.js?v=22"></script>
+<script src="js/app.js?v=22"></script>
+<script src="js/demos.js?v=22"></script>
+<script src="js/demos2.js?v=22"></script>
+<script src="js/ia.js?v=22"></script>
+<script src="js/anim.js?v=22"></script>
+<script src="js/vida.js?v=22"></script>
+<script src="js/guia.js?v=22"></script>
 <button class="topo-bt" id="topo-bt" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 </body>
 </html>

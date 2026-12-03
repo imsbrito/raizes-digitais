@@ -28,6 +28,13 @@ const U = {
   questao: d => `<div class="u-q"><b>${d.p}</b>${d.ops.map((o, i) => `<div class="u-op surge${i === d.certa ? ' ok' : ''}">${o}${i === d.certa ? ' ✔' : ''}</div>`).join('')}<small>${d.pts}</small></div>`,
 };
 
+Object.assign(U, {
+  arvore: d => `<div class="u-arv"><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M150 160V125M150 125 80 80M150 125l70-35M80 80 39 28M80 80l41-52M220 90l-40-62M220 90l41-62"/></svg>${d.folhas.map((n, i) => `<span class="${d.dest.includes(i) ? 'sel' : ''}" style="left:${[13, 40, 60, 87][i]}%">${n}</span>`).join('')}</div><p class="u-nota">${d.nota}</p>`,
+  pano: d => `<div class="u-pano"><div class="u-sala">${d.itens.map(x => `<span>${x}</span>`).join('')}</div><b>360°</b></div><p class="u-nota">${d.nota}</p>`,
+  ouvir: d => `<div class="u-ouvir"><div class="u-folha"><b>${d.ic}</b><small>${d.alvo}</small></div><div class="u-fala surge">🔊 ${d.fala}</div></div>`,
+  acervo: d => `<div class="u-acervo">${d.itens.map(([ic, n, s]) => `<div class="surge"><i>${ic}</i><b>${n}</b><small>${s}</small></div>`).join('')}</div>`,
+});
+
 const passeio = cenas => t => cenas.map(([leg, rot, tipo, d, sua]) => ({
   leg, dur: sua ? undefined : (d.dur || 7000), sua: !!sua,
   cena: (p, c) => {
@@ -44,6 +51,33 @@ const passeio = cenas => t => cenas.map(([leg, rot, tipo, d, sua]) => ({
 }));
 
 const DADOS = {
+  envision: [
+    ['Instale o Envision AI, crie uma conta gratuita e permita o acesso à câmera.', 'Primeiro uso', 'form', { campos: [['Aplicativo', 'Envision AI'], ['Conta', 'gratuita'], ['Câmera', 'acesso permitido']] }],
+    ['Aponte a câmera para um texto: o aplicativo transforma o que está escrito em áudio.', 'Leitura de texto', 'ouvir', { ic: '📄', alvo: 'Folha da atividade', fala: '“Questão 1: qual organela produz energia?”' }],
+    ['Sua vez: o aluno quer saber como é a sala ao redor. Qual função usar?', 'Funções', 'lista', { itens: [['Leitura de textos', 'ouve o que está escrito'], ['Identificação de objetos', 'diz o que é cada coisa'], ['Descrição de ambientes', 'descreve o lugar']] }, { ops: ['Descrição de ambientes', 'Leitura de textos', 'Desligar a câmera'], certa: 0, fb: 'Isso! As informações visuais viram áudio.' }],
+    ['Ele também identifica objetos e cores, apoiando alunos cegos ou com baixa visão.', 'Objetos e cores', 'ouvir', { ic: '🍃', alvo: 'Objeto na mesa', fala: '“Uma folha de planta, de cor verde.”' }],
+  ],
+  onezoom: [
+    ['Na árvore da vida, cada folha é uma espécie e os galhos mostram como elas evoluíram de ancestrais comuns.', 'Árvore da vida', 'arvore', { folhas: ['Aves', 'Crocodilos', 'Mamíferos', 'Anfíbios'], dest: [], nota: 'Desenho simplificado, com quatro grupos' }],
+    ['Aproxime com o zoom e siga os galhos para ver quem tem um ancestral comum mais recente.', 'Zoom nos galhos', 'arvore', { folhas: ['Aves', 'Crocodilos', 'Mamíferos', 'Anfíbios'], dest: [0, 1], nota: 'Aves e crocodilos se juntam no mesmo galho' }],
+    ['Sua vez: pela árvore, quem é o parente mais próximo das aves entre estes?', 'Parentesco', 'arvore', { folhas: ['Aves', 'Crocodilos', 'Mamíferos', 'Anfíbios'], dest: [0], nota: 'Procure o galho que se junta primeiro' }, { ops: ['Crocodilos', 'Mamíferos', 'Anfíbios'], certa: 0, fb: 'Isso! Os galhos de aves e crocodilos se juntam antes dos outros.' }],
+    ['Também dá para fazer visitas guiadas pela árvore e se surpreender com a diversidade da vida.', 'Visita guiada', 'selo', { ic: '🌳', titulo: 'Árvore explorada', sub: '2.228.001 espécies e 105.511 imagens' }],
+  ],
+  museuzoousp: [
+    ['Abra a exposição virtual e arraste a tela para olhar ao redor, em 360°.', 'Visita virtual', 'pano', { itens: ['🦜', '🐆', '🐢', '🦋', '🐟', '🦎'], nota: 'Salas do museu (ilustração)', dur: 8000 }],
+    ['Sua vez: como aproveitar a visita em aula?', 'Visita virtual', 'pano', { itens: ['🐍', '🐸', '🦉', '🐒', '🦀', '🐝'], nota: 'A turma explora a exposição' }, { ops: ['Dar um roteiro de espécies para observar e registrar', 'Deixar rodando sem ninguém olhar', 'Imprimir a tela'], certa: 0, fb: 'Isso! Um roteiro transforma o passeio em investigação.' }],
+    ['Depois, discuta fauna, evolução e diversidade dos seres vivos.', 'Roda de conversa', 'doc', { titulo: 'Depois da visita', secoes: [['Fauna', 'Que grupos de animais apareceram?'], ['Evolução', 'Que semelhanças sugerem parentesco?'], ['Diversidade', 'O que mais surpreendeu?']] }],
+  ],
+  museuunicamp: [
+    ['O Museu Virtual da Unicamp reúne conteúdo aberto sobre a biodiversidade animal em vídeos, fotos e textos.', 'Conteúdos', 'galeria', { itens: [['Vídeos', 'slides'], ['Fotos', 'circulos'], ['Textos', 'linhas']] }],
+    ['Sua vez: o que fazer antes de levar para a turma?', 'Seu planejamento', 'form', { campos: [['Tema da aula', 'Invertebrados'], ['Para a abertura', 'um vídeo'], ['Para os grupos', 'fotos']] }, { ops: ['Escolher o material ligado ao tema', 'Mandar o endereço sem olhar', 'Usar só o título'], certa: 0, fb: 'Isso! A curadoria do professor foca a atividade.' }],
+    ['Cada grupo explora um animal e apresenta o que descobriu.', 'Em sala', 'selo', { ic: '🔬', titulo: 'Pesquisa concluída', sub: 'Grupos apresentam com fotos' }],
+  ],
+  museunacional: [
+    ['No Google Arts & Culture, percorra os destaques do acervo do Museu Nacional.', 'Destaques do acervo', 'acervo', { itens: [['🦴', 'Fósseis', 'história da vida'], ['☄️', 'Meteoritos', 'vindos do espaço'], ['⚱️', 'Arqueologia', 'peças e múmias'], ['🦋', 'Zoologia', 'coleções']] }],
+    ['Sua vez: a aula é sobre a história da vida na Terra. O que observar?', 'Destaques do acervo', 'acervo', { itens: [['🦴', 'Fósseis', 'seres antigos'], ['☄️', 'Meteoritos', 'rochas do espaço'], ['🏺', 'Objetos históricos', 'memória e cultura']] }, { ops: ['Os fósseis', 'Só o menu do site', 'A data de hoje'], certa: 0, fb: 'Isso! Fósseis são evidências da história da vida.' }],
+    ['A visita conecta história, ciência, cultura e biodiversidade, e desperta a curiosidade.', 'Fim da visita', 'selo', { ic: '🏛️', titulo: 'Museu visitado', sub: 'Ciência, história e cultura' }],
+  ],
   canva: [
     ['Na página inicial, busque o formato do material: apresentação, infográfico, cartaz ou folha de atividade. O Canva tem modelos prontos para cada um.', 'Modelos', 'galeria', { itens: [['Apresentação', 'slides'], ['Infográfico', 'barras'], ['Cartaz', 'texto'], ['Folha de atividade', 'linhas']], dest: 1 }],
     ['No editor, troque textos, imagens e cores do modelo. A barra lateral traz elementos, texto, imagens e a IA do Canva.', 'Editor de design', 'editor', { lado: ['Modelos', 'Elementos', 'Texto', 'Imagens', 'IA'], ativo: 1, itens: [{ k: 'titulo', x: 6, y: 6, w: 88, h: 16, txt: 'Ciclo da água' }, { k: 'img', x: 6, y: 28, w: 26, h: 42, txt: '☁️' }, { k: 'img', x: 37, y: 28, w: 26, h: 42, txt: '🌧️' }, { k: 'img', x: 68, y: 28, w: 26, h: 42, txt: '🌊' }, { k: 'texto', x: 6, y: 76, w: 88, h: 16 }] }],
@@ -161,3 +195,4 @@ const DADOS = {
 };
 
 Object.entries(DADOS).forEach(([id, cenas]) => { DEMOS[id] = passeio(cenas); });
+console.assert(FERRAMENTAS.every(t => DEMOS[t.id]), 'Ferramenta sem demonstração: ' + FERRAMENTAS.filter(t => !DEMOS[t.id]).map(t => t.id));

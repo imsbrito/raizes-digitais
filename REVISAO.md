@@ -58,3 +58,10 @@ Estes fatos aparecem nas animações (`js/demos.js`). São os que mais importam 
 ## 5. Conferência feita na atualização do guia (dezembro/2026)
 
 Conferido com a web: Wayground (alunos entram em wayground.com/join só com código e nome) e Edpuzzle (grátis: até 20 atividades salvas). As demais fichas extras seguem **não conferidas ferramenta por ferramenta**: confira passo a passo e limites do plano grátis antes de divulgar. As ferramentas do Mini Guia seguem o texto do guia.
+
+## 6. Atualização com o novo Mini Guia
+
+- [ ] VLibras passou para a página inicial; passo a passo do aplicativo copiado do guia.
+- [ ] Novas fichas: Envision AI, OneZoom, Museu de Zoologia da USP, Museu de Zoologia Virtual (Unicamp) e Museu Nacional. Treinos, dicas, prompts e demonstrações foram escritos por nós.
+- [ ] Demonstração do OneZoom: o parentesco entre aves e crocodilos foi usado como exemplo (não está no guia).
+- [ ] Seção "Do simples ao elaborado": texto e quadro comparativo copiados do guia. As imagens dos resultados em cada IA não foram incluídas.
