@@ -770,12 +770,6 @@ const TEMAS = {
   inclusao: ['Inclusão e acessibilidade', ['vlibras', 'envision']],
   avaliar: ['Revisar e avaliar', ['kahoot', 'conker', 'forms', 'wayground', 'plickers', 'mentimeter', 'genially', 'wordwall', 'edpuzzle', 'khan']],
 };
-// "Comece por aqui": ferramenta e a situação em que ela resolve.
-const COMECE = [
-  ['kahoot', 'Quero revisar o conteúdo valendo ponto'],
-  ['conker', 'Quero um quiz pronto em poucos minutos'],
-  ['seek', 'Quero levar a turma para observar a natureza'],
-];
 // Data da última conferência dos limites dos planos grátis.
 const CONFERIDO_EM = 'dezembro de 2026';
 const NAO_CONFERIDOS = ['forms']; // ainda sem conferência na web: a ficha pede para checar no site oficial

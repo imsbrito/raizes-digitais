@@ -11,6 +11,8 @@ Site para professores: catálogo de 29 ferramentas digitais do Mini Guia *Um HD 
 | `js/demos.js` e `js/demos2.js` | Demonstrações animadas e o player. `demos2.js` tem as cenas próprias de cada ferramenta |
 | `js/app.js` | Catálogo, ficha com abas, treino, tema claro/escuro |
 | `js/ia.js` | IA em desenvolvimento: PDF e perguntas rápidas com Gemini, ChatGPT ou Claude, usando a chave de API do próprio professor (fica só no navegador) |
+| `js/arte.js` e `css/arte.css` | Ilustrações vetoriais das demonstrações (espécies, mapas, microscópio, avatar, medalhas) |
+| `js/movimento.js`, `css/movimento.css` e `css/visual.css` | Identidade visual, acabamento e animações de rolagem e interação |
 | `js/guia.js` e `css/guia.css` | Janela de boas-vindas com o guia rápido de 4 passos (abre na primeira visita; botão "Como usar" reabre) |
 | `js/anim.js`, `js/vida.js` e `css/anim.css` | Animações, tema claro/escuro. Respeitam "reduzir movimento" |
 | `css/style.css`, `css/demos.css`, `css/demos2.css`, `css/bio.css` | Visual |

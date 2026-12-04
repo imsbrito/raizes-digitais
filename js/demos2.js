@@ -3,36 +3,35 @@
 // sua-vez: { ops: [...], certa: índice, fb: 'o que aparece ao acertar' }
 // Telas disponíveis: busca, lista, galeria, form, chat, barras, editor, micro, anat, doc, video, jogo, tempo, pins, cartao, visor, avatar, selo, questao.
 
-const OBJ = { flor, joaninha, ave };
-const celulasGrade = (n, verdes) => Array.from({ length: n }, (_, i) => `<i class="${i % n < verdes ? 'v' : 'a'}"></i>`).join('');
+const OBJ = { flor, joaninha, ave, perereca };
 
 const U = {
   busca: d => `<div class="d-caixa"><span id="d-dig"></span><b>🔍</b></div>${d.lbl ? `<p class="d-lbl">${d.lbl}</p>` : ''}${(d.itens || []).map(([n, s]) => `<div class="d-item surge"><b>${n}</b><small>${s || ''}</small></div>`).join('')}`,
   lista: d => `<div class="u-lista">${d.itens.map(([n, s, tag], i) => `<div class="d-item surge${d.dest === i ? ' sel' : ''}"><b>${n}</b><small>${s || ''}</small>${tag ? `<em class="u-tag">${tag}</em>` : ''}</div>`).join('')}</div>`,
-  galeria: d => `<div class="u-gal">${d.itens.map(([n, f], i) => `<div class="u-th surge${d.dest === i ? ' sel' : ''}"><div class="u-art u-${f}"></div><small>${n}</small></div>`).join('')}</div>${d.nota ? `<p class="u-nota">${d.nota}</p>` : ''}`,
+  galeria: d => `<div class="u-gal">${d.itens.map(([n, f], i) => `<div class="u-th surge${d.dest === i ? ' sel' : ''}">${ARTE.miniatura(n, f)}<small>${n}</small></div>`).join('')}</div>${d.nota ? `<p class="u-nota">${d.nota}</p>` : ''}`,
   form: d => `<div class="u-form">${d.campos.map(([l, v]) => `<div class="u-campo surge"><small>${l}</small><b>${v}</b></div>`).join('')}</div>`,
   chat: d => `<div class="u-chat">${d.msgs.map(([q, m]) => `<div class="u-msg ${q} surge">${m}</div>`).join('')}</div>`,
   barras: d => `<div class="u-barras">${d.itens.map(([r, v, al]) => `<div class="u-b surge"><small>${r}</small><span><i style="--v:${v}%" class="${al ? 'al' : ''}"></i></span><em>${v}%</em></div>`).join('')}</div>${d.nota ? `<p class="u-nota">${d.nota}</p>` : ''}`,
-  editor: d => `<div class="u-ed"><div class="u-lado">${d.lado.map((x, i) => `<span class="${i === d.ativo ? 'on' : ''}">${x}</span>`).join('')}</div><div class="u-tela">${d.itens.map(it => `<div class="u-it u-${it.k} surge" style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%">${it.txt || ''}</div>`).join('')}</div></div>`,
-  micro: d => `<div class="u-micro"><div class="u-ocular"><div class="u-celulas ${d.foco || ''}"></div></div><div class="u-ctl"><div class="u-obj">${['4x', '10x', '40x'].map(x => `<span class="${x === d.obj ? 'on' : ''}">${x}</span>`).join('')}</div><div class="u-foco"><small>Foco</small><span><i style="left:${d.pos}%"></i></span></div></div></div>`,
-  anat: d => `<div class="u-anat"><svg viewBox="0 0 120 200" aria-hidden="true"><path d="M60 8c10 0 16 8 16 18s-6 18-16 18-16-8-16-18 6-18 16-18zM36 54c-14 4-18 14-20 40l10 2 8-28v34l-6 66 14 2 8-60 8 60 14-2-6-66V68l8 28 10-2c-2-26-6-36-20-40-8-3-12-3-24 0z" fill="#E4EFE1" stroke="#3E9A62" stroke-width="2"/></svg>${d.partes.map(([n, x, y], i) => `<span class="u-ponto surge" style="left:${x}%;top:${y}%"><i></i><b>${n}</b></span>`).join('')}</div>`,
+  editor: d => `<div class="u-ed"><div class="u-lado">${d.lado.map((x, i) => `<span class="${i === d.ativo ? 'on' : ''}">${x}</span>`).join('')}</div><div class="u-tela">${d.itens.map(it => `<div class="u-it u-${it.k} surge" style="left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%">${it.k === 'celula' ? ARTE.celulaGrande : it.k.startsWith('org') ? ARTE.organela(it.k === 'org' ? 'nucleo' : 'mito') + `<em>${it.txt}</em>` : it.k === 'img' ? ARTE.emoji(it.txt) : it.txt || ''}</div>`).join('')}</div></div>`,
+  micro: d => `<div class="u-micro"><div class="u-ocular"><div class="u-celulas ${d.foco || ''}">${ARTE.lamina}</div></div><div class="u-ctl"><div class="u-obj">${['4x', '10x', '40x'].map(x => `<span class="${x === d.obj ? 'on' : ''}">${x}</span>`).join('')}</div><div class="u-foco"><small>Foco</small><span><i style="left:${d.pos}%"></i></span></div></div></div>`,
+  anat: d => `<div class="u-anat">${ARTE.corpo(d.partes.map(([n]) => [n, ...ARTE.ORGAOS[n]]))}</div>`,
   doc: d => `<div class="u-doc"><h4>${d.titulo}</h4>${d.secoes.map(([a, b]) => `<div class="surge"><b>${a}</b><p>${b}</p></div>`).join('')}</div>`,
-  video: d => `<div class="u-video"><div class="u-tel"><div class="u-play">▶</div></div><div class="u-leg surge">${d.legenda}</div><div class="u-prog"><i></i></div></div><p class="d-lbl">${d.titulo}</p>`,
+  video: d => `<div class="u-video"><div class="u-tel">${ARTE.torax}<div class="u-play">▶</div></div><div class="u-leg surge">${d.legenda}</div><div class="u-prog"><i></i></div></div><p class="d-lbl">${d.titulo}</p>`,
   jogo: d => `<div class="u-jogo">${d.pares.map(([a, b]) => `<div class="u-par surge"><span>${a}</span><i>→</i><span>${b}</span></div>`).join('')}</div>`,
-  tempo: d => `<div class="u-tempo"><div class="u-mapa"><small>${d.a}</small><div class="u-grade">${celulasGrade(24, 20)}</div></div><div class="u-mapa"><small>${d.b}</small><div class="u-grade">${celulasGrade(24, 11)}</div></div></div><div class="u-slider"><span>${d.a}</span><div><i></i></div><span>${d.b}</span></div><p class="u-nota"><i class="v"></i> ${d.verde} <i class="a"></i> ${d.amarelo}</p>`,
-  pins: d => `<div class="u-pins">${d.pins.map(([x, y, t]) => `<span class="u-pin surge" style="left:${x}%;top:${y}%">📍<small>${t}</small></span>`).join('')}</div>${d.nota ? `<p class="u-nota">${d.nota}</p>` : ''}`,
+  tempo: d => `<div class="u-tempo"><div class="u-mapa"><small>${d.a}</small>${ARTE.cobertura(33)}</div><div class="u-mapa"><small>${d.b}</small>${ARTE.cobertura(19)}</div></div><div class="u-slider"><span>${d.a}</span><div><i></i></div><span>${d.b}</span></div><p class="u-nota"><i class="v"></i> ${d.verde} <i class="a"></i> ${d.amarelo}</p>`,
+  pins: d => `<div class="u-pins">${ARTE.mapa()}${d.pins.map(([x, y, t]) => `<span class="u-pin surge" style="left:${x}%;top:${y}%">📍<small>${t}</small></span>`).join('')}</div>${d.nota ? `<p class="u-nota">${d.nota}</p>` : ''}`,
   cartao: d => `<div class="u-esp"><div class="u-foto">${OBJ[d.obj] || ''}</div><div class="u-esp-txt"><b>${d.nome}</b><i>${d.cient}</i><p>${d.info}</p>${d.audio ? `<div class="u-audio"><span>▶</span><div class="d-ondas mini">${Array.from({ length: 12 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div><small>${d.audio}</small></div>` : ''}</div></div>`,
   visor: d => `<div class="u-visor-box"><div class="d-visor ${d.lendo ? 'lendo' : ''}">${OBJ[d.obj] || flor}<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>${d.lendo ? '<div class="d-scan"></div>' : ''}</div><p class="u-nota">${d.nota || ''}</p></div>`,
-  avatar: d => `<div class="u-avatar"><div class="u-av">🧑‍🏫</div><div class="u-fala surge">${d.frase}</div><div class="u-vel"><small>Velocidade</small><span><i></i></span></div></div>`,
-  selo: d => `<div class="d-centro"><div class="d-selo">${d.ic}<b>${d.titulo}</b><small>${d.sub}</small></div></div>`,
+  avatar: d => `<div class="u-avatar"><div class="u-av">${ARTE.avatar}</div><div class="u-fala surge">${d.frase}</div><div class="u-vel"><small>Velocidade</small><span><i></i></span></div></div>`,
+  selo: d => `<div class="d-centro"><div class="d-selo">${ARTE.medalha(d.ic)}<b>${d.titulo}</b><small>${d.sub}</small></div></div>`,
   questao: d => `<div class="u-q"><b>${d.p}</b>${d.ops.map((o, i) => `<div class="u-op surge${i === d.certa ? ' ok' : ''}">${o}${i === d.certa ? ' ✔' : ''}</div>`).join('')}<small>${d.pts}</small></div>`,
 };
 
 Object.assign(U, {
-  arvore: d => `<div class="u-arv"><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M150 160V125M150 125 80 80M150 125l70-35M80 80 39 28M80 80l41-52M220 90l-40-62M220 90l41-62"/></svg>${d.folhas.map((n, i) => `<span class="${d.dest.includes(i) ? 'sel' : ''}" style="left:${[13, 40, 60, 87][i]}%">${n}</span>`).join('')}</div><p class="u-nota">${d.nota}</p>`,
-  pano: d => `<div class="u-pano"><div class="u-sala">${d.itens.map(x => `<span>${x}</span>`).join('')}</div><b>360°</b></div><p class="u-nota">${d.nota}</p>`,
-  ouvir: d => `<div class="u-ouvir"><div class="u-folha"><b>${d.ic}</b><small>${d.alvo}</small></div><div class="u-fala surge">🔊 ${d.fala}</div></div>`,
-  acervo: d => `<div class="u-acervo">${d.itens.map(([ic, n, s]) => `<div class="surge"><i>${ic}</i><b>${n}</b><small>${s}</small></div>`).join('')}</div>`,
+  arvore: d => `<div class="u-arv"><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M150 160V125M150 125 80 80M150 125l70-35M80 80 39 28M80 80l41-52M220 90l-40-62M220 90l41-62"/></svg>${d.folhas.map((n, i) => `<span class="${d.dest.includes(i) ? 'sel' : ''}" style="left:${[13, 40, 60, 87][i]}%">${ARTE.ic(['ave', 'crocodilo', 'mamifero', 'sapo'][i])}${n}</span>`).join('')}</div><p class="u-nota">${d.nota}</p>`,
+  pano: d => `<div class="u-pano"><div class="u-sala">${d.itens.map(x => `<span>${ARTE.emoji(x)}</span>`).join('')}</div><b>360°</b></div><p class="u-nota">${d.nota}</p>`,
+  ouvir: d => `<div class="u-ouvir"><div class="u-folha"><b>${ARTE.emoji(d.ic)}</b><small>${d.alvo}</small></div><div class="u-fala surge">🔊 ${d.fala}</div></div>`,
+  acervo: d => `<div class="u-acervo">${d.itens.map(([ic, n, s]) => `<div class="surge"><i>${ARTE.emoji(ic)}</i><b>${n}</b><small>${s}</small></div>`).join('')}</div>`,
 });
 
 const passeio = cenas => t => cenas.map(([leg, rot, tipo, d, sua]) => ({
@@ -146,7 +145,7 @@ const DADOS = {
   ],
   herpetodex: [
     ['Navegue pelas espécies de anuros, que são os sapos, as rãs e as pererecas, ou busque pelo nome.', 'Guia de anuros', 'busca', { q: 'perereca', lbl: 'Espécies', itens: [['Perereca-de-banheiro', 'Scinax fuscovarius'], ['Rã-manteiga', 'Leptodactylus latrans']] }],
-    ['Cada espécie tem fotografias e informações. Compare as características de sapos, rãs e pererecas.', 'Ficha da espécie', 'cartao', { obj: 'joaninha', nome: 'Perereca-de-banheiro', cient: 'Scinax fuscovarius', info: 'Anuro de hábitos noturnos, comum perto de casas.' }],
+    ['Cada espécie tem fotografias e informações. Compare as características de sapos, rãs e pererecas.', 'Ficha da espécie', 'cartao', { obj: 'perereca', nome: 'Perereca-de-banheiro', cient: 'Scinax fuscovarius', info: 'Anuro de hábitos noturnos, comum perto de casas.' }],
     ['Sua vez: o que a turma registra para comparar duas espécies?', 'Comparação', 'lista', { itens: [['Perereca-de-banheiro', 'Scinax fuscovarius'], ['Sapo-cururu', 'Rhinella icterica']] }, { ops: ['Tamanho, pele, hábitat e características', 'Só o nome', 'Nada'], certa: 0, fb: 'Isso! Um quadro comparativo ajuda a ver as adaptações de cada grupo.' }],
     ['Monte o quadro comparativo com a turma e use nas aulas de Zoologia para observar e comparar os anuros.', 'Em aula', 'selo', { ic: '🐸', titulo: 'Quadro comparativo', sub: 'Sapos, rãs e pererecas' }],
   ],

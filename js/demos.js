@@ -135,7 +135,8 @@ const enquete = () => [
 const mural = () => {
   const cols = ['Produtores', 'Consumidores', 'Decompositores'];
   const posts = [[0, 'Capim-annoni', 'Ana'], [1, 'Quero-quero', 'Caio'], [2, 'Cogumelo-orelha-de-pau', 'Iara'], [0, 'Butiazeiro', 'Enzo'], [1, 'Graxaim-do-campo', 'Lia'], [2, 'Minhoca', 'Nico']];
-  const html = extra => `<div class="d-mural">${cols.map((n, k) => `<div class="d-col"><b>${n}</b>${posts.filter(x => x[0] === k).map(x => `<div class="d-post surge"><p>${x[1]}</p><small>${x[2]}</small></div>`).join('')}${extra && extra[0] === k ? `<div class="d-post eu vis"><p>${esc(extra[1])}</p><small>Você</small></div>` : ''}</div>`).join('')}</div>`;
+  const figs = ['capim', 'ave', 'cogumelo', 'butia', 'graxaim', 'minhoca'];
+  const html = extra => `<div class="d-mural">${cols.map((n, k) => `<div class="d-col"><b>${n}</b>${posts.filter(x => x[0] === k).map(x => `<div class="d-post surge">${ARTE.ic(figs[posts.indexOf(x)])}<p>${x[1]}</p><small>${x[2]}</small></div>`).join('')}${extra && extra[0] === k ? `<div class="d-post eu vis"><p>${esc(extra[1])}</p><small>Você</small></div>` : ''}</div>`).join('')}</div>`;
   return [
     { leg: 'O professor cria um mural com colunas e compartilha o link ou o QR code com a turma.', dur: 5500,
       cena: p => { p.innerHTML = tela(`<div class="d-centro"><p class="d-perg">Cadeia alimentar do Pampa</p><div class="d-qr">${Array.from({ length: 49 }, (_, i) => `<i class="${(i * 7 + (i % 5) * 3) % 3 ? 'p' : ''}"></i>`).join('')}</div><span class="d-link">mural.exemplo/pampa</span></div>`, 'Mural do professor'); } },
@@ -314,10 +315,7 @@ const chatIA = t => {
 };
 
 // ---------- Identificação pela câmera (Seek, iNaturalist, Pl@ntNet) ----------
-const flor = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 160V80" class="caule"/><path d="M80 120c-20-4-30-16-32-30 16 2 28 12 32 30zM80 105c18-6 26-18 26-32-14 4-24 14-26 32z" class="folha"/>
-  ${[0, 72, 144, 216, 288].map(a => `<ellipse cx="80" cy="52" rx="14" ry="26" transform="rotate(${a} 80 70)" class="petala"/>`).join('')}<circle cx="80" cy="70" r="9" class="miolo"/></svg>`;
-const joaninha = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M20 140c20-6 40-8 60-8s40 2 60 8" class="caule"/><ellipse cx="80" cy="92" rx="38" ry="34" fill="#C8372D"/><path d="M80 58v68" stroke="#15301F" stroke-width="3"/><circle cx="80" cy="56" r="14" fill="#15301F"/><circle cx="64" cy="82" r="6" fill="#15301F"/><circle cx="96" cy="82" r="6" fill="#15301F"/><circle cx="60" cy="104" r="5" fill="#15301F"/><circle cx="100" cy="104" r="5" fill="#15301F"/><path d="M72 44c-6-10-12-12-16-12M88 44c6-10 12-12 16-12" stroke="#15301F" stroke-width="2.5" fill="none"/></svg>`;
-const ave = `<svg class="d-planta" viewBox="0 0 160 160" aria-hidden="true"><path d="M10 138h140" class="caule"/><path d="M40 138c0-50 20-78 56-78 18 0 30 10 36 24l16 6-16 8c-4 30-26 40-92 40z" fill="#E5AE10"/><path d="M96 60c-8-12 2-26 16-22-6 6-4 12 4 16z" fill="#15301F"/><path d="M60 130c-6-30 4-52 30-60-6 26-8 44-6 60z" fill="#7B5A1C"/><circle cx="116" cy="70" r="3.5" fill="#15301F"/></svg>`;
+const { flor, joaninha, ave, perereca } = ARTE;
 const CAM = {
   base: { obj: flor, trilha: 'Plantas › Bignoniaceae › Handroanthus', ok: 'Isso! Flores amarelas em cacho e alta semelhança.', erro: 'Pouco provável: a semelhança é baixa. Compare a cor da flor.',
     sug: [['Ipê-amarelo', 'Handroanthus albus', 86], ['Ipê-branco', 'Tabebuia roseoalba', 9], ['Caroba', 'Jacaranda micrantha', 3]],
@@ -330,7 +328,7 @@ const camera = t => {
   const d = CAM[t.id] || CAM.base, sug = d.sug;
   const fim = {
     seek: ['Cada descoberta vira um distintivo. Os alunos colecionam conquistas enquanto exploram o pátio.', '<div class="d-centro"><div class="d-selo">🌼<b>Botânico iniciante</b><small>5 plantas encontradas</small></div></div>'],
-    inaturalist: ['A observação vai para um mapa público, e pessoas da comunidade confirmam ou corrigem a identificação.', '<div class="d-mapa"><span class="d-pino">📍</span><div class="d-card-obs"><b>Ipê-amarelo</b><small>Pátio da escola · hoje</small><span class="surge">✔ Iara concorda</span><span class="surge">✔ especialista concorda</span><em class="surge">Grau de pesquisa</em></div></div>'],
+    inaturalist: ['A observação vai para um mapa público, e pessoas da comunidade confirmam ou corrigem a identificação.', '<div class="d-mapa">' + ARTE.mapa() + '<span class="d-pino">📍</span><div class="d-card-obs"><b>Ipê-amarelo</b><small>Pátio da escola · hoje</small><span class="surge">✔ Iara concorda</span><span class="surge">✔ especialista concorda</span><em class="surge">Grau de pesquisa</em></div></div>'],
     plantnet: ['Compare a foto com as imagens de referência antes de confirmar. A flor costuma dar mais certeza que a folha.', `<div class="d-ref">${[1, 2, 3, 4].map(() => `<div class="surge">${d.obj}</div>`).join('')}</div>`],
     pictureinsect: ['Abra o resultado para ver características e habitat e compare com outras fontes: o app pode sugerir espécies que não ocorrem na sua região.', '<div class="d-centro"><div class="d-selo">🐞<b>Confira a distribuição</b><small>Use como apoio, não como resposta final</small></div></div>'],
   }[t.id];
@@ -412,20 +410,46 @@ const terra = () => [
 
 // ---------- Simulação (PhET) ----------
 function aquario(cv, c, estado) {
-  const ctx = cv.getContext('2d'), w = cv.width = 320, h = cv.height = 220;
-  const css = getComputedStyle(document.documentElement), cor = n => css.getPropertyValue(n).trim();
-  let bolhas = [], acum = 0;
+  const ctx = cv.getContext('2d'), w = 320, h = 220, k = Math.max(2, devicePixelRatio || 1);
+  cv.width = w * k; cv.height = h * k; ctx.scale(k, k);
+  let bolhas = [], acum = 0, t = 0;
+  const oval = (x, y, rx, ry, a, cor) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, a, 0, 7); ctx.fill(); };
+  const grad = (x0, y0, x1, y1, a, b) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
   c.iv(40, () => {
+    t += .04; const luz = estado.luz / 100;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = cor('--ipe'); ctx.globalAlpha = estado.luz / 140; ctx.beginPath(); ctx.arc(40, 30, 22, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = cor('--faixa'); ctx.fillRect(90, 40, 200, 170); ctx.strokeStyle = cor('--linha'); ctx.strokeRect(90, 40, 200, 170);
-    ctx.strokeStyle = cor('--folha'); ctx.lineWidth = 4;
-    [150, 190, 230].forEach((x, i) => { ctx.beginPath(); ctx.moveTo(x, 210); ctx.quadraticCurveTo(x + (i - 1) * 15, 150, x + (i - 1) * 8, 100); ctx.stroke(); });
-    acum += estado.luz / 100 * 0.6;
-    while (acum > 1) { acum--; bolhas.push([150 + Math.random() * 90, 110, 2 + Math.random() * 3]); estado.cont++; }
-    ctx.fillStyle = cor('--sobre-mata'); ctx.strokeStyle = cor('--mata'); ctx.lineWidth = 1.5;
-    bolhas = bolhas.filter(b => (b[1] -= 1.6) > 45);
-    bolhas.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); });
+    // feixe e lâmpada
+    ctx.fillStyle = `rgba(255, 205, 60, ${luz * .42})`; ctx.beginPath(); ctx.moveTo(48, 40); ctx.lineTo(112, 52); ctx.lineTo(112, 190); ctx.lineTo(40, 62); ctx.fill();
+    const halo = ctx.createRadialGradient(40, 42, 4, 40, 42, 40); halo.addColorStop(0, `rgba(255, 214, 70, ${luz})`); halo.addColorStop(1, 'rgba(255, 214, 70, 0)'); oval(40, 42, 40, 40, 0, halo);
+    oval(40, 42, 15, 17, 0, luz > .05 ? `hsl(46 100% ${88 - luz * 28}%)` : '#C9D2CC'); ctx.fillStyle = '#6E7F76'; ctx.fillRect(33, 20, 14, 9); ctx.fillRect(38, 4, 4, 18);
+    // aquário
+    ctx.fillStyle = grad(0, 40, 0, 210, '#BFEAF7', '#4C9CC4'); ctx.beginPath(); ctx.roundRect(90, 46, 200, 164, [2, 2, 14, 14]); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(90, 46);
+    for (let x = 90; x <= 290; x += 8) ctx.lineTo(x, 46 + Math.sin(x / 14 + t * 2) * 2);
+    ctx.lineTo(290, 52); ctx.lineTo(90, 52); ctx.fill();
+    // areia e pedras
+    ctx.fillStyle = grad(0, 188, 0, 210, '#E8D29A', '#B8955A'); ctx.beginPath(); ctx.moveTo(90, 196); ctx.quadraticCurveTo(150, 184, 200, 196); ctx.quadraticCurveTo(250, 204, 290, 192); ctx.lineTo(290, 198); ctx.arcTo(290, 210, 276, 210, 12); ctx.lineTo(104, 210); ctx.arcTo(90, 210, 90, 196, 12); ctx.fill();
+    [[110, 199, 10], [126, 203, 7], [262, 200, 12]].forEach(([x, y, r]) => oval(x, y, r, r * .6, 0, '#7C8A86'));
+    // elódea
+    [[155, 105, 0], [192, 84, 1.7], [232, 112, 3.1]].forEach(([x, topo, f]) => {
+      const xs = y => x + Math.sin(t + f + y / 34) * 6 * (198 - y) / 110;
+      ctx.strokeStyle = '#2C6B38'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 198);
+      for (let y = 198; y >= topo; y -= 6) ctx.lineTo(xs(y), y);
+      ctx.stroke();
+      for (let y = 188; y >= topo; y -= 11) [-1, 1].forEach(l => oval(xs(y) + l * 9, y - 3, 10, 3.4, l * -.45, y % 2 ? '#3F9B4E' : '#58B862'));
+      oval(xs(topo), topo - 4, 3.5, 8, 0, '#7BD07A');
+    });
+    // peixinho
+    const px = 190 + Math.sin(t * .7) * 70, lado = Math.cos(t * .7) > 0 ? 1 : -1;
+    ctx.save(); ctx.translate(px, 72 + Math.sin(t * 1.6) * 4); ctx.scale(lado, 1); oval(0, 0, 11, 7, 0, '#F08A2C'); ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-18, -7); ctx.lineTo(-18, 7); ctx.fill(); oval(5, -2, 1.8, 1.8, 0, '#14211a'); ctx.restore();
+    // bolhas de oxigênio
+    acum += luz * 0.6;
+    while (acum > 1) { acum--; const f = [155, 192, 232][Math.floor(Math.random() * 3)]; bolhas.push([f + Math.random() * 16 - 8, 100 + Math.random() * 60, 2 + Math.random() * 3]); estado.cont++; }
+    bolhas = bolhas.filter(b => (b[1] -= 1.6) > 52);
+    bolhas.forEach(([x, y, r]) => { oval(x, y, r, r, 0, 'rgba(255,255,255,.35)'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke(); oval(x - r * .3, y - r * .3, r * .28, r * .28, 0, '#fff'); });
+    // vidro
+    ctx.strokeStyle = '#7FA8B8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(90, 40, 200, 170, [4, 4, 14, 14]); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(97, 56, 7, 130);
   });
 }
 const simulacao = () => {
@@ -463,7 +487,7 @@ const simulacao = () => {
         const mx = Math.max(...d.map(x => x[1]), 1);
         p.innerHTML = tela(`<svg class="d-graf" viewBox="0 0 300 160" role="img" aria-label="Gráfico de bolhas por luz"><line x1="30" y1="140" x2="290" y2="140"/><line x1="30" y1="10" x2="30" y2="140"/>
           <polyline points="${d.map(([l, n]) => `${30 + l * 2.6},${140 - n / mx * 120}`).join(' ')}"/>${d.map(([l, n]) => `<circle cx="${30 + l * 2.6}" cy="${140 - n / mx * 120}" r="5"/>`).join('')}
-          <text x="160" y="156">luz (%)</text><text x="4" y="80">bolhas</text></svg>`, 'Seus dados');
+          <text x="160" y="156">luz (%)</text><text x="14" y="75" transform="rotate(-90 14 75)">bolhas</text></svg>`, 'Seus dados');
       } },
   ];
 };
@@ -500,8 +524,7 @@ const modelo3d = () => [
 ];
 
 // ---------- Tradução para Libras (VLibras, Hand Talk) ----------
-const avatar = `<svg class="d-avatar" viewBox="0 0 120 160" aria-hidden="true"><circle cx="60" cy="34" r="20" class="pele"/><path d="M30 150c0-50 10-80 30-80s30 30 30 80z" class="roupa"/>
-  <path class="braco b1" d="M38 85 18 120"/><path class="braco b2" d="M82 85 102 120"/></svg>`;
+const { avatar } = ARTE;
 const libras = () => {
   const toca = (p, c, frase, fim) => {
     const pal = frase.split(/\s+/).filter(Boolean); let k = 0;
@@ -577,20 +600,20 @@ const editorModelo = t => {
   return [
     { leg: gen ? 'Comece por um modelo pronto de jogo, quiz ou apresentação interativa.' : 'Comece por um modelo pronto: apresentação, infográfico, folha de atividade ou cartaz.', dur: 5500,
       cena: (p, c) => {
-        p.innerHTML = tela(`<div class="d-galeria">${temas.map(([a, b], i) => `<div class="surge ${i === 4 ? 'esc' : ''}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></div>`).join('')}</div>`, 'Modelos');
+        p.innerHTML = tela(`<div class="d-galeria">${temas.map(([a, b], i) => `<div class="surge ${i === 4 ? 'esc' : ''}" style="--a:${a};--b:${b}">${ARTE.ic(['broto', 'celula', 'mar', 'fossil', 'arvore', 'coracao'][i])}<i></i><i></i></div>`).join('')}</div>`, 'Modelos');
         surgir(p, '.surge', c, 250);
       } },
     gen
       ? { leg: 'Sua vez: clique nos 3 pontos que piscam. Cada um revela um conteúdo, como numa apresentação interativa.', sua: true,
           cena: (p, c) => {
-            const pts = [['18%', '30%', 'Núcleo: guarda o DNA.'], ['62%', '55%', 'Mitocôndria: produz energia.'], ['40%', '78%', 'Membrana: controla o que entra e sai.']];
+            const pts = [['46%', '50%', 'Núcleo: guarda o DNA.'], ['63%', '70%', 'Mitocôndria: produz energia.'], ['17%', '55%', 'Membrana: controla o que entra e sai.']];
             const vistos = new Set();
-            p.innerHTML = tela(`<div class="d-slide"><b>Desafio das Células</b>${pts.map(([x, y], i) => `<button type="button" class="d-hot" style="left:${x};top:${y}" data-i="${i}" aria-label="Ponto ${i + 1}">+</button>`).join('')}<p class="d-pop" id="d-pop" hidden></p></div>`, 'Apresentação interativa');
+            p.innerHTML = tela(`<div class="d-slide"><b>Desafio das Células</b>${ARTE.celulaGrande}${pts.map(([x, y], i) => `<button type="button" class="d-hot" style="left:${x};top:${y}" data-i="${i}" aria-label="Ponto ${i + 1}">+</button>`).join('')}<p class="d-pop" id="d-pop" hidden></p></div>`, 'Apresentação interativa');
             q(p, '.d-slide').onclick = e => { const b = e.target.closest('.d-hot'); if (!b) return; b.classList.add('visto'); const pop = q(p, '#d-pop'); pop.hidden = false; pop.textContent = pts[b.dataset.i][2]; vistos.add(b.dataset.i); if (vistos.size === 3) c.feito(); };
           } }
       : { leg: 'Sua vez: escolha uma cor para o infográfico e clique no título para editar.', sua: true,
           cena: (p, c) => {
-            p.innerHTML = tela(`<div class="d-arte" id="d-arte"><p class="d-titulo-arte" contenteditable="true" spellcheck="false">Ciclo da Água</p><div class="d-blocos"><span>☀ Evaporação</span><span>☁ Condensação</span><span>🌧 Precipitação</span></div></div>
+            p.innerHTML = tela(`<div class="d-arte" id="d-arte"><p class="d-titulo-arte" contenteditable="true" spellcheck="false">Ciclo da Água</p><div class="d-blocos"><span>${ARTE.ic('mar')}Evaporação</span><span>${ARTE.ic('nuvem')}Condensação</span><span>${ARTE.ic('chuva')}Precipitação</span></div></div>
               <div class="d-cores">${temas.map(([a], i) => `<button type="button" data-i="${i}" style="background:${a}" aria-label="Cor ${i + 1}"></button>`).join('')}</div>`, 'Editor');
             q(p, '.d-cores').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [a, bb] = temas[b.dataset.i]; q(p, '#d-arte').style.cssText = `background:${bb};color:${a};border-color:${a}`; c.feito(); };
           } },
@@ -603,11 +626,11 @@ const editorModelo = t => {
 const ondas = `<div class="d-ondas">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`;
 const somAves = t => [
   { leg: 'Abra o Merlin, toque em Sound ID e permita o microfone. Antes de ir a campo, baixe o pacote de aves da sua região para funcionar sem internet.', dur: 7000,
-    cena: p => { p.innerHTML = cel(`${ondas}<button class="btn primario" type="button" tabindex="-1">● Gravando</button>`, 'Sound ID'); } },
+    cena: p => { p.innerHTML = cel(`${ARTE.espectro}${ondas}<button class="btn primario" type="button" tabindex="-1">● Gravando</button>`, 'Sound ID'); } },
   { leg: 'Enquanto a ave canta, as espécies prováveis aparecem na tela e se destacam quando o canto é reconhecido.', dur: 7500,
     cena: (p, c) => {
       const aves = [['Bem-te-vi', 'Pitangus sulphuratus', 92], ['Sabiá-laranjeira', 'Turdus rufiventris', 41], ['João-de-barro', 'Furnarius rufus', 18]];
-      p.innerHTML = `<div class="d-duo">${cel(ondas, 'Sound ID')}
+      p.innerHTML = `<div class="d-duo">${cel(ARTE.espectro + ondas, 'Sound ID')}
         ${tela(aves.map(([n, s, v]) => `<div class="d-sug surge"><b>${n}</b> <i>${s}</i><span><b style="--v:${v}%"></b></span><em>${v}%</em></div>`).join(''), 'Quem está cantando?')}</div>`;
       surgir(p, '.surge', c, 900); c.t(1200, () => p.querySelectorAll('[style*="--v"]').forEach(e => e.classList.add('cresce')));
     } },
@@ -622,7 +645,7 @@ const somAves = t => [
       };
     } },
   { leg: 'Lembre os alunos: o app pode errar com muito ruído ou cantos parecidos. Compare com a foto, o canto de referência e outras fontes, como o WikiAves.', dur: 7000,
-    cena: p => { p.innerHTML = tela('<div class="d-centro"><div class="d-selo">🐦<b>Essa é a minha ave</b><small>Bem-te-vi · salva na lista pessoal</small></div></div>', t.nome); } },
+    cena: p => { p.innerHTML = tela('<div class="d-centro"><div class="d-selo">' + ARTE.medalha('🐦') + '<b>Essa é a minha ave</b><small>Bem-te-vi · salva na lista pessoal</small></div></div>', t.nome); } },
 ];
 
 // ---------- Consulta em site de dados (HerpetoHelp, WikiAves, MapBiomas, Nova Escola...) ----------
@@ -690,7 +713,7 @@ let narrar = ler('demo-som') === true;
 // audio/<hash>.mp3 (gerados para as ferramentas do Mini Guia). Sem áudio gravado, usa a voz do navegador.
 const hashTexto = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 let audiosGravados = {}, audioTocando = null, falaAtual = 0;
-fetch('audio/manifest.json?v=23').then(r => r.ok ? r.json() : {}).then(m => { audiosGravados = m; }).catch(() => {});
+fetch('audio/manifest.json?v=25').then(r => r.ok ? r.json() : {}).then(m => { audiosGravados = m; }).catch(() => {});
 // Frases que aparecem no player e no treino (também recebem áudio).
 const FRASES = {
   muitoBem: 'Muito bem!',
@@ -760,7 +783,7 @@ function tocarDemo(el, t) {
       <div class="demo-prog" aria-hidden="true">${cenas.map(() => '<span><i></i></span>').join('')}</div>
       <span class="demo-cont" id="d-cont"></span>
     </div>
-    <p class="nota">Demonstração com telas genéricas para mostrar como a ferramenta funciona. <a href="${yt}" target="_blank" rel="noopener">Ver vídeos de quem usa no YouTube ↗</a></p>
+    <p class="nota">Telas ilustrativas. <a href="${yt}" target="_blank" rel="noopener">Ver vídeos de quem usa no YouTube ↗</a></p>
   </div>`;
   const palco = $('d-palco'); palco.style.setProperty('--marca', corDe(t)); const segs = el.querySelectorAll('.demo-prog span');
   const limpar = () => { timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; clearTimeout(auto); calar(); };

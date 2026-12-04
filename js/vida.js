@@ -1,4 +1,4 @@
-// Tema claro/escuro, contador de visitas e movimento extra (pétalas, inclinação dos cartões, voltar ao topo).
+// Tema claro/escuro, contador de visitas e detalhes de movimento (voltar ao topo, temas, busca).
 (() => {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raiz = document.documentElement;
@@ -9,10 +9,15 @@
   const bt = document.getElementById('tema-bt');
   if (bt) bt.addEventListener('click', () => {
     const novo = atual() === 'escuro' ? 'claro' : 'escuro';
-    raiz.classList.add('troca-tema');
-    raiz.dataset.tema = novo;
+    const aplicar = () => { raiz.dataset.tema = novo; };
     try { localStorage.setItem('tema-site', novo); } catch {}
-    setTimeout(() => raiz.classList.remove('troca-tema'), 700);
+    if (document.startViewTransition && !reduz) {
+      const r = bt.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      document.startViewTransition(aplicar).ready.then(() => raiz.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(150vmax at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    } else aplicar();
+    setTimeout(() => { if (typeof desenharRamos === 'function') desenharRamos(); }, 50);
     if (typeof contar === 'function') contar('tema-' + novo);
   });
 
@@ -26,34 +31,6 @@
   }
 
   if (reduz) return;
-
-  // ---------- Pétalas de ipê caindo no início ----------
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    const petala = '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ipe"/></svg>';
-    for (let i = 0; i < 9; i++) {
-      const p = document.createElement('span');
-      p.className = 'pet'; p.innerHTML = petala; p.style.color = i % 3 ? '#E5AE10' : '#A8437E';
-      p.style.left = (4 + i * 11 + Math.random() * 6) + '%';
-      p.style.setProperty('--dur', (11 + Math.random() * 8).toFixed(1) + 's');
-      p.style.setProperty('--atraso', (-Math.random() * 14).toFixed(1) + 's');
-      p.style.setProperty('--x', (Math.random() * 120 - 40).toFixed(0) + 'px');
-      p.style.setProperty('--giro', (4 + Math.random() * 5).toFixed(1) + 's');
-      p.style.width = p.style.height = (11 + Math.random() * 10).toFixed(0) + 'px';
-      hero.append(p);
-    }
-  }
-
-  // ---------- Cartões acompanham o ponteiro (só com mouse) ----------
-  if (matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', e => {
-      const c = e.target.closest && e.target.closest('.card');
-      document.querySelectorAll('.card.tilt').forEach(x => { if (x !== c) { x.classList.remove('tilt'); x.style.removeProperty('--rx'); x.style.removeProperty('--ry'); } });
-      if (!c) return;
-      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      c.classList.add('tilt'); c.style.setProperty('--ry', (px * 7).toFixed(1) + 'deg'); c.style.setProperty('--rx', (-py * 7).toFixed(1) + 'deg');
-    });
-  }
 
   // ---------- Ondinha ao clicar nos temas ----------
   document.getElementById('chips')?.addEventListener('click', e => {

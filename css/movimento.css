@@ -1,0 +1,77 @@
+/* Nitidez, profundidade e animações de interação, rolagem e seleção. Carregado por último. */
+
+/* ---------- Nitidez ---------- */
+body { text-rendering: optimizeLegibility; font-kerning: normal; }
+svg { shape-rendering: geometricPrecision; }
+:root { --mola: cubic-bezier(.3, 1.45, .5, 1); --suave-mov: cubic-bezier(.2, .8, .2, 1); }
+::selection { background: #F2C94C; color: #15301F; }
+
+/* ---------- Cartões: surgem ao rolar, com luz que segue o ponteiro ---------- */
+/* sem 3D: texto e ícones ficam nítidos */
+.card { position: relative; isolation: isolate; transform-style: flat;
+  box-shadow: 0 1px 2px #0000000f, 0 10px 24px -22px #000;
+  transition: transform .35s var(--mola), box-shadow .3s, border-color .3s; }
+.card::before { content: ""; display: block; position: absolute; inset: 0; margin: 0; height: auto; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--marca-card) 22%, transparent), transparent 70%); }
+.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 34px -22px var(--marca-card); }
+.card:active { transform: translateY(-1px) scale(.98); transition-duration: .1s; }
+.card .card-ico { transition: transform .45s var(--mola); }
+.card:hover .card-ico { transform: rotate(-8deg) scale(1.14); }
+.mov .card { animation: none; opacity: 0; translate: 0 34px; }
+.mov .card.visto { opacity: 1; translate: 0 0; transition: opacity .5s ease var(--atraso, 0s), translate .6s var(--suave-mov) var(--atraso, 0s), transform .35s var(--mola), box-shadow .3s, border-color .3s; }
+
+/* ---------- Seções: entram ao rolar ---------- */
+.mov .entrar { opacity: 0; translate: 0 36px; transition: opacity .7s ease, translate .8s var(--suave-mov); }
+.mov .entrar.visto { opacity: 1; translate: 0 0; }
+.passo-n { transition: rotate .6s var(--mola), scale .6s var(--mola); }
+.mov .passo-cab:not(.visto) .passo-n { rotate: -90deg; scale: .3; }
+
+/* ---------- Seleção ---------- */
+.chip { transition: background .25s, color .25s, border-color .25s, transform .3s var(--mola), box-shadow .25s; }
+.chip:active { transform: scale(.93); }
+.chip[aria-pressed="true"] { box-shadow: 0 8px 16px -10px var(--mata); }
+.campos label { transition: color .2s, translate .3s var(--mola); }
+.campos label:focus-within { color: var(--folha); translate: 0 -3px; }
+input, select, textarea { transition: border-color .2s, box-shadow .25s; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--folha) 28%, transparent); }
+#ficha .abas button { transition: background .25s, color .25s, transform .3s var(--mola); }
+#ficha .abas button:hover { transform: translateY(-1px); }
+#ficha .abas button:active { transform: scale(.95); }
+#ficha .abas button[aria-selected="true"] { animation: escolhe .45s var(--mola); }
+@keyframes escolhe { from { transform: scale(.86); } }
+
+/* ---------- Toque: onda a partir do ponto clicado ---------- */
+.onda-toque { position: fixed; z-index: 100; width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2px solid #F2C94C; pointer-events: none; animation: toque .55s ease-out forwards; }
+@keyframes toque { to { scale: 4.5; opacity: 0; } }
+
+/* ---------- Ficha, demonstração e treino ---------- */
+dialog#ficha[open] { animation: ficha-abre .45s var(--suave-mov); }
+@keyframes ficha-abre { from { opacity: 0; translate: 0 40px; scale: .94; } }
+.fi-ico { animation: icone-chega .6s var(--mola) .1s backwards; }
+@keyframes icone-chega { from { scale: 0; rotate: -40deg; } }
+.demo-palco > * { animation: cena .5s var(--suave-mov); }
+@keyframes cena { from { opacity: 0; translate: 26px 0; scale: .985; } }
+.demo-leg { animation: legenda .4s ease; }
+.demo-ctl button { transition: transform .25s var(--mola), background .2s; }
+.demo-ctl button:hover { transform: scale(1.12); }
+.demo-ctl button:active { transform: scale(.9); }
+@keyframes legenda { from { opacity: 0; translate: 0 6px; } }
+.sim-op { animation: opcao .4s var(--suave-mov) backwards; }
+.sim-op:nth-child(2) { animation-delay: .07s; } .sim-op:nth-child(3) { animation-delay: .14s; } .sim-op:nth-child(4) { animation-delay: .21s; }
+@keyframes opcao { from { opacity: 0; translate: -22px 0; } }
+.sim-op.certa { animation: acerto .55s var(--mola); }
+.sim-op.errada { animation: tremer .3s; }
+@keyframes acerto { 40% { scale: 1.035; box-shadow: 0 0 0 8px color-mix(in srgb, var(--ok) 25%, transparent); } }
+.mais-info[open] > :not(summary) { animation: abre-info .45s var(--suave-mov); }
+@keyframes abre-info { from { opacity: 0; translate: 0 -10px; } }
+
+/* ---------- Topo e início ---------- */
+.hero-in > * { translate: 0 calc(var(--par, 0) * 1px); }
+.hero .btn.destaque { animation: chama 2.8s ease-in-out 1.5s 3; }
+@keyframes chama { 50% { box-shadow: 0 0 0 12px #f2c94c33; } }
+
+/* ---------- Troca de tema em círculo ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) { .hero-in > * { translate: none; } .onda-toque { display: none; } }

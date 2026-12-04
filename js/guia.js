@@ -4,7 +4,7 @@
   if (!dlg || !dlg.showModal) return;
 
   const PASSOS = [
-    { ico: ['i-folha', '0 0 40 64'], t: 'Escolha pelo tema da aula', d: 'Use os botões de tema ou a busca para achar a ferramenta certa.',
+    { ico: ['i-folha', '0 0 40 64'], t: 'Comece pela sua aula', d: 'Preencha matéria, tema e turma. Depois, use os temas ou a busca para achar a ferramenta.',
       mock: '<div class="gm-chips"><span class="on">Todas</span><span>Células</span><span>Biodiversidade</span><span>Avaliar</span></div>' },
     { ico: ['i-borboleta', '0 0 64 48'], t: 'Veja funcionando', d: 'Clique em um cartão. A demonstração mostra a ferramenta em ação, com legenda e narração.',
       mock: '<div class="gm-card"><b>Kahoot</b><i>▶ Ver funcionando →</i></div>' },

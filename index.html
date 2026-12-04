@@ -17,17 +17,20 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Raízes Digitais: galho de ipê florido sobre fundo verde">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30V14' stroke='%231F5A3C' stroke-width='3'/%3E%3Cpath d='M16 16C6 16 4 6 4 3c8 0 12 5 12 13zM16 13c0-7 5-11 12-11 0 4-3 11-12 11z' fill='%233E9A62'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123524'/%3E%3Cpath d='M16 14C9 14 6 9 6 4c6 0 10 4 10 10zM16 12c0-5 4-9 10-9 0 5-3 9-10 9z' fill='%237FD39E'/%3E%3Cpath d='M16 10v17M16 19l-8 6M16 19l8 6' stroke='%23F2C94C' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
 <script>try{var t=localStorage.getItem("tema-site");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=23">
-<link rel="stylesheet" href="css/demos.css?v=23">
-<link rel="stylesheet" href="css/demos2.css?v=23">
-<link rel="stylesheet" href="css/bio.css?v=23">
-<link rel="stylesheet" href="css/anim.css?v=23">
-<link rel="stylesheet" href="css/guia.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/demos.css?v=25">
+<link rel="stylesheet" href="css/demos2.css?v=25">
+<link rel="stylesheet" href="css/bio.css?v=25">
+<link rel="stylesheet" href="css/anim.css?v=25">
+<link rel="stylesheet" href="css/guia.css?v=25">
+<link rel="stylesheet" href="css/visual.css?v=25">
+<link rel="stylesheet" href="css/movimento.css?v=25">
+<link rel="stylesheet" href="css/arte.css?v=25">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -93,10 +96,7 @@
 
 <header class="topo">
   <div class="topo-in">
-    <a class="marca" href="#inicio" aria-label="Raízes Digitais, início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V14" stroke="currentColor" stroke-width="2.5" fill="none"/><path class="f1" d="M16 16C6 16 4 6 4 3c8 0 12 5 12 13z"/><path class="f2" d="M16 13c0-7 5-11 12-11 0 4-3 11-12 11z"/></svg>
-      Raízes Digitais
-    </a>
+    <a class="marca" href="#inicio" aria-label="Raízes Digitais, início"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 19V9" class="caule-l"/><path class="f1" d="M16 14C9 14 6 9 6 4c6 0 10 4 10 10z"/><path class="f2" d="M16 11c0-5 4-9 10-9 0 5-3 9-10 9z"/><path d="M16 19v10M16 20l-8 6M16 20l8 6" class="raiz"/><g class="no"><circle cx="16" cy="29" r="2.2"/><circle cx="8" cy="26" r="2.2"/><circle cx="24" cy="26" r="2.2"/></g></svg><span>Raízes <em>Digitais</em></span></a>
     <nav aria-label="Seções">
       <a href="#ferramentas">Ferramentas</a>
       <a href="#prompts">Prompts</a>
@@ -105,74 +105,37 @@
       <button class="nav-bt" type="button" data-abrir-guia>Como usar</button>
     </nav>
     <button class="tema-bt" id="tema-bt" type="button" aria-label="Trocar entre tema claro e escuro" title="Tema claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sol" cx="12" cy="12" r="5"/><g class="raios"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><path class="lua" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-    <a class="topo-autoras" href="#equipe" aria-label="Projeto de Raquel da Silva Henrique e Renata Lopes Casara"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><span>por <b>Raquel</b> e <b>Renata</b></span></a>
   </div>
 </header>
 
 <main id="conteudo">
   <section class="hero" id="inicio">
-    <div class="hero-cena" aria-hidden="true">
-      <svg class="f f-fol1 i" viewBox="0 0 40 64"><use href="#i-folha"/></svg>
-      <svg class="f f-fol2 i" viewBox="0 0 40 64"><use href="#i-folha"/></svg>
-      <svg class="f f-fol3 i" viewBox="0 0 40 64"><use href="#i-folha"/></svg>
-      <svg class="f f-borb1 i" viewBox="0 0 64 48"><use href="#i-borboleta"/></svg>
-      <svg class="f f-borb2 i" viewBox="0 0 64 48"><use href="#i-borboleta"/></svg>
-      <svg class="f f-beija i" viewBox="0 0 90 64"><use href="#i-beijaflor"/></svg>
-      <svg class="f f-arau i" viewBox="0 0 90 110"><use href="#i-araucaria"/></svg>
-      <svg class="f f-joa i" viewBox="0 0 40 40"><use href="#i-joaninha"/></svg>
-    </div>
     <div class="hero-in">
       <div class="hero-txt">
         <p class="rotulo">Guia para professores · UFRGS</p>
         <h1>Tecnologia que <em>cresce</em> junto com a sua aula</h1>
-        <p class="lede">Ferramentas digitais para a sua aula, cada uma com demonstração, tutorial e treino.</p>
+        <p class="lede">Conte qual é a sua aula e veja como usar cada ferramenta.</p>
         <div class="acoes">
-          <a class="btn primario" href="#ferramentas">Ver as ferramentas</a>
-          <a class="btn contorno" href="#ia">Perguntar à IA</a>
+          <a class="btn destaque grande" href="#aula-box">Começar pela minha aula ↓</a>
         </div>
       </div>
       <canvas id="ramos" class="ramos" aria-hidden="true"></canvas>
     </div>
   </section>
 
-  <section class="equipe" id="equipe" aria-labelledby="eq-t">
-    <div class="equipe-fundo" aria-hidden="true">
-      <svg class="i" style="width:90px;left:4%;top:10%" viewBox="0 0 48 48"><use href="#i-ipe"/></svg>
-      <svg class="i" style="width:60px;left:46%;bottom:6%;transform:rotate(30deg)" viewBox="0 0 48 48"><use href="#i-ipe"/></svg>
-      <svg class="i" style="width:110px;right:3%;top:6%" viewBox="0 0 96 80"><use href="#i-tucano"/></svg>
-      <svg class="i" style="width:80px;right:30%;top:58%" viewBox="0 0 64 48"><use href="#i-borboleta"/></svg>
-      <svg class="i" style="width:90px;left:30%;bottom:-4px" viewBox="0 0 72 48"><use href="#i-sapo"/></svg>
-    </div>
-    <div class="equipe-in">
-      <div>
-        <p class="rotulo">Quem criou e responde por este projeto</p>
-        <h2 id="eq-t">Raquel e Renata, licenciandas em Ciências Biológicas da UFRGS</h2>
-      </div>
-      <p class="lede">Este site nasceu do <em>Mini Guia: Um HD externo para professores</em>, produzido na atividade extensionista da UFRGS. A curadoria e o conteúdo são delas.</p>
-      <div class="equipe-cartoes">
-        <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Raquel da Silva Henrique</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
-        <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Renata Lopes Casara</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
-      </div>
-    </div>
-  </section>
-
   <section class="secao" id="ferramentas" aria-labelledby="ferr-t">
-    <div class="sec-cab">
-      <p class="rotulo">Herbário de ferramentas</p>
-      <h2 id="ferr-t">Qual ferramenta usar na sua próxima aula?</h2>
-    </div>
-
-    <details class="aula" id="aula-box">
-      <summary>Sua aula <span>usada nos prompts prontos</span></summary>
+    <div class="aula" id="aula-box">
+      <div class="passo-cab"><span class="passo-n">1</span><div><h2 id="ferr-t">Comece pela sua aula</h2><p>Esses dados preenchem os prompts prontos de todas as ferramentas.</p></div></div>
       <div class="campos">
         <label for="f-materia">Matéria <input id="f-materia" value="Biologia"></label>
         <label for="f-tema">Tema <input id="f-tema" value="células eucariontes e procariontes"></label>
         <label for="f-serie">Turma <select id="f-serie" class="sel-serie"></select></label>
         <label for="f-n">Nº de questões <input id="f-n" type="number" min="1" max="40" value="10"></label>
       </div>
-    </details>
+      <a class="btn primario" href="#escolha">Escolher a ferramenta ↓</a>
+    </div>
 
-    <div class="comece"><h3>Comece por aqui</h3><div class="comece-grade" id="comece"></div></div>
+    <div class="passo-cab" id="escolha"><span class="passo-n">2</span><div><h2>Escolha a ferramenta</h2></div></div>
 
     <div class="filtros">
       <div class="chips" id="chips" role="group" aria-label="Filtrar por tema da aula"></div>
@@ -222,6 +185,7 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
       <a class="btn contorno" href="https://gemini.google.com/?hl=pt-BR" target="_blank" rel="noopener">Testar no Gemini</a>
     </div>
 
+    <details class="mais-info"><summary>Ver o quadro comparativo</summary>
     <div class="pr-tabela" tabindex="0">
       <table>
         <caption>Quadro comparativo</caption>
@@ -239,7 +203,9 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
         </tbody>
       </table>
     </div>
+    </details>
 
+    <details class="mais-info"><summary>Como criar um prompt elaborado (e dicas)</summary>
     <div class="pr-par">
       <article class="etapa">
         <h3>Como criar um prompt elaborado?</h3>
@@ -263,6 +229,7 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
         </ul>
       </article>
     </div>
+    </details>
   </section>
 
   <section class="secao ia" id="ia" aria-labelledby="ia-t">
@@ -321,6 +288,20 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
     </div>
   </section>
 
+  <section class="equipe" id="equipe" aria-labelledby="eq-t">
+    <div class="equipe-in">
+      <div>
+        <p class="rotulo">Quem criou e responde por este projeto</p>
+        <h2 id="eq-t">Raquel e Renata, licenciandas em Ciências Biológicas da UFRGS</h2>
+      </div>
+      <p class="lede">Este site nasceu do <em>Mini Guia: Um HD externo para professores</em>, produzido na atividade extensionista da UFRGS. A curadoria e o conteúdo são delas.</p>
+      <div class="equipe-cartoes">
+        <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Raquel da Silva Henrique</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
+        <article class="autora"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-autora"/></svg><div><h3>Renata Lopes Casara</h3><p>Licenciatura em Ciências Biológicas<br>Universidade Federal do Rio Grande do Sul</p><span class="papel">Autora e responsável</span></div></article>
+      </div>
+    </div>
+  </section>
+
   <section class="secao" id="mais" aria-labelledby="mais-t" hidden>
     <div class="sec-cab">
       <p class="rotulo">Fora do Mini Guia</p>
@@ -335,8 +316,8 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
 </main>
 
 <footer class="rodape">
-  <p>Raízes Digitais · Raquel e Renata · UFRGS · <a href="#mais">Mais ferramentas</a> · <button class="nav-bt rod-bt" type="button" data-abrir-guia>Como usar</button></p>
-  <p>As demonstrações usam telas genéricas. Planos grátis e limites mudam: confira no site de cada ferramenta.</p>
+  <p>Raízes Digitais · UFRGS · <a href="#mais">Mais ferramentas</a></p>
+  <p>Telas ilustrativas. Planos grátis mudam: confira no site de cada ferramenta.</p>
 </footer>
 
 
@@ -391,14 +372,16 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
   </div>
 </dialog>
 
-<script src="js/ferramentas.js?v=23"></script>
-<script src="js/app.js?v=23"></script>
-<script src="js/demos.js?v=23"></script>
-<script src="js/demos2.js?v=23"></script>
-<script src="js/ia.js?v=23"></script>
-<script src="js/anim.js?v=23"></script>
-<script src="js/vida.js?v=23"></script>
-<script src="js/guia.js?v=23"></script>
+<script src="js/ferramentas.js?v=25"></script>
+<script src="js/app.js?v=25"></script>
+<script src="js/arte.js?v=25"></script>
+<script src="js/demos.js?v=25"></script>
+<script src="js/demos2.js?v=25"></script>
+<script src="js/ia.js?v=25"></script>
+<script src="js/anim.js?v=25"></script>
+<script src="js/vida.js?v=25"></script>
+<script src="js/guia.js?v=25"></script>
+<script src="js/movimento.js?v=25"></script>
 <button class="topo-bt" id="topo-bt" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 </body>
 </html>

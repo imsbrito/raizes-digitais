@@ -72,10 +72,6 @@ const clicarCard = e => { const b = e.target.closest('.card'); if (b) abrirFicha
 $('grade').addEventListener('click', clicarCard);
 $('grade-mais').addEventListener('click', clicarCard);
 
-// ---------- "Comece por aqui" ----------
-$('comece').innerHTML = COMECE.map(([id, frase]) => { const t = FERRAMENTAS.find(x => x.id === id); return `<button class="comece-card" type="button" data-id="${id}" style="--marca-card:${corDe(t)}">${iconeDe(t)}<span class="comece-frase">${esc(frase)}</span><b>${esc(t.nome)} →</b></button>`; }).join('');
-$('comece').addEventListener('click', e => { const b = e.target.closest('.comece-card'); if (b) abrirFicha(FERRAMENTAS.find(t => t.id === b.dataset.id)); });
-
 // ---------- Ficha ----------
 const ABAS = [['aba-demo', 'pn-demo'], ['aba-tutorial', 'pn-tutorial'], ['aba-sim', 'pn-sim'], ['aba-prompt', 'pn-prompt']];
 function mostrarAba(id) {
@@ -94,6 +90,9 @@ ABAS.forEach(([a], i) => {
 
 function abrirFicha(t) {
   atual = t;
+  $('ficha').style.setProperty('--marca', corDe(t));
+  $('ficha').querySelector('.fi-ico')?.remove();
+  $('ficha').querySelector('.fi-cab').insertAdjacentHTML('afterbegin', iconeDe(t).replace('card-ico', 'fi-ico'));
   $('fi-nome').textContent = t.nome;
   $('fi-tags').textContent = t.objetivos.map(o => OBJETIVOS[o]).concat(t.extra || []).join(' · ');
   $('fi-faz').textContent = t.faz;
@@ -241,7 +240,7 @@ function desenharRamos() {
   const cv = $('ramos'); if (!cv || !cv.getContext) return;
   const css = getComputedStyle(document.documentElement);
   const cor = n => css.getPropertyValue(n).trim();
-  const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.max(2, devicePixelRatio || 1);
   if (!w || !h) return;
   cv.width = w * dpr; cv.height = h * dpr;
   const c = cv.getContext('2d'); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);

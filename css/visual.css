@@ -1,0 +1,107 @@
+/* Acabamento visual: cartões, ficha, demonstrações e treino. Carregado por último. */
+
+/* ---------- Identidade: mata, ipê e raízes ---------- */
+body { background-image: none; }
+.logo { width: 36px; height: 36px; }
+.logo .f1, .logo .f2 { fill: var(--folha); }
+.logo .caule-l { stroke: var(--folha); stroke-width: 2.4; fill: none; }
+.logo .raiz { stroke: var(--ipe); stroke-width: 2; fill: none; stroke-linecap: round; }
+.logo .no { fill: var(--ipe); }
+.marca em { font-style: italic; font-weight: 500; color: var(--folha); }
+.hero { background: radial-gradient(ellipse at 82% 110%, #2f7a4f 0, transparent 60%), linear-gradient(150deg, #0f2e1f, #174a31); color: #fff; border-bottom: 5px solid #F2C94C; }
+.hero h1 em { color: #F2C94C; }
+.hero .rotulo { color: #F2C94C; }
+.hero .lede { color: #d5e8da; font-size: 1.15rem; }
+.hero-in { padding-top: 40px; }
+.ramos { height: 300px; }
+.btn.destaque { background-color: #F2C94C; border-color: #F2C94C; color: #15301F; }
+.sec-cab h2::after { display: none; }
+
+/* ---------- Passos ---------- */
+#ferramentas { padding-top: 40px; scroll-margin-top: 70px; }
+.passo-cab { display: flex; gap: 14px; align-items: center; scroll-margin-top: 84px; }
+.passo-cab h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.passo-cab p { color: var(--suave); }
+.passo-n { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50% 0 50% 0; background: #F2C94C; color: #15301F; display: grid; place-items: center; font: 800 1.35rem var(--titulo); }
+.aula { display: grid; gap: 18px; padding: 24px; border: 2px solid var(--folha); border-radius: 24px; scroll-margin-top: 84px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--folha) 16%, var(--cartao)), var(--cartao) 70%); box-shadow: 0 20px 40px -30px #000; }
+.aula .campos { margin: 0; }
+.aula input, .aula select { font-size: 1.05rem; background: var(--cartao); }
+.aula > .btn { justify-self: start; }
+
+/* ---------- Cartões ---------- */
+.card { border: 1px solid var(--linha); border-radius: 16px; background: var(--cartao); background-image: none; padding: 18px; gap: 10px; box-shadow: none; }
+.card .card-ico { position: static; order: -1; width: 46px; height: 46px; padding: 10px; border-radius: 14px; color: #fff; background: var(--marca-card); opacity: 1; }
+.card .tag { display: none; }
+.card-faz { -webkit-line-clamp: 2; }
+.card:hover { border-color: var(--marca-card); box-shadow: 0 16px 28px -20px var(--marca-card); }
+.card .abrir { color: var(--mata); }
+
+/* ---------- Informações sob demanda ---------- */
+.mais-info { border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); padding: 12px 16px; }
+.mais-info summary { cursor: pointer; font-weight: 700; }
+.mais-info[open] summary { margin-bottom: 12px; }
+.fi-extra .btn { border: 0; padding: 2px 0; text-decoration: underline; font-size: .85rem; }
+
+/* ---------- Ficha ---------- */
+dialog#ficha { width: min(880px, calc(100vw - 20px)); overflow-x: hidden; }
+#ficha .ficha { padding-top: 0; gap: 12px; }
+#ficha .fi-cab { margin: 0 -24px; padding: 20px 24px 18px; border: 0; align-items: center; justify-content: flex-start; gap: 16px; color: #fff;
+  background:
+    radial-gradient(circle at 80% 130%, #ffffff29 0 80px, transparent 81px),
+    linear-gradient(120deg, var(--marca), color-mix(in srgb, var(--marca) 58%, #0a1d13)); }
+#ficha .fi-cab h2, #ficha .fi-cab .rotulo { color: #fff; }
+#ficha .fi-cab h2 { font-size: 1.75rem; line-height: 1.15; }
+#ficha .fi-cab .rotulo { opacity: .85; }
+#ficha .fi-cab .rotulo::before { display: none; }
+.fi-ico { flex-shrink: 0; width: 60px; height: 60px; padding: 12px; border-radius: 18px; background: #fff; color: var(--marca); }
+#ficha .fi-cab .fechar { margin-left: auto; align-self: flex-start; background: #ffffff26; color: #fff; border-color: #ffffff55; flex-shrink: 0; }
+#ficha .custo { font-size: .92rem; }
+#ficha .abas { position: sticky; top: 0; z-index: 3; overflow-y: hidden; gap: 4px; border: 0; padding: 5px; border-radius: 14px; background: var(--chip); scrollbar-width: none; }
+#ficha .abas button { flex: 1 0 auto; border: 0; margin: 0; border-radius: 10px; }
+#ficha .abas button[aria-selected="true"] { background: var(--marca); color: #fff; box-shadow: 0 4px 12px -6px #000; }
+
+/* ---------- Demonstrações ---------- */
+.demo-palco { min-height: 380px; border-radius: 18px; border-color: color-mix(in srgb, var(--marca) 45%, var(--linha)); padding: 22px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--marca) 28%, transparent) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+    linear-gradient(160deg, color-mix(in srgb, var(--marca) 20%, var(--papel)), var(--papel) 70%); }
+.demo-palco .d-tela { border: 0; border-radius: 16px; box-shadow: 0 22px 40px -22px #000b, 0 0 0 1px color-mix(in srgb, var(--marca) 35%, var(--linha)); }
+.demo-leg { background: var(--cartao); color: var(--tinta); border: 1px solid var(--linha); border-left: 5px solid var(--ipe); font-size: 1.05rem; line-height: 1.45; padding: 12px 16px; }
+.demo-ok { color: var(--ok); }
+.demo-ctl { gap: 8px; }
+.demo-ctl button { width: 40px; height: 40px; border-radius: 50%; }
+.demo-ctl #d-play { width: 48px; height: 48px; background: var(--folha); color: #fff; }
+.demo-prog span { height: 8px; border-radius: 4px; }
+.d-opcoes button { border-radius: 12px; padding: 12px 14px; font-weight: 700; transition: transform .15s, border-color .15s; }
+.d-opcoes button:hover { transform: translateX(4px); border-color: var(--folha); }
+
+/* ---------- Treino ---------- */
+.sim-som { font-size: .9rem; }
+.sim-mesa { min-height: 280px; }
+.sim-corpo { background: linear-gradient(170deg, color-mix(in srgb, var(--marca) 12%, var(--cartao)), var(--cartao) 55%); }
+.sim-ops { display: grid; gap: 10px; counter-reset: op; }
+.sim-op { counter-increment: op; display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; padding: 12px 16px; border-radius: 14px; }
+.sim-op::before { content: counter(op, upper-alpha); flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--marca); color: #fff; font-weight: 800; }
+.sim-op.certa::before, .sim-op.revela::before { content: "✓"; background: var(--ok); color: var(--cartao); }
+.sim-op.errada::before { content: "✕"; background: var(--erro); color: var(--cartao); }
+.sim-op.certa, .sim-op.revela { background: var(--ok-fundo); border-color: var(--ok); }
+.sim-op.errada { background: var(--erro-fundo); border-color: var(--erro); }
+.sim-prog span { height: 10px; border-radius: 6px; transition: background .3s; }
+.sim-retorno:empty { background: none; }
+.sim-fim { border-radius: 18px; padding: 24px 18px; background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--marca) 28%, transparent), transparent 65%); }
+.sim-fim h3 { font-size: 1.7rem; }
+
+@media (max-width: 620px) {
+  #ficha .ficha { padding-inline: 14px; }
+  #ficha .fi-cab { margin: 0 -14px; padding: 16px 14px; gap: 12px; }
+  #ficha .fi-cab h2 { font-size: 1.35rem; }
+  .fi-ico { width: 46px; height: 46px; padding: 9px; border-radius: 14px; }
+  .demo-palco { min-height: 340px; padding: 12px; }
+  .sim-mesa { grid-template-columns: minmax(0, 1fr); }
+  .sim-lado, .sim-esq { display: none; }
+}
+@media (max-width: 620px) {
+  #ficha .abas { display: grid; grid-template-columns: 1fr 1fr; }
+  #ficha .abas button { padding: 8px 6px; }
+}
