@@ -14,7 +14,7 @@ Site para professores: catálogo de 29 ferramentas digitais do Mini Guia *Um HD 
 | `js/guia.js` e `css/guia.css` | Janela de boas-vindas com o guia rápido de 4 passos (abre na primeira visita; botão "Como usar" reabre) |
 | `js/anim.js`, `js/vida.js` e `css/anim.css` | Animações, tema claro/escuro. Respeitam "reduzir movimento" |
 | `css/style.css`, `css/demos.css`, `css/demos2.css`, `css/bio.css` | Visual |
-| `audio/` | Narrações gravadas (voz de Raquel e Renata). `manifest.json` lista os áudios; sem áudio, usa a voz do navegador |
+| `audio/` | Narrações com a voz de Renata (clonada a partir de uma gravação dela) para demonstração, tutorial e treino das ferramentas do Mini Guia. `manifest.json` liga cada texto ao áudio; se mudar um texto, gere o áudio de novo, senão toca a voz do navegador |
 | `img/capa.png` | Imagem de prévia no WhatsApp |
 | `GRAVACAO-VOZ.md`, `REVISAO.md` | Roteiro de gravação e lista de revisão do conteúdo |
 
@@ -33,7 +33,7 @@ O site é servido pelo GitHub Pages, direto da branch `main`. Cada envio atualiz
 
 ## Atualizar o site
 
-1. **Aumente o número de versão** no `index.html`: todos os `?v=22` viram `?v=23`, e assim por diante. Isso faz o navegador de quem já visitou baixar os arquivos novos.
+1. **Aumente o número de versão** no `index.html`: todos os `?v=23` viram `?v=24` (inclusive em `audio/manifest.json?v=` no `js/demos.js`), e assim por diante. Isso faz o navegador de quem já visitou baixar os arquivos novos.
 2. Na pasta do projeto, rode:
 
    ```

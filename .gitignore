@@ -1,5 +1,7 @@
 # Material das autoras e versão antiga: não vão para o site público
 *.pdf
+*.wav
+*.mp4
 ferramenta-professor.html
 
 # Configuração local do Claude e ferramentas

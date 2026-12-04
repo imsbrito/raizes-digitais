@@ -684,38 +684,63 @@ const DEMOS = {
 // ---------- Narração ----------
 // Usa a voz em português do próprio navegador (grátis, sem internet extra). Preferência salva por professor.
 const temVoz = 'speechSynthesis' in window;
-const temNarracao = temVoz;
-let narrar = temVoz && ler('demo-som') === true;
-// Narração com a voz de Raquel e Renata: se existir audio/manifest.json com o texto da legenda, toca o áudio gravado;
-// se não existir (ou o arquivo faltar), usa a voz do navegador. Nome do arquivo: audio/<hash do texto>.mp3
+const temNarracao = true;
+let narrar = ler('demo-som') === true;
+// Narração com a voz de Renata: audio/manifest.json é { hash do texto: duração em segundos } e o áudio fica em
+// audio/<hash>.mp3 (gerados para as ferramentas do Mini Guia). Sem áudio gravado, usa a voz do navegador.
 const hashTexto = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-let audiosGravados = new Set(), audioTocando = null;
-fetch('audio/manifest.json').then(r => r.ok ? r.json() : []).then(l => { audiosGravados = new Set(l); }).catch(() => {});
-function tocarGravado(texto) {
-  const h = hashTexto(texto);
-  if (!audiosGravados.has(h)) return false;
-  audioTocando = new Audio(`audio/${h}.mp3`);
-  audioTocando.onerror = () => { audiosGravados.delete(h); audioTocando = null; falarNavegador(texto); };
-  audioTocando.play().catch(() => {});
-  return true;
-}
-function falar(texto) {
+let audiosGravados = {}, audioTocando = null, falaAtual = 0;
+fetch('audio/manifest.json?v=23').then(r => r.ok ? r.json() : {}).then(m => { audiosGravados = m; }).catch(() => {});
+// Frases que aparecem no player e no treino (também recebem áudio).
+const FRASES = {
+  muitoBem: 'Muito bem!',
+  certo: 'Certo! Seguindo para a próxima etapa.',
+  agoraSabe: 'Isso! Agora você sabe qual é.',
+  digite: 'Digite alguma coisa para continuar. Pode usar o exemplo do campo.',
+  revela: 'A opção marcada em verde é a certa. Clique nela para continuar.',
+  tente: 'Ainda não. Releia a missão e tente outra opção.',
+  fimTreino: 'Treino concluído! Agora é só repetir no site de verdade.',
+};
+const legendaDe = s => s.leg.replace(/^Sua vez: (.)/, (_, l) => l.toUpperCase());
+const falaDaCena = s => (s.sua ? 'Sua vez. ' : '') + legendaDe(s);
+const falasDoTutorial = t => [...t.passos, 'Dica. ' + t.dica];
+// Todas as falas de uma ferramenta: usado para gerar os áudios.
+const falasDe = t => [...DEMOS[t.id](t).map(falaDaCena), ...falasDoTutorial(t), ...t.sim.map(p => p[1])];
+
+// Fala um texto e chama fim() quando terminar (também se o áudio falhar).
+function falar(texto, fim) {
   if (!narrar) return;
   calar();
-  if (!tocarGravado(texto)) falarNavegador(texto);
+  const id = falaAtual;
+  const acabou = () => { if (id === falaAtual && fim) { const f = fim; fim = null; f(); } };
+  const navegador = () => {
+    if (id !== falaAtual) return;
+    if (!temVoz) return acabou();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'pt-BR'; u.rate = 1.05;
+    const voz = speechSynthesis.getVoices().find(v => v.lang === 'pt-BR') || speechSynthesis.getVoices().find(v => v.lang.startsWith('pt'));
+    if (voz) u.voice = voz;
+    u.onend = u.onerror = acabou;
+    speechSynthesis.speak(u);
+  };
+  const h = hashTexto(texto);
+  if (!audiosGravados[h]) return navegador();
+  audioTocando = new Audio(`audio/${h}.mp3`);
+  audioTocando.onended = acabou;
+  audioTocando.onerror = () => { delete audiosGravados[h]; navegador(); };
+  audioTocando.play().catch(() => {});
 }
-function falarNavegador(texto) {
-  if (!temVoz || !narrar) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = 'pt-BR'; u.rate = 1.05;
-  const voz = speechSynthesis.getVoices().find(v => v.lang === 'pt-BR') || speechSynthesis.getVoices().find(v => v.lang.startsWith('pt'));
-  if (voz) u.voice = voz;
-  speechSynthesis.speak(u);
+function calar() {
+  falaAtual++;
+  if (temVoz) speechSynthesis.cancel();
+  if (audioTocando) { audioTocando.onerror = audioTocando.onended = null; audioTocando.pause(); audioTocando = null; }
 }
-const calar = () => { if (temVoz) speechSynthesis.cancel(); if (audioTocando) { audioTocando.pause(); audioTocando = null; } };
-// Com narração, a cena dura pelo menos o tempo de ler a legenda em voz alta.
-const duracao = (s, leg) => narrar ? Math.max(s.dur, leg.length * 68 + 900) : s.dur;
+// Com narração, a cena dura pelo menos o tempo do áudio (ou o tempo de ler a legenda em voz alta).
+const duracao = (s, leg) => {
+  if (!narrar) return s.dur;
+  const seg = audiosGravados[hashTexto(falaDaCena(s))];
+  return Math.max(s.dur || 0, seg ? seg * 1000 + 900 : leg.length * 68 + 900);
+};
 
 // ---------- Player ----------
 let pararDemo = () => {};
@@ -731,7 +756,7 @@ function tocarDemo(el, t) {
       <button type="button" id="d-ant" aria-label="Cena anterior">⏮</button>
       <button type="button" id="d-play" aria-label="Pausar">⏸</button>
       <button type="button" id="d-prox" aria-label="Próxima cena">⏭</button>
-      ${temVoz ? `<button type="button" id="d-som" aria-pressed="${narrar}" aria-label="Narração" title="Narração em voz alta">${narrar ? '🔊' : '🔇'}</button>` : ''}
+      ${temNarracao ? `<button type="button" id="d-som" aria-pressed="${narrar}" aria-label="Narração" title="Narração em voz alta">${narrar ? '🔊' : '🔇'}</button>` : ''}
       <div class="demo-prog" aria-hidden="true">${cenas.map(() => '<span><i></i></span>').join('')}</div>
       <span class="demo-cont" id="d-cont"></span>
     </div>
@@ -745,7 +770,7 @@ function tocarDemo(el, t) {
     feito: () => {
       segs[i].className = 'feito';
       $('d-leg').insertAdjacentHTML('beforeend', ' <b class="demo-ok">Muito bem!</b>');
-      falar('Muito bem!');
+      falar(FRASES.muitoBem);
       if (tocando) auto = setTimeout(() => ir(i + 1), 2200);
     },
   };
@@ -755,7 +780,7 @@ function tocarDemo(el, t) {
     i = Math.max(0, k);
     const s = cenas[i];
     segs.forEach((g, j) => { g.className = j < i ? 'feito' : ''; g.style.removeProperty('--dur'); });
-    const leg = s.leg.replace(/^Sua vez: (.)/, (_, l) => l.toUpperCase());
+    const leg = legendaDe(s);
     const dur = duracao(s, leg);
     segs[i].className = s.sua ? 'sua' : 'agora' + (tocando ? '' : ' pausado');
     if (!s.sua) segs[i].style.setProperty('--dur', dur + 'ms');
@@ -763,7 +788,7 @@ function tocarDemo(el, t) {
     $('d-cont').textContent = `${i + 1}/${cenas.length}`;
     palco.innerHTML = '';
     s.cena(palco, ctl, t);
-    if (tocando) falar((s.sua ? 'Sua vez. ' : '') + leg);
+    if (tocando) falar(falaDaCena(s));
     if (!s.sua && tocando) auto = setTimeout(() => ir(i + 1), dur);
   };
   const fim = () => {
@@ -774,7 +799,7 @@ function tocarDemo(el, t) {
     $('d-rever').onclick = () => ir(0);
     $('d-treino').onclick = () => $('aba-sim').click();
   };
-  if (temVoz) $('d-som').onclick = () => {
+  if (temNarracao) $('d-som').onclick = () => {
     narrar = !narrar; guardar('demo-som', narrar);
     $('d-som').textContent = narrar ? '🔊' : '🔇'; $('d-som').setAttribute('aria-pressed', String(narrar));
     if (i < cenas.length) ir(i); // recomeça a cena para narrar desde o início

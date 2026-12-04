@@ -80,6 +80,7 @@ $('comece').addEventListener('click', e => { const b = e.target.closest('.comece
 const ABAS = [['aba-demo', 'pn-demo'], ['aba-tutorial', 'pn-tutorial'], ['aba-sim', 'pn-sim'], ['aba-prompt', 'pn-prompt']];
 function mostrarAba(id) {
   ABAS.forEach(([a, p]) => { const on = a === id; $(a).setAttribute('aria-selected', String(on)); $(a).tabIndex = on ? 0 : -1; $(p).hidden = !on; });
+  pararFalas();
   if (id === 'aba-demo') tocarDemo($('pn-demo'), atual); else pararDemo();
   if (id === 'aba-sim') simular(atual);
 }
@@ -111,8 +112,30 @@ function abrirFicha(t) {
 }
 $('fi-fechar').addEventListener('click', () => $('ficha').close());
 $('ficha').addEventListener('click', e => { if (e.target === $('ficha')) $('ficha').close(); });
-$('ficha').addEventListener('close', () => { atual = null; pararDemo(); });
+$('ficha').addEventListener('close', () => { atual = null; pararDemo(); pararFalas(); });
 $('fi-copiar').addEventListener('click', () => copiar($('fi-prompt').textContent, $('fi-prompt'), $('fi-copiado')));
+
+// ---------- Narração do tutorial ----------
+let lendoTutorial = false, esperaTreino = null;
+function pararTutorial() {
+  lendoTutorial = false;
+  $('fi-ouvir').textContent = '🔊 Ouvir o tutorial';
+  $('pn-tutorial').querySelectorAll('.lendo').forEach(e => e.classList.remove('lendo'));
+}
+function pararFalas() { clearTimeout(esperaTreino); pararTutorial(); if (typeof calar === 'function') calar(); }
+$('fi-ouvir').addEventListener('click', () => {
+  if (lendoTutorial) return pararFalas();
+  narrar = true; guardar('demo-som', true); lendoTutorial = true;
+  $('fi-ouvir').textContent = '⏹ Parar a narração';
+  const falas = falasDoTutorial(atual), alvos = [...$('fi-passos').children, $('fi-dica')];
+  const ler1 = k => {
+    alvos.forEach((e, j) => e.classList.toggle('lendo', j === k));
+    if (k >= falas.length) return pararTutorial();
+    alvos[k].scrollIntoView({ block: 'nearest' });
+    falar(falas[k], () => ler1(k + 1));
+  };
+  ler1(0);
+});
 
 // ---------- Simulador ----------
 // Treino com telas genéricas: o professor segue as missões clicando na opção certa ou digitando.
@@ -124,7 +147,16 @@ function simular(t) {
   const barra = () => `<div class="sim-prog" aria-label="Etapa ${i + 1} de ${N}">${t.sim.map((_, k) => `<span class="${k < i ? 'feito' : k === i ? 'agora' : ''}"></span>`).join('')}</div>`;
   const esqueleto = '<div class="sim-esq" aria-hidden="true"><i style="width:62%"></i><i style="width:86%"></i><i style="width:48%"></i></div>';
 
+  const som = () => `<button type="button" class="btn texto sim-som" aria-pressed="${narrar}">${narrar ? '🔊 Narração ligada' : '🔇 Ouvir a narração'}</button>`;
+  // Avança depois da fala de retorno (com narração) ou após um tempo fixo.
+  const dizer = (frase, depois, ms) => {
+    clearTimeout(esperaTreino);
+    if (!narrar) { if (depois) esperaTreino = setTimeout(depois, ms); return; }
+    falar(frase, depois && (() => { esperaTreino = setTimeout(depois, 300); }));
+  };
+
   const fim = () => {
+    falar(FRASES.fimTreino);
     const nota = acertosDeCara === N ? 'Perfeito: todas de primeira!' : `Você acertou ${acertosDeCara} de ${N} de primeira.`;
     pn.innerHTML = `<div class="sim-fim" style="--marca:${corDe(t)}">
       <svg viewBox="0 0 90 64" aria-hidden="true" class="sim-fim-bicho"><use href="#i-beijaflor"/></svg>
@@ -145,6 +177,7 @@ function simular(t) {
     const opcoes = campo ? [] : ops.split('|').map(o => ({ txt: o.replace(/^\*/, ''), certa: o.startsWith('*') }));
     pn.innerHTML = `<div class="sim" style="--marca:${corDe(t)}">
       ${barra()}
+      ${som()}
       <div class="sim-tela">
         <div class="sim-barra"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span><span class="sim-url">${esc(hostDe(t) || t.nome)}</span><b>${esc(tela)}</b></div>
         <div class="sim-mesa"><div class="sim-lado" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -161,12 +194,19 @@ function simular(t) {
       <p class="sim-retorno" id="sim-ret" role="status"></p>
     </div>`;
     const ret = $('sim-ret');
-    const avancar = ms => setTimeout(() => { i++; passo(); }, ms);
+    const proxima = () => { i++; passo(); };
+    pn.querySelector('.sim-som').onclick = e => {
+      narrar = !narrar; guardar('demo-som', narrar);
+      e.target.textContent = narrar ? '🔊 Narração ligada' : '🔇 Ouvir a narração'; e.target.setAttribute('aria-pressed', String(narrar));
+      if (narrar) falar(missao); else calar();
+    };
+    falar(missao);
     if (campo) {
       $('sim-form').onsubmit = e => {
         e.preventDefault();
-        if (!$('sim-in').value.trim()) { ret.textContent = 'Digite alguma coisa para continuar. Pode usar o exemplo do campo.'; ret.className = 'sim-retorno erro'; return; }
-        acertosDeCara++; ret.textContent = 'Certo! Seguindo para a próxima etapa.'; ret.className = 'sim-retorno ok'; avancar(700);
+        if (!$('sim-in').value.trim()) { ret.textContent = FRASES.digite; ret.className = 'sim-retorno erro'; dizer(FRASES.digite); return; }
+        acertosDeCara++; ret.textContent = FRASES.certo; ret.className = 'sim-retorno ok';
+        $('sim-form').querySelector('button').disabled = true; dizer(FRASES.certo, proxima, 700);
       };
       $('sim-in').focus();
     } else {
@@ -176,13 +216,14 @@ function simular(t) {
         if (opcoes[b.dataset.k].certa) {
           b.classList.add('certa'); todos.forEach(x => { x.disabled = true; });
           if (!erros) acertosDeCara++;
-          ret.textContent = erros ? 'Isso! Agora você sabe qual é.' : 'Certo! Seguindo para a próxima etapa.'; ret.className = 'sim-retorno ok'; avancar(erros ? 1500 : 800);
+          ret.textContent = erros ? FRASES.agoraSabe : FRASES.certo; ret.className = 'sim-retorno ok'; dizer(ret.textContent, proxima, erros ? 1500 : 800);
         } else {
           erros++; b.classList.add('errada'); b.disabled = true;
           if (erros >= 2) {
             todos.forEach(x => { if (opcoes[x.dataset.k].certa) x.classList.add('revela'); });
-            ret.textContent = 'A opção marcada em verde é a certa. Clique nela para continuar.'; ret.className = 'sim-retorno erro';
-          } else { ret.textContent = 'Ainda não. Releia a missão e tente outra opção.'; ret.className = 'sim-retorno erro'; }
+            ret.textContent = FRASES.revela; ret.className = 'sim-retorno erro';
+          } else { ret.textContent = FRASES.tente; ret.className = 'sim-retorno erro'; }
+          dizer(ret.textContent);
         }
       };
     }

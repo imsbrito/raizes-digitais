@@ -281,3 +281,7 @@ dialog::backdrop { background: rgb(8 24 16 / .6); }
 .pr-tabela caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
 .pr-tabela th, .pr-tabela td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--linha); }
 .pr-lista { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Narração do tutorial e do treino */
+#fi-ouvir, .sim-som { justify-self: start; }
+#pn-tutorial .lendo { background: var(--chip); border-radius: 8px; }
