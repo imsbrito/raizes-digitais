@@ -35,9 +35,10 @@ CAMPOS.forEach(k => $(k).addEventListener('input', () => {
 
 // Cor e ícone de cada ficha: pelo objetivo principal (ou pela ferramenta, se tiver cor própria).
 const OBJ_COR = { quiz: '#6B3FA0', jogo: '#C75A1A', aovivo: '#2F74B0', colab: '#A8437E', video: '#B2362B', plano: '#1F5A3C', campo: '#5E8A2A', simulacao: '#1F6F8B', inclusao: '#8E2F63', gestao: '#6B5236' };
-const OBJ_ICONE = { quiz: ['i-folha', '0 0 40 64'], jogo: ['i-joaninha', '0 0 40 40'], aovivo: ['i-borboleta', '0 0 64 48'], colab: ['i-ipe', '0 0 48 48'], video: ['i-sapo', '0 0 72 48'], plano: ['i-folha', '0 0 40 64'], campo: ['i-beijaflor', '0 0 90 64'], simulacao: ['i-araucaria', '0 0 90 110'], inclusao: ['i-ipe', '0 0 48 48'], gestao: ['i-folha', '0 0 40 64'] };
 const corDe = t => OBJ_COR[t.objetivos[0]] || '#1F5A3C';
-const iconeDe = t => { const [id, vb] = OBJ_ICONE[t.objetivos[0]] || OBJ_ICONE.plano; return `<svg class="card-ico" viewBox="${vb}" aria-hidden="true"><use href="#${id}"/></svg>`; };
+// logo de cada ferramenta em img/logos/<id> (os desta lista são SVG, os demais PNG)
+const LOGOS_SVG = 'chatgpt genially herpetodex hhmi merlin museunacional museuunicamp notebooklm planos seek virtualscope vlibras'.split(' ');
+const iconeDe = t => `<img class="card-ico" src="img/logos/${t.id}.${LOGOS_SVG.includes(t.id) ? 'svg' : 'png'}?v=26" alt="" width="46" height="46" decoding="async">`;
 const hostDe = t => { try { return new URL(t.links[0][1]).host.replace(/^www\./, ''); } catch { return ''; } };
 
 // ---------- Catálogo ----------

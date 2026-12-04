@@ -13,6 +13,8 @@ Site para professores: catálogo de 29 ferramentas digitais do Mini Guia *Um HD 
 | `js/ia.js` | IA em desenvolvimento: PDF e perguntas rápidas com Gemini, ChatGPT ou Claude, usando a chave de API do próprio professor (fica só no navegador) |
 | `js/arte.js` e `css/arte.css` | Ilustrações vetoriais das demonstrações (espécies, mapas, microscópio, avatar, medalhas) |
 | `js/movimento.js`, `css/movimento.css` e `css/visual.css` | Identidade visual, acabamento e animações de rolagem e interação |
+| `js/fundo.js` e `css/fundo.css` | Fundo animado: raízes, pulsos de luz, folhas e flores |
+| `img/logos/` | Ícone de cada ferramenta (nome do arquivo = `id`). Os logos pertencem aos seus titulares |
 | `js/guia.js` e `css/guia.css` | Janela de boas-vindas com o guia rápido de 4 passos (abre na primeira visita; botão "Como usar" reabre) |
 | `js/anim.js`, `js/vida.js` e `css/anim.css` | Animações, tema claro/escuro. Respeitam "reduzir movimento" |
 | `css/style.css`, `css/demos.css`, `css/demos2.css`, `css/bio.css` | Visual |

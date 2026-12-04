@@ -31,7 +31,7 @@ body { background-image: none; }
 
 /* ---------- Cartões ---------- */
 .card { border: 1px solid var(--linha); border-radius: 16px; background: var(--cartao); background-image: none; padding: 18px; gap: 10px; box-shadow: none; }
-.card .card-ico { position: static; order: -1; width: 46px; height: 46px; padding: 10px; border-radius: 14px; color: #fff; background: var(--marca-card); opacity: 1; }
+.card .card-ico { position: static; order: -1; width: 52px; height: 52px; padding: 0; border-radius: 14px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px #0000001f, 0 6px 14px -10px #000; opacity: 1; }
 .card .tag { display: none; }
 .card-faz { -webkit-line-clamp: 2; }
 .card:hover { border-color: var(--marca-card); box-shadow: 0 16px 28px -20px var(--marca-card); }
@@ -54,7 +54,7 @@ dialog#ficha { width: min(880px, calc(100vw - 20px)); overflow-x: hidden; }
 #ficha .fi-cab h2 { font-size: 1.75rem; line-height: 1.15; }
 #ficha .fi-cab .rotulo { opacity: .85; }
 #ficha .fi-cab .rotulo::before { display: none; }
-.fi-ico { flex-shrink: 0; width: 60px; height: 60px; padding: 12px; border-radius: 18px; background: #fff; color: var(--marca); }
+.fi-ico { flex-shrink: 0; width: 60px; height: 60px; padding: 0; border-radius: 16px; object-fit: cover; background: #fff; }
 #ficha .fi-cab .fechar { margin-left: auto; align-self: flex-start; background: #ffffff26; color: #fff; border-color: #ffffff55; flex-shrink: 0; }
 #ficha .custo { font-size: .92rem; }
 #ficha .abas { position: sticky; top: 0; z-index: 3; overflow-y: hidden; gap: 4px; border: 0; padding: 5px; border-radius: 14px; background: var(--chip); scrollbar-width: none; }
@@ -96,7 +96,7 @@ dialog#ficha { width: min(880px, calc(100vw - 20px)); overflow-x: hidden; }
   #ficha .ficha { padding-inline: 14px; }
   #ficha .fi-cab { margin: 0 -14px; padding: 16px 14px; gap: 12px; }
   #ficha .fi-cab h2 { font-size: 1.35rem; }
-  .fi-ico { width: 46px; height: 46px; padding: 9px; border-radius: 14px; }
+  .fi-ico { width: 46px; height: 46px; border-radius: 14px; }
   .demo-palco { min-height: 340px; padding: 12px; }
   .sim-mesa { grid-template-columns: minmax(0, 1fr); }
   .sim-lado, .sim-esq { display: none; }

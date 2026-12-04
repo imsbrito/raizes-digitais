@@ -1,0 +1,2 @@
+/* Fundo vivo: raízes que crescem e levam pulsos de dados, folhas e flores de ipê no ar */
+#fundo-vivo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
