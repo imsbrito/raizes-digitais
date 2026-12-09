@@ -713,7 +713,7 @@ let narrar = ler('demo-som') === true;
 // audio/<hash>.mp3 (gerados para as ferramentas do Mini Guia). Sem áudio gravado, usa a voz do navegador.
 const hashTexto = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 let audiosGravados = {}, audioTocando = null, falaAtual = 0;
-fetch('audio/manifest.json?v=26').then(r => r.ok ? r.json() : {}).then(m => { audiosGravados = m; }).catch(() => {});
+fetch('audio/manifest.json?v=27').then(r => r.ok ? r.json() : {}).then(m => { audiosGravados = m; }).catch(() => {});
 // Frases que aparecem no player e no treino (também recebem áudio).
 const FRASES = {
   muitoBem: 'Muito bem!',

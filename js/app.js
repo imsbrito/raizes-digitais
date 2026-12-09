@@ -37,8 +37,8 @@ CAMPOS.forEach(k => $(k).addEventListener('input', () => {
 const OBJ_COR = { quiz: '#6B3FA0', jogo: '#C75A1A', aovivo: '#2F74B0', colab: '#A8437E', video: '#B2362B', plano: '#1F5A3C', campo: '#5E8A2A', simulacao: '#1F6F8B', inclusao: '#8E2F63', gestao: '#6B5236' };
 const corDe = t => OBJ_COR[t.objetivos[0]] || '#1F5A3C';
 // logo de cada ferramenta em img/logos/<id> (os desta lista são SVG, os demais PNG)
-const LOGOS_SVG = 'chatgpt genially herpetodex hhmi merlin museunacional museuunicamp notebooklm planos seek virtualscope vlibras'.split(' ');
-const iconeDe = t => `<img class="card-ico" src="img/logos/${t.id}.${LOGOS_SVG.includes(t.id) ? 'svg' : 'png'}?v=26" alt="" width="46" height="46" decoding="async">`;
+const LOGOS_SVG = 'chatgpt genially herpetodex hhmi museunacional museuunicamp notebooklm planos seek virtualscope vlibras'.split(' ');
+const iconeDe = t => `<img class="card-ico" src="img/logos/${t.id}.${LOGOS_SVG.includes(t.id) ? 'svg' : 'png'}?v=27" alt="" width="46" height="46" decoding="async">`;
 const hostDe = t => { try { return new URL(t.links[0][1]).host.replace(/^www\./, ''); } catch { return ''; } };
 
 // ---------- Catálogo ----------

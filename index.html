@@ -22,16 +22,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&display=swap">
 <script>try{var t=localStorage.getItem("tema-site");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=26">
-<link rel="stylesheet" href="css/demos.css?v=26">
-<link rel="stylesheet" href="css/demos2.css?v=26">
-<link rel="stylesheet" href="css/bio.css?v=26">
-<link rel="stylesheet" href="css/anim.css?v=26">
-<link rel="stylesheet" href="css/guia.css?v=26">
-<link rel="stylesheet" href="css/visual.css?v=26">
-<link rel="stylesheet" href="css/movimento.css?v=26">
-<link rel="stylesheet" href="css/arte.css?v=26">
-<link rel="stylesheet" href="css/fundo.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/demos.css?v=27">
+<link rel="stylesheet" href="css/demos2.css?v=27">
+<link rel="stylesheet" href="css/bio.css?v=27">
+<link rel="stylesheet" href="css/anim.css?v=27">
+<link rel="stylesheet" href="css/guia.css?v=27">
+<link rel="stylesheet" href="css/visual.css?v=27">
+<link rel="stylesheet" href="css/movimento.css?v=27">
+<link rel="stylesheet" href="css/arte.css?v=27">
+<link rel="stylesheet" href="css/fundo.css?v=27">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -374,17 +374,35 @@ Ao final, apresente o gabarito com as respostas corretas e uma breve justificati
   </div>
 </dialog>
 
-<script src="js/ferramentas.js?v=26"></script>
-<script src="js/app.js?v=26"></script>
-<script src="js/arte.js?v=26"></script>
-<script src="js/demos.js?v=26"></script>
-<script src="js/demos2.js?v=26"></script>
-<script src="js/ia.js?v=26"></script>
-<script src="js/anim.js?v=26"></script>
-<script src="js/vida.js?v=26"></script>
-<script src="js/guia.js?v=26"></script>
-<script src="js/movimento.js?v=26"></script>
-<script src="js/fundo.js?v=26"></script>
+<script src="js/ferramentas.js?v=27"></script>
+<script src="js/app.js?v=27"></script>
+<script src="js/arte.js?v=27"></script>
+<script src="js/demos.js?v=27"></script>
+<script src="js/demos2.js?v=27"></script>
+<script src="js/ia.js?v=27"></script>
+<script src="js/anim.js?v=27"></script>
+<script src="js/vida.js?v=27"></script>
+<script src="js/guia.js?v=27"></script>
+<script src="js/movimento.js?v=27"></script>
+<script src="js/fundo.js?v=27"></script>
 <button class="topo-bt" id="topo-bt" type="button" aria-label="Voltar ao topo" hidden>↑</button>
+<!-- VLibras: tradução do conteúdo para Libras (widget oficial do Governo Federal).
+     Botão pequeno e discreto no canto inferior esquerdo; fica nítido ao passar o mouse ou focar pelo teclado. -->
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+(function () {
+  if (!window.VLibras) return;
+  new window.VLibras.Widget({ rootPath: 'https://vlibras.gov.br/app', position: 'L' });
+  var w = document.getElementById('vlibras-access-wrapper');
+  if (!w || !w.shadowRoot) return;
+  var st = document.createElement('style');
+  st.textContent =
+    '#vlibras-access{top:auto!important;bottom:14px;left:14px!important;width:28px!important;height:28px!important;opacity:.5;transition:opacity .2s,width .4s}' +
+    '#vlibras-access:hover,#vlibras-access:has(#vlibras-button:focus-visible){opacity:1;width:150px!important}' +
+    '#vlibras-button,#vlibras-popup{height:28px!important;border-radius:6px!important}' +
+    '#vlibras-button{width:28px!important}#vlibras-button img{width:28px;height:28px;display:block}';
+  w.shadowRoot.appendChild(st);
+})();
+</script>
 </body>
 </html>
